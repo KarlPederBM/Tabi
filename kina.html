@@ -1,7 +1,27 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.TABI_WEB=true;window.claude={use:async()=>null};</script>
+<script>window.TABI_WEB=true;window.claude={use:async()=>null};</script><script>/* mobile audio unlock (iOS Safari / Android Chrome) */
+(function(){
+var ACs=[],AC0=window.AudioContext||window.webkitAudioContext;
+if(AC0){var W=function(o){var c=o?new AC0(o):new AC0();ACs.push(c);return c};W.prototype=AC0.prototype;try{Object.setPrototypeOf(W,AC0)}catch(e){}window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W}
+var ss=window.speechSynthesis,unlocked=false,keep=[],el=null;
+function wav(){var n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function gesture(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{if(!el){el=document.createElement('audio');el.setAttribute('playsinline','');el.loop=true;el.src=wav()}if(el.paused)el.play().catch(function(){})}catch(e){}
+ ACs.forEach(function(c){try{if(c.state!=='running')c.resume().catch(function(){})}catch(e){}});
+ if(ss&&!unlocked){try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;ss.speak(u);unlocked=true}catch(e){}}
+}
+['touchend','click','keydown'].forEach(function(t){addEventListener(t,gesture,{capture:true,passive:true})});
+if(ss){var sp=ss.speak.bind(ss),cn=ss.cancel.bind(ss),pend=null,tm=0;
+ ss.cancel=function(){pend=null;clearTimeout(tm);cn()};
+ ss.speak=function(u){keep.push(u);if(keep.length>8)keep.shift();try{ss.resume()}catch(e){}
+  if(!u.voice){try{var vs=ss.getVoices(),L=(u.lang||'').slice(0,2).toLowerCase();if(L&&vs.length&&!vs.some(function(v){return v.lang.slice(0,2).toLowerCase()===L}))u.lang=''}catch(e){}}
+  if(ss.speaking||ss.pending){cn();pend=u;clearTimeout(tm);tm=setTimeout(function(){if(pend){var x=pend;pend=null;sp(x)}},90)}else sp(u)};
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)try{ss.resume()}catch(e){}});
+}
+})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chángchéng – snakk deg gjennom Kina</title>
@@ -1836,7 +1856,7 @@ document.getElementById('revBtn').onclick=()=>{tab='review';rev=null;openDlg()};
 
 /* ================= DIALOG ================= */
 const panel=document.getElementById('panel'),dlg=document.getElementById('dlg');
-function openDlg(){if(W.endCine)W.endCine();if(!BRIEF&&tab!=='brief'){const q=curQ(),st=curStep();if(st&&needLearn(q)&&((tab==='quest'&&cur&&st.who===cur.id)||tab==='qdlg'||(tab==='checkout'&&st.t==='shop'))){BRIEF={resume:tab,q,cur,ent:curEnt,dr:DR};tab='brief'}}dlgOpen=true;dlg.classList.add('open');document.getElementById('labels').inert=true;renderPanel();setTimeout(()=>{const b=panel.querySelector('button');if(b)b.focus({preventScroll:true})},300)}
+function openDlg(){if(W.endCine)W.endCine();if(!BRIEF&&tab!=='brief'){const q=curQ(),st=curStep();if(st&&needLearn(q)&&((tab==='quest'&&cur&&st.who===cur.id)||tab==='qdlg'||(tab==='checkout'&&st.t==='shop'))){BRIEF={resume:tab,q,cur,ent:curEnt,dr:DR,light:isFollowUp(q,cur)};tab='brief'}}dlgOpen=true;dlg.classList.add('open');document.getElementById('labels').inert=true;renderPanel();setTimeout(()=>{const b=panel.querySelector('button');if(b)b.focus({preventScroll:true})},300)}
 function closeDlg(){if(tab!=='learn2')BRIEF=null;if(tab==='learn2'&&LR&&!LR.practice&&LR.phase!=='done')learnDismissed[LR.q.id]=true;dlgOpen=false;dlg.classList.remove('open');document.getElementById('labels').inert=false;if(dictCb&&dict)dict.stop().catch(()=>{});const c=document.getElementById('cv');if(c)c.focus()}
 document.getElementById('closeDlg').onclick=closeDlg;
 function dueList(){const t=today();return Object.keys(S.srs).filter(id=>PH[id]&&S.srs[id].due<=t)}
@@ -2335,11 +2355,21 @@ W.onFinaleEnd=showEnd;
 let LR=null;const learnDismissed={};
 
 let BRIEF=null;const needLearn=q=>!!(q&&q.learn&&q.learn.length&&!(S.lp&&S.lp[q.id]));
-(function(){const c=document.createElement('style');c.textContent='.bfS{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}.bfS i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:#0001;border:1px solid #0002}.bfS i.on{background:#2f8a4a;color:#fff;border-color:#2f8a4a}.bfS i.cur{background:#f2b632;color:#141b2d;font-weight:800;border-color:#f2b632}.bfW{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.bfW button{border:1px solid #0002;border-radius:10px;background:#fffaf0;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.bfW b{margin-right:6px}.bfW small{opacity:.75}.bfB{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bfB button{min-height:44px}.qph{font-size:12px;margin-top:6px;opacity:.9}.qph b{color:#f2b632}';document.head.appendChild(c)})();
+(function(){const c=document.createElement('style');c.textContent='.bfS{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}.bfS i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:#0001;border:1px solid #0002}.bfS i.on{background:#2f8a4a;color:#fff;border-color:#2f8a4a}.bfS i.cur{background:#f2b632;color:#141b2d;font-weight:800;border-color:#f2b632}.bfW{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.bfW button.on{background:#f2b632;color:#141b2d}.bfW button{border:1px solid #0002;border-radius:10px;background:#fffaf0;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.bfW b{margin-right:6px}.bfW small{opacity:.75}.bfB{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bfB button{min-height:44px}.qph{font-size:12px;margin-top:6px;opacity:.9}.qph b{color:#f2b632}';document.head.appendChild(c)})();
+function isFollowUp(q,who){try{if(!who||S.q.st!==0||S.q.i<1)return false;const pq=QS[S.q.i-1];if(!pq)return false;const ps=pq.steps.filter(s=>['talk','deliver','ai'].includes(s.t)).pop();return!!(ps&&ps.who===who.id)}catch(e){return false}}
+function bfSteps2(k){return'<div class="bfS">'+['Nye ord','Samtale'].map((t,i)=>'<i class="'+(i<k?'on':i===k?'cur':'')+'">'+(i<k?'✓ ':'')+t+'</i>').join('')+'</div>'}
 function bfSteps(k){return'<div class="bfS">'+['Oppdraget','Nye ord','Oppvarming','Samtale'].map((t,i)=>'<i class="'+(i<k?'on':i===k?'cur':'')+'">'+(i<k?'✓ ':'')+t+'</i>').join('')+'</div>'}
 function renderBrief(){const B=BRIEF;if(!B){closeDlg();return}const q=B.q,st=curStep(),who=B.cur||{};
  panel.innerHTML='<div class="phead"><span class="code"></span><div><h3></h3><div class="mut"></div></div></div><div id="body"></div>';panel.querySelector('.code').textContent=who.kanji||'★';panel.querySelector('h3').textContent=who.name||'';panel.querySelector('.mut').textContent='Oppdrag: '+q.title;
  const b=panel.querySelector('#body');const n=q.learn.length;
+ if(B.light){b.innerHTML=bfSteps2(0)+'<div class="intro"><b>'+esc(q.title)+'</b><p>'+esc(st?st.obj:'')+'</p><p class="mut">Samtalen fortsetter! Her er '+n+' nye ord du får bruk for nå. Hør dem en gang – så går vi rett videre.</p></div>'+
+  '<div class="bfW">'+q.learn.map(v=>'<button data-j="'+esc(v.j)+'"><b>'+esc(v.j)+'</b>'+(v.r&&v.r!==v.j?'<small>'+esc(v.r)+' · </small>':'')+'<small>'+esc(v.n)+'</small></button>').join('')+'</div>'+
+  '<div class="bfB"><button class="pri" id="bfGo">Videre til samtalen ›</button><button id="bfAll" style="background:none;border:1px solid currentColor;border-radius:12px;padding:0 14px;font:inherit;cursor:pointer;color:inherit;opacity:.85">🔊 Hør alle</button><button id="bfQ" style="background:none;border:0;font:inherit;cursor:pointer;color:inherit;opacity:.7;text-decoration:underline">Ta quiz først</button></div>';
+  b.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>speak(x.dataset.j));
+  b.querySelector('#bfAll').onclick=()=>{let i=0;const nx=()=>{if(i>=q.learn.length||tab!=='brief')return;const bt=b.querySelectorAll('[data-j]')[i];bt&&bt.classList.add('on');speak(q.learn[i].j);i++;setTimeout(nx,1700)};nx()};
+  b.querySelector('#bfQ').onclick=()=>startLearn(q,true);
+  b.querySelector('#bfGo').onclick=()=>{S.lp=S.lp||{};S.lp[q.id]=1;q.learn.forEach(v=>{if(!S.srs[v.id])S.srs[v.id]={b:1,due:addDays(1)}});save();resumeBrief()};
+  setTimeout(()=>{const x=b.querySelector('#bfGo');x&&x.focus({preventScroll:true})},60);return}
  b.innerHTML=bfSteps(0)+'<div class="intro"><b>'+esc(q.title)+'</b><p>'+esc(st?st.obj:'')+'</p><p class="mut">For å klare dette trenger du '+n+' ord og uttrykk. Lær dem først – så går samtalen mye lettere. Trykk på et ord for å høre det.</p></div>'+
   '<div class="bfW">'+q.learn.map(v=>'<button data-j="'+esc(v.j)+'"><b>'+esc(v.j)+'</b><small>'+esc(v.n)+'</small></button>').join('')+'</div>'+
   '<div class="bfB"><button class="pri" id="bfL">Lær ordene (anbefalt) ›</button><button id="bfS2" style="background:none;border:1px solid currentColor;border-radius:12px;padding:0 14px;font:inherit;cursor:pointer;color:inherit;opacity:.8">Jeg kan dem – start samtalen</button></div>';
