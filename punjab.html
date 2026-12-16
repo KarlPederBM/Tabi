@@ -755,7 +755,7 @@ function micEnd(reason){clearTimeout(silT);clearTimeout(capT);if(dictBtn)dictBtn
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
  let rec=null,on=false;const H={p:[],f:[],s:[]};const emit=(k,v)=>H[k].forEach(f=>{try{f(v)}catch(e){}});
  return{web:true,onPartial:f=>H.p.push(f),onFinal:f=>H.f.push(f),onState:f=>H.s.push(f),active:()=>on,
-  start(o){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=({pa:'pa-IN',hi:'hi-IN',ja:'ja-JP'})[o&&o.language]||(navigator.language||'nb-NO');rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  start(o){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=({pa:'pa-IN',hi:'hi-IN',ja:'ja-JP',it:'it-IT'})[o&&o.language]||(navigator.language||'nb-NO');rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
    let err=null;rec.onstart=()=>{on=true;emit('s',{state:'listening'});res()};
    rec.onresult=ev=>{let fin='',part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(part)emit('p',{text:part});if(fin)emit('f',{text:fin})};
    rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')err='denied';err={'not-allowed':'denied','service-not-allowed':'denied','audio-capture':'no_mic','no-speech':'no_speech','network':'network','aborted':'stopped','language-not-supported':'unavailable'}[ev.error]||ev.error;if(!on){rej({code:err})}};
@@ -1360,7 +1360,7 @@ W.expr=(ent,e,d)=>setExpr(ent,e,d);
 const lerpAng=(a,b,t)=>{let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*t};
 function tagOwner(obj,owner){obj.traverse(m=>m.userData.owner=owner)}
 
-const player=person({paper:{skin:'#f6cfa6',hair:'#5a3418',hairStyle:'spiky',shirt:'#e8452c',pants:'#2b3550',pack:'#f2b632',straps:true,zip:true,shoes:'#f4f4f4',iris:'#3a5a8a',plaster:true,brA:.3,brW:16,hs:1.15},face:{hair:'spiky',eyes:'anime',brows:'angry',mouth:'grin',iris:'#3a5a8a',extras:['bandaid']}});
+const player=person({paper:{skin:'#f6cfa6',hair:'#5a3418',hairStyle:'spiky',shirt:'#e8452c',pants:'#2b3550',pack:'#f2b632',straps:true,zip:true,shoes:'#f4f4f4',iris:'#3a5a8a',plaster:true,brA:.3,brW:16,hs:1.15,...(GEN==='f'?{hairStyle:'braid',paranda:'#e8452c',lashes:true,brA:-.1,brW:12,blush:true,plaster:false}:{})},face:{hair:'spiky',eyes:'anime',brows:'angry',mouth:'grin',iris:'#3a5a8a',extras:['bandaid']}});
 W.player=player;player.g.position.set(0,0,-61);player.g.rotation.y=0;scene.add(player.g);
 W.wear=v=>{S.wear=v;save();player.spec.hat=v;player.spec.hatC='#e8822a';for(const k in player.tex)delete player.tex[k];player.view='';toast('Du knyter rumaalen rundt hodet')};if(S.wear){player.spec.hat=S.wear;player.spec.hatC='#e8822a'}
 const fill=new THREE.PointLight(0xffe6c8,.55,7,2);scene.add(fill);
@@ -2142,7 +2142,7 @@ function shell(g,title){ov.classList.add('k3');
  body.querySelector('#aBack').onclick=()=>endBout(false,true);const bub=body.querySelector('#kuBub');
  g.sc.onFrame=({ox,oy})=>{if(!bub.isConnected)return;const w=bub.offsetWidth,h=bub.offsetHeight;const x=Math.max(8,Math.min(innerWidth-w-8,ox-w*.35)),y=Math.max(118,Math.min(innerHeight*.5,oy-h-14));bub.style.transform=`translate(${x}px,${y}px)`};
  updMeter(g);bubble(g,O3(g.cfg.start),true);setTimeout(()=>{if(G===g){if(g.mode==='kushti')dvWarm(g);else nextKu(g)}},1700)}
-function startBout(op){AM.set('raid');const{ws,ss}=itemsFor(op);const pl=Object.assign({},W.player.spec,{shirt:W.player.spec.skin,sleeve:null,muscle:true,item:'',kurta:false,stole:null,vest:null,apron:false,tie:false,chain:false,pack:false,straps:false,collar:false,pants:'#c0392b'});
+function startBout(op){AM.set('raid');const{ws,ss}=itemsFor(op);const pl=Object.assign({},W.player.spec,{shirt:GEN==='f'?'#e8452c':W.player.spec.skin,sleeve:null,muscle:GEN!=='f',item:'',kurta:false,stole:null,vest:null,apron:false,tie:false,chain:false,pack:false,straps:false,collar:false,pants:'#c0392b'});
  const fr=op===USTAD?FR.filter(f=>seen()['f:'+f.id]):(OPPF[op.id]||[]).map(FRM);const frames=fr.length?fr:[FR[0]];const ri=OPP.indexOf(op);const review=ri>0?OPP.slice(0,ri).flatMap(o=>(OPPF[o.id]||[]).map(FRM)).filter(f=>seen()['f:'+f.id]):[];
  const g=G={mode:'kushti',cfg:KCFG,sc:W.ku3d,op,ws,ss,frames,review,pos:0,n:0,good:0,miss:[],rep:[],last:[],busy:false,drill:null,state:'fight'};
  W.ku3d.start({op:op.spec,pl,win:WIN_AT,lose:LOSE_AT});shell(g,op.name)}

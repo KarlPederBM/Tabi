@@ -31,7 +31,7 @@ header p{color:var(--mut);margin:0 auto;max-width:560px}
 .body p{margin:0;color:var(--mut);font-size:15px}
 .prog{font-size:13px;color:var(--gold);font-weight:700;min-height:20px}
 button,a.btn{font:inherit;font-weight:900;font-size:17px;cursor:pointer;border:0;border-radius:12px;min-height:52px;padding:0 22px;color:#fff;text-decoration:none;display:inline-grid;place-items:center}
-.jp button{background:var(--red)}.pa button{background:#d98a14}
+.jp button{background:var(--red)}.pa button{background:#d98a14}.it button{background:#2f8a4a}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}
 .gen label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:#ffffff10;cursor:pointer;color:var(--ink)}
@@ -96,15 +96,44 @@ footer{margin-top:26px;text-align:center;color:var(--mut);font-size:13px}
     <button id="goPA">Reis til Amritsar</button>
    </div>
   </section>
+  <section class="card it" id="cIT">
+   <svg class="art" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="si" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1028"/><stop offset=".6" stop-color="#2a2a52"/><stop offset="1" stop-color="#8a5a5a"/></linearGradient>
+    <radialGradient id="dg"><stop offset="0" stop-color="#fff1d6" stop-opacity=".8"/><stop offset="1" stop-color="#fff1d6" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="230" fill="url(#si)"/>
+    <circle cx="200" cy="120" r="95" fill="url(#dg)"/>
+    <g fill="#f1ece2"><path d="M110 175 L110 110 L200 70 L290 110 L290 175 Z"/>
+     <g><rect x="108" y="88" width="6" height="90"/><rect x="138" y="80" width="6" height="98"/><rect x="168" y="70" width="6" height="108"/><rect x="226" y="70" width="6" height="108"/><rect x="256" y="80" width="6" height="98"/><rect x="286" y="88" width="6" height="90"/></g>
+     <g><path d="M111 88 l-4 0 l4 -16 l4 16Z"/><path d="M141 80 l-4 0 l4 -16 l4 16Z"/><path d="M171 70 l-4 0 l4 -16 l4 16Z"/><path d="M229 70 l-4 0 l4 -16 l4 16Z"/><path d="M259 80 l-4 0 l4 -16 l4 16Z"/><path d="M289 88 l-4 0 l4 -16 l4 16Z"/></g>
+     <rect x="196" y="22" width="8" height="50"/><path d="M200 8 l-4 14 l8 0Z"/></g>
+    <circle cx="200" cy="7" r="3" fill="#f2c94c"/>
+    <g fill="#2a1c14"><rect x="190" y="140" width="20" height="35" rx="9"/><rect x="150" y="148" width="14" height="27" rx="6"/><rect x="236" y="148" width="14" height="27" rx="6"/></g>
+    <g fill="#5a3a6a"><path d="M196 100 l4 -10 l4 10 l0 20 l-8 0Z"/></g>
+    <rect x="0" y="175" width="400" height="55" fill="#b8ac98"/>
+    <g fill="#d9894a"><rect x="0" y="120" width="70" height="60"/><rect x="330" y="112" width="70" height="68"/></g>
+    <g class="tw" fill="#ffd27a"><rect x="12" y="135" width="10" height="14"/><rect x="40" y="150" width="10" height="14"/><rect x="345" y="128" width="10" height="14"/><rect x="372" y="150" width="10" height="14"/></g>
+    <g><rect x="0" y="0" width="12" height="6" fill="#2f9e4a"/><rect x="12" y="0" width="12" height="6" fill="#fff"/><rect x="24" y="0" width="12" height="6" fill="#d0302a"/></g>
+   </svg>
+   <div class="body">
+    <div class="title"><b>Viaggio Italia</b><span>Milano og Roma · italiensk</span></div>
+    <p>Jobb på Nonna Rosas trattoria under Duomo, drikk espresso ved disken og ta Frecciarossa til Roma – Trevi, Colosseum og ekte carbonara.</p>
+    <div class="gen" role="radiogroup" aria-label="Kjønnsform på italiensk"><span>Italiensk bøyer adjektiv etter kjønn. Jeg er:</span>
+     <label><input type="radio" name="gi" value="m"> mann</label><label><input type="radio" name="gi" value="f"> kvinne</label></div>
+    <div class="prog" id="pIT"></div>
+    <button id="goIT">Reis til Milano</button>
+   </div>
+  </section>
  </div>
  <footer>Du kan bytte land når som helst fra innstillingene i spillet.</footer>
 </main>
 <script>
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const last=ls.get('tabiLand');if(last==='jp'||last==='pa'){const c=document.getElementById(last==='jp'?'cJP':'cPA');c.classList.add('last');const b=document.createElement('div');b.className='badge';b.textContent='Sist spilt';c.appendChild(b)}
+const last=ls.get('tabiLand');if(last==='jp'||last==='pa'||last==='it'){const c=document.getElementById({jp:'cJP',pa:'cPA',it:'cIT'}[last]);c.classList.add('last');const b=document.createElement('div');b.className='badge';b.textContent='Sist spilt';c.appendChild(b)}
 const g=ls.get('tabiPaG')||'m';document.querySelector(`input[name=g][value=${g}]`).checked=true;
 function prog(key,el,n){try{const S=JSON.parse(ls.get(key)||'null');if(!S||!S.q)return;const i=S.q.i||0;document.getElementById(el).textContent=i>=n?'Kampanjen er fullført ✓':'Fremgang: oppdrag '+(i+1)+' av '+n+(S.xp?' · '+S.xp+' XP':'')}catch(e){}}
-prog('tabi','pJP',24);prog('tabi_pa','pPA',24);
+prog('tabi','pJP',24);prog('tabi_pa','pPA',24);prog('tabi_it','pIT',21);
+const gi=ls.get('tabiItG')||'m';document.querySelector(`input[name=gi][value=${gi}]`).checked=true;
+document.getElementById('goIT').onclick=()=>{const v=(document.querySelector('input[name=gi]:checked')||{}).value||'m';ls.set('tabiItG',v);ls.set('tabiLand','it');location.href='italia.html?g='+v};
 document.getElementById('goJP').onclick=()=>{ls.set('tabiLand','jp');location.href='japan.html'};
 document.getElementById('goPA').onclick=()=>{const v=(document.querySelector('input[name=g]:checked')||{}).value||'m';ls.set('tabiPaG',v);ls.set('tabiLand','pa');location.href='punjab.html?g='+v};
 </script>

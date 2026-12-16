@@ -713,7 +713,7 @@ function micEnd(reason){clearTimeout(silT);clearTimeout(capT);if(dictBtn)dictBtn
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
  let rec=null,on=false;const H={p:[],f:[],s:[]};const emit=(k,v)=>H[k].forEach(f=>{try{f(v)}catch(e){}});
  return{web:true,onPartial:f=>H.p.push(f),onFinal:f=>H.f.push(f),onState:f=>H.s.push(f),active:()=>on,
-  start(o){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=({pa:'pa-IN',hi:'hi-IN',ja:'ja-JP'})[o&&o.language]||(navigator.language||'nb-NO');rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  start(o){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=({pa:'pa-IN',hi:'hi-IN',ja:'ja-JP',it:'it-IT'})[o&&o.language]||(navigator.language||'nb-NO');rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
    let err=null;rec.onstart=()=>{on=true;emit('s',{state:'listening'});res()};
    rec.onresult=ev=>{let fin='',part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(part)emit('p',{text:part});if(fin)emit('f',{text:fin})};
    rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')err='denied';err={'not-allowed':'denied','service-not-allowed':'denied','audio-capture':'no_mic','no-speech':'no_speech','network':'network','aborted':'stopped','language-not-supported':'unavailable'}[ev.error]||ev.error;if(!on){rej({code:err})}};
