@@ -1299,6 +1299,38 @@ function buildShop(id,o){const r=room(o);SHOPS[id]={id,...o,...r,spawn:[o.cx,r.z
 {const F=facade(-34,-15,-64,-52,'+z');
  [['konbini',17.5,'コンビニ','Konbini'],['super',-24,'スーパー','Supermarked'],['drug',29,'ドラッグストア','Drugstore']].forEach(([id,x,jp,no])=>mkInt({kind:'door',store:id,pos:[x,-51.3],title:'Gå inn · '+jp,sub:no,zone:'street',act:()=>W.enterStore(id)}));
  halo(33,3.85,-51.6,'#ff5a4a',4);}
+W.GUIDE_TXT={name:'Yuki',look:{fem:true,shirt:'#2f6db8',pants:'#1d2b53',skin:'#f1c9a5',hair:'#1b1b1b'},hi:'こんにちは！ Konnichiwa!',ask:'Vil du starte økten med noen enkle ord før oppdraget?',yes:'Ja, gjerne!',no:'Nei takk, senere',yay:'Yatta! La oss øve!',later:'Ingen problem! Du finner «Start forberedelsen» i oppdragsboksen når du vil.'};
+/* GUIDE: a character runs up after the intro and offers the warm-up instead of auto-opening it */
+{let G0=null,st=null,bub=null;const tmpV=new THREE.Vector3();
+ const T=W.GUIDE_TXT;
+ function mkBub(){bub=document.createElement('div');bub.className='guideBub';bub.hidden=true;document.body.appendChild(bub);
+  const css=document.createElement('style');css.textContent=`.guideBub{position:fixed;left:0;top:0;z-index:40;max-width:min(330px,86vw);background:#fffaf0;color:#2a1a10;border:3px solid #2a1a10;border-radius:18px;padding:12px 14px;box-shadow:0 6px 0 #0006;font:15px/1.35 'Zen Kaku Gothic New','Noto Sans Gurmukhi',system-ui,sans-serif;transition:opacity .2s}
+.guideBub::after{content:'';position:absolute;bottom:-14px;left:34px;border:9px solid transparent;border-top-color:#2a1a10}
+.guideBub .gN{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#b5541b}.guideBub .gH{display:block;font-size:19px;font-weight:900;margin:2px 0}.guideBub p{margin:4px 0 10px}
+.guideBub .gB{display:flex;gap:8px;flex-wrap:wrap}.guideBub button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #0005}.guideBub .gY{background:#d9661a;color:#fff}.guideBub .gN2{background:#e8dcc8;color:#2a1a10}
+@media (max-width:560px){.guideBub{font-size:14px}.guideBub .gH{font-size:17px}}`;document.head.appendChild(css)}
+ function guide(){if(G0)return G0;G0=person(T.look);G0.g.visible=false;scene.add(G0.g);return G0}
+ function camFwd(){const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;if(f.lengthSq()<1e-4)f.set(0,0,-1);return f.normalize()}
+ W.askLearn=q=>{if(st)return;if(!bub)mkBub();const g=guide();const p=W.player.g.position,f=camFwd();
+  const rx=-f.z,rz=f.x;const tgt=new THREE.Vector3(p.x+f.x*2.3+rx*1.4,0,p.z+f.z*2.3+rz*1.4),from=new THREE.Vector3(p.x+f.x*9+rx*2,0,p.z+f.z*9+rz*2);
+  g.g.position.copy(from);g.g.visible=true;st={q,phase:'run',tgt,t:0};setExpr(g,'laugh',2)};
+ function say(html,btns){bub.innerHTML=`<span class="gN">${T.name}</span>${html}`+(btns?`<div class="gB"><button class="gY" id="gYes">${T.yes}</button><button class="gN2" id="gNo">${T.no}</button></div>`:'');bub.hidden=false;
+  if(btns){bub.querySelector('#gYes').onclick=yes;bub.querySelector('#gNo').onclick=no;setTimeout(()=>{const b=bub.querySelector('#gYes');b&&b.focus({preventScroll:true})},60)}}
+ function leave(ms){setTimeout(()=>{if(!st)return;bub.hidden=true;const p=W.player.g.position,g=G0.g.position;const d=new THREE.Vector3(g.x-p.x,0,g.z-p.z).normalize();st.phase='leave';st.tgt=new THREE.Vector3(g.x+d.x*12,0,g.z+d.z*12);st.t=0},ms)}
+ function yes(){if(!st)return;const q=st.q;setExpr(G0,'laugh',2);say(`<span class="gH">${T.yay}</span>`);leave(900);setTimeout(()=>{if(typeof startLearn==='function')startLearn()},450)}
+ function no(){if(!st)return;learnDismissed[st.q.id]=true;say(`<p>${T.later}</p>`);leave(2600)}
+ W.guideTick=dt=>{if(!st||!G0)return;const g=G0,P=g.g.position;st.t+=dt;
+  const blocked=dlgOpen||window.KANA_PAUSE||window.KU3D_ON;
+  if(st.phase==='run'||st.phase==='leave'){const d=tmpV.set(st.tgt.x-P.x,0,st.tgt.z-P.z);const L=d.length();const sp=st.phase==='run'?5.2:6;
+   if(L>.08&&st.t<6){d.multiplyScalar(Math.min(1,sp*dt/L));P.add(d);g.g.rotation.y=Math.atan2(d.x,d.z);P.y=Math.abs(Math.sin(st.t*11))*.12;animate(g,sp,dt)}
+   else if(st.phase==='run'){P.y=0;st.phase='ask';st.t=0;const pp=W.player.g.position;g.g.rotation.y=Math.atan2(pp.x-P.x,pp.z-P.z);setExpr(g,'laugh',3);say(`<span class="gH">${T.hi}</span><p>${T.ask}</p>`,true)}
+   else{g.g.visible=false;bub.hidden=true;st=null;return}}
+  else{animate(g,0,dt);const pp=W.player.g.position;g.g.rotation.y=Math.atan2(pp.x-P.x,pp.z-P.z);
+   if(Math.hypot(pp.x-P.x,pp.z-P.z)>9&&st.phase==='ask'){no();return}}
+  if(blocked&&st.phase==='ask'){learnDismissed[st.q.id]=true;bub.hidden=true;leave(0);return}
+  if(!bub.hidden){const v=tmpV.set(P.x,P.y+PH3*1.08,P.z).project(camera);const w=bub.offsetWidth,h=bub.offsetHeight;
+   const x=Math.max(8,Math.min(innerWidth-w-8,(v.x+1)/2*innerWidth-40)),y=Math.max(8,Math.min(innerHeight-h-8,(1-v.y)/2*innerHeight-h-16));bub.style.transform=`translate(${x}px,${y}px)`;bub.style.opacity=v.z>1?0:1}}}
+
 /* arcade cabinet at the alley mouth + HUD button */
 {const cx=-8,cz=-51.15;const cab=new THREE.Group();const bm=mat('#1d2b53');
  const b1=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.9,.8),bm);b1.position.y=.95;cab.add(b1);const top=new THREE.Mesh(new THREE.BoxGeometry(1.2,.42,.9),mat('#e0402a'));top.position.y=2.05;cab.add(top);
@@ -1382,7 +1414,8 @@ function update(dt){
  {const tq=questTarget();if(tq&&!tq.goto&&tq.g&&Math.hypot(tq.g.position.x-p.x,tq.g.position.z-p.z)<(tq.isInt?2.4:3.4))nearN=tq}
  const cst=curStep();
  if(cst&&cst.t==='goto'&&zone==='street'&&Math.hypot(p.x-cst.pos[0],p.z-cst.pos[1])<cst.r){toast('Fant det!');advanceStep()}
- if(cst&&cst.t==='learn'&&!dlgOpen&&!cine&&started&&!W.cardOpen&&!learnDismissed[curQ().id]){autoTimer-=dt;if(autoTimer<=0){autoTimer=999;startLearn()}}
+ if(cst&&cst.t==='learn'&&!dlgOpen&&!cine&&started&&!W.cardOpen&&!learnDismissed[curQ().id]&&!window.KANA_PAUSE&&!window.KU3D_ON){autoTimer-=dt;if(autoTimer<=0){autoTimer=999;if(W.askLearn)W.askLearn(curQ());else startLearn()}}
+ if(W.guideTick)W.guideTick(dt);
  if(cst&&cst.t==='auto'&&!dlgOpen&&!cine&&started&&zone==='street'){autoTimer-=dt;if(autoTimer<=0){autoTimer=999;openPhone(cst)}}
  rainUpdate(dt,p);
  {const tg=started&&!dlgOpen?questTarget():null;if(tg){const tp=tg.g.position;MK.visible=true;MK.position.set(tp.x,(tg.isInt||tg.goto?2.5:3.9)+Math.sin(performance.now()/300)*.1,tp.z);MK.rotation.y+=dt*2}else MK.visible=false}
