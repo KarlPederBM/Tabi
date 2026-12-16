@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabi · Safar – velg reisemål</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+Gurmukhi:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+Gurmukhi:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: lekent, reiselystent
-   IDEA: to billetter – Tokyo om kvelden og Amritsar om kvelden
+   IDEA: fire billetter – Tokyo, Amritsar, Milano og Den kinesiske mur om kvelden
    PICTURE: to store reisekort side om side, hvert med sin egen lille nattscene
    COLOUR and TYPE: indigo natt, vermilion for Japan, gull for Punjab; Zen Kaku Gothic New / Noto Sans Gurmukhi
    LAYOUT: tittel øverst, to kort, valg av kjønnsform for punjabi under India-kortet */
@@ -31,7 +31,7 @@ header p{color:var(--mut);margin:0 auto;max-width:560px}
 .body p{margin:0;color:var(--mut);font-size:15px}
 .prog{font-size:13px;color:var(--gold);font-weight:700;min-height:20px}
 button,a.btn{font:inherit;font-weight:900;font-size:17px;cursor:pointer;border:0;border-radius:12px;min-height:52px;padding:0 22px;color:#fff;text-decoration:none;display:inline-grid;place-items:center}
-.jp button{background:var(--red)}.pa button{background:#d98a14}.it button{background:#2f8a4a}
+.jp button{background:var(--red)}.pa button{background:#d98a14}.it button{background:#2f8a4a}.zh button{background:#b8322a}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}
 .gen label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:#ffffff10;cursor:pointer;color:var(--ink)}
@@ -123,17 +123,42 @@ footer{margin-top:26px;text-align:center;color:var(--mut);font-size:13px}
     <button id="goIT">Reis til Milano</button>
    </div>
   </section>
+  <section class="card zh" id="cZH">
+   <svg class="art" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1838"/><stop offset=".5" stop-color="#5a3a6a"/><stop offset=".8" stop-color="#d8705a"/><stop offset="1" stop-color="#f2b46a"/></linearGradient>
+    <radialGradient id="zs"><stop offset="0" stop-color="#ffd890" stop-opacity=".95"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="230" fill="url(#sz)"/><circle cx="300" cy="150" r="70" fill="url(#zs)"/><circle cx="300" cy="150" r="16" fill="#ffe2a8"/>
+    <path d="M0 175 L40 140 L90 160 L140 118 L200 150 L250 120 L310 158 L360 130 L400 150 L400 230 L0 230Z" fill="#4a3a52"/>
+    <path d="M0 200 L60 170 L120 188 L180 160 L240 186 L300 166 L360 190 L400 178 L400 230 L0 230Z" fill="#2e3a2a"/>
+    <path d="M0 196 L60 166 L120 184 L180 156 L240 182 L300 162 L360 186 L400 174" fill="none" stroke="#a89a84" stroke-width="7"/>
+    <g fill="#b0a28c"><rect x="54" y="150" width="14" height="18"/><rect x="172" y="140" width="14" height="18"/><rect x="292" y="146" width="14" height="18"/></g>
+    <g fill="#7a1f1a"><path d="M168 140 l9 -8 l9 8Z"/><path d="M50 150 l11 -8 l11 8Z"/><path d="M288 146 l11 -8 l11 8Z"/></g>
+    <g class="tw" fill="#ff6a4a"><circle cx="61" cy="160" r="2.6"/><circle cx="179" cy="150" r="2.6"/><circle cx="299" cy="156" r="2.6"/></g>
+    <text x="22" y="62" font-family="Noto Sans SC,sans-serif" font-weight="900" font-size="44" fill="#f2d48a">长城</text>
+   </svg>
+   <div class="body">
+    <div class="title"><b>长城 Chángchéng</b><span>Den kinesiske mur · mandarin</span></div>
+    <p>Gå på Den kinesiske mur i solnedgang, bestill nudler, drikk te i et vakttårn og ta høyhastighetstoget til Shanghai og Zhangjiajie. I grammatikktårnet venter en streng gammel mester.</p>
+    <p style="font-size:13px">Kinesisk har ingen kjønnsbøyning – valget gjelder bare figuren din.</p>
+    <div class="gen" role="radiogroup" aria-label="Figuren din"><span>Figuren min er:</span>
+     <label><input type="radio" name="gz" value="m"> mann</label><label><input type="radio" name="gz" value="f"> kvinne</label></div>
+    <div class="prog" id="pZH"></div>
+    <button id="goZH">Reis til Muren</button>
+   </div>
+  </section>
  </div>
  <footer>Du kan bytte land når som helst fra innstillingene i spillet.</footer>
 </main>
 <script>
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const last=ls.get('tabiLand');if(last==='jp'||last==='pa'||last==='it'){const c=document.getElementById({jp:'cJP',pa:'cPA',it:'cIT'}[last]);c.classList.add('last');const b=document.createElement('div');b.className='badge';b.textContent='Sist spilt';c.appendChild(b)}
+const last=ls.get('tabiLand');if(last==='jp'||last==='pa'||last==='it'||last==='zh'){const c=document.getElementById({jp:'cJP',pa:'cPA',it:'cIT',zh:'cZH'}[last]);c.classList.add('last');const b=document.createElement('div');b.className='badge';b.textContent='Sist spilt';c.appendChild(b)}
 const g=ls.get('tabiPaG')||'m';document.querySelector(`input[name=g][value=${g}]`).checked=true;
 function prog(key,el,n){try{const S=JSON.parse(ls.get(key)||'null');if(!S||!S.q)return;const i=S.q.i||0;document.getElementById(el).textContent=i>=n?'Kampanjen er fullført ✓':'Fremgang: oppdrag '+(i+1)+' av '+n+(S.xp?' · '+S.xp+' XP':'')}catch(e){}}
-prog('tabi','pJP',24);prog('tabi_pa','pPA',24);prog('tabi_it','pIT',21);
+prog('tabi','pJP',24);prog('tabi_pa','pPA',24);prog('tabi_it','pIT',21);prog('tabi_zh','pZH',17);
 const gi=ls.get('tabiItG')||'m';document.querySelector(`input[name=gi][value=${gi}]`).checked=true;
 document.getElementById('goIT').onclick=()=>{const v=(document.querySelector('input[name=gi]:checked')||{}).value||'m';ls.set('tabiItG',v);ls.set('tabiLand','it');location.href='italia.html?g='+v};
+const gz=ls.get('tabiZhG')||'m';document.querySelector(`input[name=gz][value=${gz}]`).checked=true;
+document.getElementById('goZH').onclick=()=>{const v=(document.querySelector('input[name=gz]:checked')||{}).value||'m';ls.set('tabiZhG',v);ls.set('tabiLand','zh');location.href='kina.html?g='+v};
 document.getElementById('goJP').onclick=()=>{ls.set('tabiLand','jp');location.href='japan.html'};
 document.getElementById('goPA').onclick=()=>{const v=(document.querySelector('input[name=g]:checked')||{}).value||'m';ls.set('tabiPaG',v);ls.set('tabiLand','pa');location.href='punjab.html?g='+v};
 </script>
