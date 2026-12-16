@@ -1830,6 +1830,77 @@ function loop(t){if(window.KU3D_ON&&window.K3CUR){const dt=Math.min(.05,(t-last)
   L.forEach(l=>{if(!ents.some(e=>Math.hypot(e[0]-l.x,e[1]-l.z)<R))return;let best=null;for(const ax of ['z','x']){for(const d of [2.6,-2.6,3.4,-3.4,4.4,-4.4,5.4,-5.4]){const nx=l.x+(ax==='x'?d:0),nz=l.z+(ax==='z'?d:0);if(near(nx,nz))continue;if(typeof BLD!=='undefined'&&BLD.some(b=>nx>b[0]-.4&&nx<b[1]+.4&&nz>b[2]-.4&&nz<b[3]+.4))continue;best=[nx-l.x,nz-l.z];break}if(best)break}
    if(!best)return;const[dx,dz]=best;l.objs.forEach(o=>{o.position.x+=dx;o.position.z+=dz});l.ls.forEach(s=>{s.x+=dx;s.z+=dz});l.bl.forEach(b=>{b[0]+=dx;b[1]+=dx;b[2]+=dz;b[3]+=dz});l.x+=dx;l.z+=dz;l.moved=1})}catch(e){console.warn('lampfix',e)}})();
 
+/* HELP: a "Hjelp!" button — a helper runs up, explains the current goal, and can lead the way */
+const HELP=(()=>{const NM={Sofia:['Nico',{shirt:'#e8822a',pants:'#2b3a5a',hair:'#2a1d17',skin:'#e8b88a',hat:'coppola'}],Preet:['Jassi',{shirt:'#2f9e6e',pants:'#f4f1ea',hair:'#1b1b1b',skin:'#b98057'}],Yuki:['Kenta',{shirt:'#2f86b8',pants:'#2b2b30',hair:'#1b1b1b',skin:'#f1c9a5'}]};
+ const gt=W.GUIDE_TXT||{};const [name,look]=NM[gt.name]||['Nico',{shirt:'#e8822a',pants:'#2b3a5a'}];
+ let H=null,st=null;const tv=new THREE.Vector3();
+ const bub=document.createElement('div');bub.className='helpBub';bub.hidden=true;document.body.appendChild(bub);
+ const css=document.createElement('style');css.textContent=`.helpBub{position:fixed;left:0;top:0;z-index:40;max-width:min(360px,88vw);background:#fffaf0;color:#2a1a10;border:3px solid #2a1a10;border-radius:18px;padding:12px 14px;box-shadow:0 6px 0 #0006;font:15px/1.4 'Zen Kaku Gothic New','Noto Sans Gurmukhi',system-ui,sans-serif}
+.helpBub::after{content:'';position:absolute;bottom:-14px;left:34px;border:9px solid transparent;border-top-color:#2a1a10}
+.helpBub .hN{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#c0392b}.helpBub .hK{display:block;font-size:12px;color:#7a5a3a;margin-top:2px}.helpBub .hH{display:block;font-size:18px;font-weight:900;margin:2px 0 4px}.helpBub p{margin:4px 0 8px}
+.helpBub .hB{display:flex;gap:8px;flex-wrap:wrap}.helpBub button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #0005;min-height:40px}.helpBub .hY{background:#c0392b;color:#fff}.helpBub .hN2{background:#e8dcc8;color:#2a1a10}
+.hbtns{flex-wrap:wrap}#helpBtn{background:#c0392b;color:#fff;font-weight:800;flex:1 1 100%!important;order:-1}body.ku3d .helpBub,body.cine .helpBub{display:none!important}`;document.head.appendChild(css);
+ {const hb=document.querySelector('#hud .hbtns');if(hb){const b=document.createElement('button');b.id='helpBtn';b.textContent='🆘 Hjelp!';b.title='Få hjelp (H)';b.onclick=()=>call();hb.insertBefore(b,hb.firstChild)}}
+ addEventListener('keydown',e=>{if(e.code!=='KeyH'||e.repeat||!started||dlgOpen||window.KANA_PAUSE||window.KU3D_ON||W.cardOpen)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;call()});
+ function person0(){if(H)return H;H=person(look);H.g.visible=false;scene.add(H.g);return H}
+ function camFwd(){const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;if(f.lengthSq()<1e-4)f.set(0,0,-1);return f.normalize()}
+ /* ----- what should the player do now? ----- */
+ const cityZ=z=>z<-300?'far':'near';
+ function target(){let tg=null;try{tg=questTarget()}catch(e){}if(!tg||!tg.g)return null;let p=tg.g.position;
+  if(W.cityOf&&zone==='street'){const pc=W.cityOf(),tc=p.z<-300?'roma':'milano';if(pc!==tc){const b=INT.find(o=>/togbillett/i.test(o.title||'')&&((o.pos[1]<-300?'roma':'milano')===pc));if(b)return{tg:b,pos:new THREE.Vector3(b.pos[0],0,b.pos[1]),label:'Ta toget til '+(tc==='roma'?'Roma':'Milano'),how:'Gå til billettluken og trykk E for å kjøpe togbillett.',travel:true}}}
+  const isN=!!(tg.s&&tg.s.name);const nm=isN?tg.s.name:(tg.title||'stedet');let how='';
+  if(isN)how=`Trykk <b>E</b> (eller klikk på ${esc(tg.s.name)}) når du står ved siden av.`;else if(tg.kind==='door')how='Trykk <b>E</b> ved døra for å gå inn.';else if(tg.kind==='door-out')how='Gå ut døra – trykk <b>E</b> ved utgangen.';else if(tg.kind==='counter')how='Gå til kassen og trykk <b>E</b> for å betale.';else if(tg.goto)how='Gå til det gule merket.';else how='Trykk <b>E</b> når du er framme.';
+  return{tg,pos:p.clone(),label:isN?'Snakk med '+tg.s.name:nm,how,npc:isN}}
+ function dirTxt(p){const pp=W.player.g.position,f=camFwd();const dx=p.x-pp.x,dz=p.z-pp.z;const d=Math.hypot(dx,dz);if(d<3)return'rett ved siden av deg';const a=Math.atan2(f.x*dz-f.z*dx,f.x*dx+f.z*dz)*180/Math.PI;
+  const w=Math.abs(a)<30?'rett fram':Math.abs(a)>150?'bak deg':a>0?(Math.abs(a)<80?'framover til høyre':'til høyre'):(Math.abs(a)<80?'framover til venstre':'til venstre');return`ca. ${Math.round(d)} meter ${w}`}
+ /* ----- path finding on the walk grid ----- */
+ function path(a,b){if(zone!=='street')return[b.clone()];const ok=(x,z)=>{try{return walkable(x,z)}catch(e){return true}};const near=Math.abs(a.z)<300?r=>Math.abs((r[2]+r[3])/2)<300:r=>Math.abs((r[2]+r[3])/2)>=300;
+  const R=WALK.filter(near);if(!R.length)return[b.clone()];let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;R.forEach(r=>{x0=Math.min(x0,r[0]);x1=Math.max(x1,r[1]);z0=Math.min(z0,r[2]);z1=Math.max(z1,r[3])});
+  const S=1,nx=Math.ceil((x1-x0)/S)+1,nz=Math.ceil((z1-z0)/S)+1;if(nx*nz>60000)return[b.clone()];const W8=new Uint8Array(nx*nz);for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)W8[i*nz+j]=ok(x0+i*S,z0+j*S)?1:0;
+  const cell=(x,z)=>[Math.round((x-x0)/S),Math.round((z-z0)/S)];const snap=(c)=>{for(let r=0;r<6;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const a=c[0]+i,b2=c[1]+j;if(a>=0&&b2>=0&&a<nx&&b2<nz&&W8[a*nz+b2])return[a,b2]}return null};
+  const A=snap(cell(a.x,a.z)),Bc=snap(cell(b.x,b.z));if(!A||!Bc)return[b.clone()];const prev=new Int32Array(nx*nz).fill(-1);const q=[A[0]*nz+A[1]];prev[q[0]]=q[0];const goal=Bc[0]*nz+Bc[1];
+  for(let h=0;h<q.length;h++){const c=q[h];if(c===goal)break;const ci=Math.floor(c/nz),cj=c%nz;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const i=ci+di,j=cj+dj;if(i<0||j<0||i>=nx||j>=nz)continue;const n=i*nz+j;if(prev[n]>=0||!W8[n])continue;if(di&&dj&&(!W8[ci*nz+j]||!W8[i*nz+cj]))continue;prev[n]=c;q.push(n)}}
+  if(prev[goal]<0)return[b.clone()];const pts=[];for(let c=goal;;c=prev[c]){pts.push(new THREE.Vector3(x0+Math.floor(c/nz)*S,0,z0+(c%nz)*S));if(c===prev[c])break}pts.reverse();
+  const los=(p,q2)=>{const L=p.distanceTo(q2),n=Math.ceil(L/.4);for(let k=1;k<n;k++){const t=k/n;if(!ok(p.x+(q2.x-p.x)*t,p.z+(q2.z-p.z)*t))return false}return true};
+  const out=[pts[0]];let i=0;while(i<pts.length-1){let j=pts.length-1;while(j>i+1&&!los(pts[i],pts[j]))j--;out.push(pts[j]);i=j}out.push(b.clone());return out.slice(1)}
+ /* ----- talk ----- */
+ function say(html,btns){bub.innerHTML=`<span class="hN">${name} · hjelperen din</span>${html}`+(btns?`<div class="hB">${btns.map((b,i)=>`<button class="${i?'hN2':'hY'}" data-i="${i}">${b[0]}</button>`).join('')}</div>`:'');bub.hidden=false;
+  if(btns){bub.querySelectorAll('button').forEach(b=>b.onclick=()=>btns[+b.dataset.i][1]());setTimeout(()=>{const b=bub.querySelector('.hY');b&&b.focus({preventScroll:true})},60)}}
+ function chapter(){const k=document.querySelector('#qbox .qk'),t=document.querySelector('#qbox .qt'),o=document.querySelector('#qbox .qo');return{k:k?k.textContent:'',t:t?t.textContent:'',o:o?o.textContent:''}}
+ function call(){if(!started||dlgOpen||window.KANA_PAUSE||window.KU3D_ON)return;const g=person0();const p=W.player.g.position,f=camFwd();const rx=-f.z,rz=f.x;
+  if(st&&st.phase!=='leave'){explain();return}
+  const spot=new THREE.Vector3(p.x+f.x*2.2+rx*1.3,0,p.z+f.z*2.2+rz*1.3);let from=new THREE.Vector3(p.x+f.x*10+rx*3,0,p.z+f.z*10+rz*3);
+  g.g.position.copy(from);g.g.visible=true;st={phase:'run',route:[spot],t:0,wait:0};setExpr(g,'laugh',2);bub.hidden=true}
+ function explain(){const c=chapter();const T=target();const s=(()=>{try{return curStep()}catch(e){return null}})();
+  const head=`<span class="hK">${esc(c.k)}</span><span class="hH">${esc(c.t)}</span>`;
+  if(!s){say(head+`<p>Du har fullført alle oppdragene her – fantastisk! Øv videre med repetisjon${typeof CUC!=='undefined'?' eller i Scuola di cucina':''}.</p>`,[['Takk!',bye]]);return}
+  if(s.t==='learn'){say(head+`<p>Nå skal du <b>lære ordene</b> du trenger i dette oppdraget. Det tar bare et par minutter.</p>`,[['Start forberedelsen',()=>{bye();setTimeout(()=>{try{startLearn()}catch(e){}},350)}],['Senere',bye]]);return}
+  if(s.t==='auto'){say(head+`<p>${esc(c.o||'Noen prøver å nå deg!')} Telefonen din ringer om et øyeblikk – bli stående litt.</p>`,[['Ok!',bye]]);return}
+  if(!T){say(head+`<p><b>Neste steg:</b> ${esc(c.o)}</p><p>Se i boksen oppe til venstre – der står det hva du skal gjøre.</p>`,[['Takk!',bye]]);return}
+  const where=zone!=='street'&&!T.tg.kind?'':`<p>📍 Det er ${dirTxt(T.pos)}.</p>`;
+  say(head+`<p><b>Neste steg:</b> ${esc(c.o||T.label)}</p><p>👉 <b>${esc(T.label)}</b>. ${T.how}</p>${where}`,[['Vis meg veien!',()=>lead(T)],['Jeg finner det selv',bye]])}
+ function lead(T){if(!st)return;const g=H.g.position;let goal=T.pos.clone();if(T.npc){const pp=W.player.g.position;const d=new THREE.Vector3(pp.x-goal.x,0,pp.z-goal.z);if(d.lengthSq()<.01)d.set(0,0,1);d.normalize().multiplyScalar(1.6);goal.add(d)}
+  st.route=path(g.clone(),goal);st.phase='lead';st.T=T;st.t=0;bub.hidden=true;setExpr(H,'laugh',1.5);try{toast('Følg '+name+'!')}catch(e){}}
+ function bye(){if(!st)return;bub.hidden=true;const p=W.player.g.position,g=H.g.position;const d=new THREE.Vector3(g.x-p.x,0,g.z-p.z);if(d.lengthSq()<.01)d.set(1,0,0);d.normalize();st={phase:'leave',route:[new THREE.Vector3(g.x+d.x*12,0,g.z+d.z*12)],t:0}}
+ function tick(dt){if(!st||!H)return;const g=H,P=g.g.position,pp=W.player.g.position;st.t+=dt;
+  if(dlgOpen||window.KANA_PAUSE||window.KU3D_ON){if(st.phase!=='leave'){bub.hidden=true;g.g.visible=false;st=null}return}
+  if(zone!=='street'&&st.phase==='lead'&&!st.inside){st.inside=1}
+  const moving=st.phase==='run'||st.phase==='lead'||st.phase==='leave';let sp=0;
+  if(moving&&st.route.length){const nxt=st.route[0];const d=tv.set(nxt.x-P.x,0,nxt.z-P.z);const L=d.length();
+   const far=Math.hypot(pp.x-P.x,pp.z-P.z);let speed=st.phase==='run'?6:st.phase==='leave'?6:(far>7?0:far<3?4.6:3.8);
+   if(st.phase==='lead'&&far>7){g.g.rotation.y=lerpAng(g.g.rotation.y,Math.atan2(pp.x-P.x,pp.z-P.z),Math.min(1,dt*6));if(bub.hidden||!st.waitMsg){say(`<p>Hit! Følg meg 👋</p>`);st.waitMsg=1}}
+   else if(st.waitMsg){bub.hidden=true;st.waitMsg=0}
+   if(L<.15){st.route.shift()}else if(speed>0){d.multiplyScalar(Math.min(1,speed*dt/L));P.add(d);g.g.rotation.y=lerpAng(g.g.rotation.y,Math.atan2(d.x,d.z),Math.min(1,dt*10));sp=speed}
+   if(st.phase==='run'&&st.t>5)st.route.length=0}
+  P.y=sp?Math.abs(Math.sin(st.t*11))*.1:0;animate(g,sp,dt);
+  if(moving&&!st.route.length){if(st.phase==='run'){st.phase='talk';g.g.rotation.y=Math.atan2(pp.x-P.x,pp.z-P.z);setExpr(g,'laugh',2.5);explain()}
+   else if(st.phase==='lead'){st.phase='there';st.t=0;g.g.rotation.y=Math.atan2(pp.x-P.x,pp.z-P.z);setExpr(g,'laugh',3);const T=st.T;say(`<span class="hH">Her er det! 🎉</span><p>${esc(T.label)}. ${T.how}</p>`,[['Takk!',bye]])}
+   else{g.g.visible=false;bub.hidden=true;st=null;return}}
+  if(st.phase==='talk'||st.phase==='there'){g.g.rotation.y=lerpAng(g.g.rotation.y,Math.atan2(pp.x-P.x,pp.z-P.z),Math.min(1,dt*5));if(Math.hypot(pp.x-P.x,pp.z-P.z)>14||(st.phase==='there'&&st.t>14)){bye();return}}
+  if(!bub.hidden){const v=tv.set(P.x,P.y+PH3*1.08,P.z).project(camera);const w=bub.offsetWidth,h=bub.offsetHeight;const x=Math.max(8,Math.min(innerWidth-w-8,(v.x+1)/2*innerWidth-40)),y=Math.max(8,Math.min(innerHeight-h-8,(1-v.y)/2*innerHeight-h-16));bub.style.transform=`translate(${x}px,${y}px)`;bub.style.opacity=v.z>1?0:1}}
+ const _gt=W.guideTick;W.guideTick=dt=>{if(_gt)_gt(dt);tick(dt)};
+ return{call,get st(){return st}}})();
+
 requestAnimationFrame(loop);
 go.disabled=false;go.textContent='Start å utforske';{const el=document.getElementById('genLine');if(el){const o=GEN==='f'?'m':'f';el.textContent='Punjabi-setningene dine bøyes som for en '+(GEN==='f'?'kvinne':'mann')+'. ';const a=document.createElement('a');a.href='punjab.html?g='+o;a.style.color='#f2b632';a.textContent='Bytt til '+(o==='f'?'kvinne':'mann');el.appendChild(a)}}
 go.onclick=()=>{started=true;AUD.start();try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='pa-IN';speechSynthesis.speak(u)}catch(e){}document.getElementById('start').remove();canvas.focus();try{speechSynthesis.getVoices()}catch(e){}toast('Følg den gule markøren – oppdraget ditt står øverst til venstre.');if(S.q.i===0&&S.q.st===0)setTimeout(()=>W.chapterCard(1,CHAPTERS[1]),500)};
