@@ -25,7 +25,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .jp{font-weight:700;letter-spacing:.02em}.mut{color:var(--mut)}.sm{font-size:13px}
 svg.i{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#cucBtn{background:#2f8a4a;color:#fff;font-weight:700;flex-basis:100%}
+.hbtns{flex-wrap:wrap}.hbtns #logBtn,.hbtns #revBtn{flex:1 1 40%;white-space:nowrap}#cucBtn{background:#2f8a4a;color:#fff;font-weight:700;flex:1 1 100%}
 #cucOv{position:fixed;inset:0;z-index:60;background:#1a120c;color:#f8efe2;display:flex;flex-direction:column;font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif}
 #cucOv[hidden]{display:none}
 #cucOv .cHead{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#2f8a4a;box-shadow:0 3px 0 #0004}
@@ -60,6 +60,32 @@ svg.i{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;s
 .cSpace{flex:1}#cucOv.k3 .cPanel{background:#2a1c14e6;border:2px solid #ffffff22;border-radius:18px;margin:0 auto 12px;width:calc(100% - 24px);backdrop-filter:blur(4px)}
 .cEmo{font-size:84px;line-height:1.15;filter:drop-shadow(0 4px 0 #0002)}
 body.ku3d #hud,body.ku3d #labels,body.ku3d #miniWrap,body.ku3d #prompt,body.ku3d #joy,body.ku3d #actBtn,body.ku3d #qbox,body.ku3d .keys{visibility:hidden!important}
+.cTot{margin-top:6px!important;font-weight:800;color:#f2c94c}
+.cTypes span{align-self:center;color:#e8d8c0;font-size:14px}
+.cMap{display:grid;gap:8px}.cMap h3{margin:10px 0 2px;color:#f2c94c;font-size:15px;letter-spacing:.03em}
+.cLv{display:flex;align-items:center;gap:12px;border:2px solid #ffffff22;border-radius:14px;background:#2a1c14;color:#f8efe2;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.cLv:hover,.cLv:focus-visible{border-color:#f2c94c;outline:none}.cLv.lock{opacity:.5}.cLv.done{border-color:#2f8a4a}
+.cLv .cE{font-size:34px;width:44px;text-align:center}.cLt{flex:1;display:grid}.cLt b{font-size:17px}.cLt small{color:#e8d8c0;opacity:.85}.cSt{color:#f2c94c;font-size:20px;font-weight:900;white-space:nowrap}
+.cLes{max-width:820px;margin:0 auto;padding:16px;display:grid;gap:12px;width:100%}
+.cPg{display:flex;gap:6px;flex-wrap:wrap}.cPg i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:#ffffff14;color:#e8d8c0}.cPg i.on{background:#2f8a4a;color:#fff}.cPg i.cur{background:#f2c94c;color:#2a1c14;font-weight:800}
+.cLh{display:flex;gap:12px;align-items:center}.cLh img{width:76px;height:76px;border-radius:14px;background:#f4efe4}.cLh .cE{font-size:52px}.cLh small{color:#f2c94c;font-weight:700}.cLh h2{margin:0;font-size:24px}
+.cLes h3{margin:4px 0 0;color:#f2c94c}.cSub{margin:0;color:#e8d8c0;font-size:14px}
+.cVoc,.cGl{display:flex;flex-wrap:wrap;gap:6px}
+.cW{border:0;border-radius:10px;background:#ffffff14;color:#f8efe2;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;text-align:left}.cW b{font-size:15px}.cW i{font-style:normal;opacity:.8;font-size:13px}.cW.new{background:#f2c94c26;box-shadow:inset 0 0 0 2px #f2c94c88}.cW.new::before{content:'NY';font-size:9px;font-weight:900;color:#2a1c14;background:#f2c94c;border-radius:4px;padding:1px 4px;align-self:center}
+.cVoc .cW{font-size:15px;padding:8px 12px}
+.cRule{margin:0;font-size:17px;background:#2a1c14;border-radius:14px;padding:12px 14px;border-left:5px solid #f2c94c}
+.cTab{display:grid;gap:6px}.cTr{display:grid;grid-template-columns:1.3fr 1fr auto 28px;gap:10px;align-items:center;border:0;border-radius:12px;background:#f4efe4;color:#2a1c14;padding:10px 12px;font:inherit;text-align:left;cursor:pointer}.cTr b{font-size:17px}.cTr small{color:#2f6b4f;font-weight:700}.cTr em{font-style:normal}
+.cTip{margin:0;background:#2f8a4a33;border-radius:12px;padding:10px 12px}
+.cPv{display:grid;gap:10px;background:#2a1c14;border-radius:16px;padding:14px}.cPv small{color:#f2c94c;font-weight:700}
+.cGo{text-align:center;display:grid;gap:10px;justify-items:center;padding:20px}.cGo .cE{font-size:70px}.cGo h2{margin:0;color:#f2c94c}
+.cQh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:#f2c94c;font-size:14px}
+.cRb{font-size:13px;color:#e8d8c0;font-weight:400}.cRb summary{cursor:pointer;color:#f2c94c}.cRb div{position:absolute;right:14px;left:14px;bottom:100%;margin-bottom:6px;background:#1a120cf2;border:2px solid #f2c94c66;border-radius:12px;padding:8px 12px;max-height:40vh;overflow:auto;z-index:4}.cRb p{margin:4px 0}
+#cucOv .cPanel{position:relative}
+.cNo{text-align:center;color:#e8d8c0;font-size:14px;margin-top:-4px}.cHt{font-size:15px;color:#e8d8c0;font-weight:400}
+.cWait small{display:block;font-size:16px;color:#fff;font-weight:600;margin-top:4px}
+.cStars{font-size:40px;color:#f2c94c;letter-spacing:4px}.cMiss{background:#ffffff10;border-radius:12px;padding:8px 12px;text-align:left}.cMiss p{margin:4px 0}.cMiss small{color:#e8d8c0}
+.cOpt[disabled]{cursor:default}
+@media (max-width:600px){.cTr{grid-template-columns:1fr auto;}.cTr span{grid-column:1}.cTr small{grid-column:1}.cLv .cE{font-size:26px;width:32px}}
 
 </style>
 </head>
@@ -866,7 +892,7 @@ const RT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;con
 function pool(x,z,rad,c,op){const m=new THREE.Mesh(new THREE.PlaneGeometry(rad*2,rad*2),new THREE.MeshBasicMaterial({map:RT,color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.16,z);scene.add(m)}
 function halo(x,y,z,c,sz){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:RT,color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sp.position.set(x,y,z);sp.scale.set(sz,sz,1);scene.add(sp)}
 const PL=[];for(let i=0;i<12;i++){const l=new THREE.PointLight(0xffffff,0,12,2);scene.add(l);PL.push(l)}
-let plT=0;function assignLights(p){const arr=LS.map(L=>[(L.x-p.x)**2+(L.z-p.z)**2,L]).sort((a,b)=>a[0]-b[0]);PL.forEach((l,i)=>{const L=arr[i]&&arr[i][1];if(!L){l.intensity=0;return}l.position.set(L.x,L.y,L.z);l.color.setHex(L.c);l.intensity=L.i;l.distance=L.d})}
+let plT=0;function assignLights(p,soft){const arr=LS.map(L=>[(L.x-p.x)**2+(L.z-p.z)**2,L]).sort((a,b)=>a[0]-b[0]).slice(0,PL.length).map(a=>a[1]);if(!soft){PL.forEach((l,i)=>{const L=arr[i];l.L=L||null;l.tI=L?L.i:0;if(!L){l.intensity=0;return}l.position.set(L.x,L.y,L.z);l.color.setHex(L.c);l.intensity=L.i;l.distance=L.d});return}const want=new Set(arr);PL.forEach(l=>{if(l.L)l.tI=want.has(l.L)?l.L.i:0});const have=new Set(PL.map(l=>l.L).filter(Boolean));const need=arr.filter(L=>!have.has(L));PL.forEach(l=>{if(!need.length)return;if(!l.L){const L=need.shift();l.L=L;l.position.set(L.x,L.y,L.z);l.color.setHex(L.c);l.distance=L.d;l.intensity=0;l.tI=L.i}})}function lightTick(dt){const k=Math.min(1,dt*4);PL.forEach(l=>{if(l.tI==null)return;l.intensity+=(l.tI-l.intensity)*k;if(l.tI===0&&l.intensity<.02){l.intensity=0;l.L=null}})}
 const BLOCKS=[];const BLD=[];const BLDM=[];
 const inR=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 function walkable(x,z){if(!WALK.some(r=>inR(x,z,r)))return false;for(const b of BLOCKS)if(x>b[0]-.4&&x<b[1]+.4&&z>b[2]-.4&&z<b[3]+.4)return false;return true}
@@ -900,7 +926,8 @@ function dome(r,h,m,x,y,z,seg=16){const pts=[];for(let i=0;i<=12;i++){const t=i/
 function finial(x,y,z,s=1,m=GOLD2){cyl(.06*s,.5*s,0,x,y+.25*s,z,8,m);const b=new THREE.Mesh(new THREE.SphereGeometry(.14*s,10,8),m);b.position.set(x,y+.55*s,z);scene.add(b);const c=new THREE.Mesh(new THREE.ConeGeometry(.08*s,.35*s,8),m);c.position.set(x,y+.82*s,z);scene.add(c)}
 function chhatri(x,y,z,s,m=MARB,dm=GOLD){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>cyl(.07*s,1*s,0,x+a*.45*s,y+.5*s,z+b*.45*s,6,m));const top=new THREE.Mesh(new THREE.BoxGeometry(1.15*s,.12*s,1.15*s),m);top.position.set(x,y+1.06*s,z);scene.add(top);dome(.55*s,.75*s,dm,x,y+1.12*s,z,12);finial(x,y+1.8*s,z,s*.7)}
 function parapetDomes(x0,x1,z0,z1,y,step,m=GOLD,r=.16){const pts=[];for(let x=x0;x<=x1+.01;x+=step){pts.push([x,z0],[x,z1])}for(let z=z0+step;z<z1-.01;z+=step){pts.push([x0,z],[x1,z])}pts.forEach(([x,z])=>{const d=new THREE.Mesh(new THREE.SphereGeometry(r,8,6,0,Math.PI*2,0,Math.PI/2),m);d.position.set(x,y,z);scene.add(d)})}
-function lampPost(x,z,col='#ffd08a',h=3.4,orn=true){cyl(.07,h,0,x,h/2,z,8,mat('#1a1a1e'));if(orn){const hd=new THREE.Mesh(new THREE.CylinderGeometry(.18,.12,.4,6),bmat(col));hd.position.set(x,h+.15,z);scene.add(hd);const cp=new THREE.Mesh(new THREE.ConeGeometry(.24,.22,6),mat('#1a1a1e'));cp.position.set(x,h+.46,z);scene.add(cp)}halo(x,h+.15,z,col,2);light(x,h,z,new THREE.Color(col).getHex(),.8,11);pool(x,z,3.6,col,.24);blockAt(x,z,.3,.3)}
+function lampPost(x,z,...r){const __m=__lampMark();lampPost__0(x,z,...r);__lampDone(__m,x,z)}
+function lampPost__0(x,z,col='#ffd08a',h=3.4,orn=true){cyl(.07,h,0,x,h/2,z,8,mat('#1a1a1e'));if(orn){const hd=new THREE.Mesh(new THREE.CylinderGeometry(.18,.12,.4,6),bmat(col));hd.position.set(x,h+.15,z);scene.add(hd);const cp=new THREE.Mesh(new THREE.ConeGeometry(.24,.22,6),mat('#1a1a1e'));cp.position.set(x,h+.46,z);scene.add(cp)}halo(x,h+.15,z,col,2);light(x,h,z,new THREE.Color(col).getHex(),.8,11);pool(x,z,3.6,col,.24);blockAt(x,z,.3,.3)}
 
 const RZ=-420; /* Roma lies far to the south, out of sight */
 const WALK=[
@@ -944,7 +971,10 @@ function pbuild(x0,x1,z0,z1,front,o={}){const h=o.h||(10+Math.floor(rnd()*3)*1.6
  const rf=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)+.3,.6,(z1-z0)+.3),mat(o.roma?'#a0462a':'#8a4a32'));rf.position.set((x0+x1)/2,h+.3,(z0+z1)/2);scene.add(rf);
  return F}
 function prow(a,b,x0,x1,front,special,o={}){let p=a;const sp=special.slice().sort((u,v)=>u[0]-v[0]);while(p<b-.5){const s=sp.find(q=>Math.abs(q[0]-p)<.01);if(s){pbuild(x0,x1,s[0],s[1],front,Object.assign({},o,s[2]));p=s[1];continue}const nx=sp.find(q=>q[0]>p);let w=5+rnd()*3;const lim=nx?nx[0]:b;if(lim-p-w<3)w=lim-p;pbuild(x0,x1,p,p+w,front,Object.assign({},o));p+=w}}
-function lantern(x,z,h=3.8,col='#ffd08a'){cyl(.08,h,0,x,h/2,z,8,mat('#1a1a1e'));const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.6),mat('#1a1a1e'));arm.position.set(x,h-.1,z);scene.add(arm);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.2,.14,.45,6),bmat(col));hd.position.set(x,h+.1,z);scene.add(hd);const cp=new THREE.Mesh(new THREE.ConeGeometry(.26,.24,6),mat('#1a1a1e'));cp.position.set(x,h+.45,z);scene.add(cp);halo(x,h+.1,z,col,2);light(x,h,z,new THREE.Color(col).getHex(),.8,11);pool(x,z,3.6,col,.24);blockAt(x,z,.3,.3)}
+function __lampMark(){return{c:scene.children.length,l:LS.length,b:BLOCKS.length}}
+function __lampDone(r,x,z){(window.__LAMPS=window.__LAMPS||[]).push({x,z,objs:scene.children.slice(r.c),ls:LS.slice(r.l),bl:BLOCKS.slice(r.b)})}
+function lantern(x,z,...r){const __m=__lampMark();lantern__0(x,z,...r);__lampDone(__m,x,z)}
+function lantern__0(x,z,h=3.8,col='#ffd08a'){cyl(.08,h,0,x,h/2,z,8,mat('#1a1a1e'));const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.6),mat('#1a1a1e'));arm.position.set(x,h-.1,z);scene.add(arm);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.2,.14,.45,6),bmat(col));hd.position.set(x,h+.1,z);scene.add(hd);const cp=new THREE.Mesh(new THREE.ConeGeometry(.26,.24,6),mat('#1a1a1e'));cp.position.set(x,h+.45,z);scene.add(cp);halo(x,h+.1,z,col,2);light(x,h,z,new THREE.Color(col).getHex(),.8,11);pool(x,z,3.6,col,.24);blockAt(x,z,.3,.3)}
 function vespa(x,z,r,col){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,1.3),mat(col));b.position.y=.55;g.add(b);const fr=new THREE.Mesh(new THREE.BoxGeometry(.45,.9,.2),mat(col));fr.position.set(0,.75,.6);g.add(fr);const se=new THREE.Mesh(new THREE.BoxGeometry(.4,.12,.6),mat('#3a2a1a'));se.position.set(0,.86,-.2);g.add(se);const hb=new THREE.Mesh(new THREE.BoxGeometry(.7,.06,.06),mat('#c8ccd2'));hb.position.set(0,1.2,.62);g.add(hb);
  [[0,-.5],[0,.62]].forEach(([a,c])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.14,12),mat('#141414'));w.rotation.z=Math.PI/2;w.position.set(a,.22,c);g.add(w)});g.position.set(x,0,z);g.rotation.y=r;g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);blockAt(x,z,.8,1.4);return g}
 function cafeTable(x,z,cloth){const t=cyl(.4,.05,0,x,.78,z,14,mat(cloth||'#f4f1ea'));cyl(.04,.76,0,x,.38,z,6,mat('#2a2a2a'));[[-.6,0],[.6,0]].forEach(([a,b])=>{box(.4,.05,.4,'#3a3a40',x+a,.45,z+b);box(.04,.5,.4,'#3a3a40',x+a*1.5,.7,z+b)});blockAt(x,z,1.6,.9)}
@@ -1066,8 +1096,12 @@ function tramMesh(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.B
  for(let i=0;i<7;i++)[-1,1].forEach(s=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.9),bmat('#ffe2a8'));w.position.set(s*1.21,2.2,-5.2+i*1.75);w.rotation.y=s*Math.PI/2;g.add(w)});
  const pg=new THREE.Mesh(new THREE.BoxGeometry(.08,2.4,.08),mat('#1a1a1e'));pg.position.set(0,4.2,0);pg.rotation.x=.5;g.add(pg);const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.4),new THREE.MeshBasicMaterial({map:textTex('1 DUOMO',{w:256,h:72,bg:'#101418',fg:'#f2c94c',size:48})}));sg.position.set(0,2.75,6.52);g.add(sg);g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);return g}
 const TRAMS=[{g:tramMesh(),x:-40,z:-64,d:1},{g:tramMesh(),x:30,z:-62,d:-1}];TRAMS.forEach(T=>{T.g.rotation.y=Math.PI/2});
-const MOTOS=[];[[-1,-65.8,'#7ab8c8',10],[1,-60.4,'#e8452c',50],[1,-60.4,'#f2f0e6',-30]].forEach(([d,z,c,o])=>{const v=vespa(0,0,0,c);BLOCKS.pop();v.rotation.y=d>0?Math.PI/2:-Math.PI/2;MOTOS.push({g:v,d,z,x:o})});
-W_TICK.push(dt=>{TRAMS.forEach(T=>{T.x+=T.d*dt*4.2;if(T.x>72)T.x=-72;if(T.x<-72)T.x=72;T.g.position.set(T.x,0,T.z)});MOTOS.forEach(A=>{A.x+=A.d*dt*9;if(A.x>62)A.x=-62;if(A.x<-62)A.x=62;A.g.position.set(A.x,0,A.z)})});
+const MOTOS=[];[[-1,-66.2,'#7ab8c8',10,{shirt:'#2f4f6b',pants:'#2b2b30',hat:'coppola'}],[1,-60.4,'#e8452c',50,{shirt:'#c0392b',pants:'#2b2b30',hair:'#2a1d17'}],[1,-60.4,'#f2f0e6',-30,{shirt:'#f2c94c',pants:'#3a4a6a',hair:'#8a5a2a'}]].forEach(([d,z,c,o,lk])=>{const v=vespa(0,0,0,c);BLOCKS.pop();v.rotation.y=d>0?Math.PI/2:-Math.PI/2;MOTOS.push({g:v,d,z,x:o,v:9,lk,r:null})});
+function honk(){try{const A=window.AudioContext||window.webkitAudioContext;if(!honk.c)honk.c=new A();const c=honk.c,t=c.currentTime;[0,.18].forEach(o=>{const s=c.createOscillator();s.type='square';s.frequency.value=440;const s2=c.createOscillator();s2.type='square';s2.frequency.value=554;const g=c.createGain();g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.05,t+o+.01);g.gain.setValueAtTime(.05,t+o+.12);g.gain.linearRampToValueAtTime(0,t+o+.14);s.connect(g);s2.connect(g);g.connect(c.destination);s.start(t+o);s2.start(t+o);s.stop(t+o+.16);s2.stop(t+o+.16)})}catch(e){}}
+W_TICK.push(dt=>{TRAMS.forEach(T=>{T.x+=T.d*dt*4.2;if(T.x>72)T.x=-72;if(T.x<-72)T.x=72;T.g.position.set(T.x,0,T.z)});const pp=W.player&&W.player.g.visible?W.player.g.position:null;
+ TRAMS.forEach(T=>{const ah=pp?(pp.x-T.x)*T.d:99;const bl=pp&&Math.abs(pp.z-T.z)<1.9&&ah>5&&ah<11;T.v=T.v==null?4.2:T.v;T.v+=((bl?0:4.2)-T.v)*Math.min(1,dt*(bl?3:.8));T.x+=T.d*dt*(T.v-4.2)})
+ MOTOS.forEach(A=>{const ah=pp?(pp.x-A.x)*A.d:99;const bl=pp&&Math.abs(pp.z-A.z)<1.2&&ah>.4&&ah<4.5;A.v+=((bl?0:9)-A.v)*Math.min(1,dt*(bl?7:1.4));if(bl&&!A.hk&&ah<4){A.hk=1;honk()}if(!bl&&ah>6)A.hk=0;A.x+=A.d*dt*A.v;if(A.x>62)A.x=-62;if(A.x<-62)A.x=62;A.g.position.set(A.x,0,A.z);
+  if(!A.r){A.r=person(A.lk);A.r.g.scale.setScalar(.82);scene.add(A.r.g)}const sx=-A.d*.12;A.r.g.position.set(A.x+sx,.42+Math.sin(performance.now()/90+A.z)*.015*(A.v/9),A.z);A.r.g.rotation.y=A.g.rotation.y;if(typeof animate==='function')animate(A.r,0,dt)})});
 /* distant skyline (Milano) */
 for(let i=0;i<60;i++){const a=rnd()*Math.PI*2,r=110+rnd()*90;const x=Math.cos(a)*r,z=10+Math.sin(a)*r;const w=8+rnd()*12,h=10+rnd()*24;const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),nightMat(pick(['#3a3430','#463e36','#2e2a26']),w,h));m.position.set(x,h/2,z);scene.add(m)}
 {const L1=new THREE.Mesh(new THREE.BoxGeometry(7,60,7),nightMat('#2a3038',7,60));L1.position.set(-90,30,120);scene.add(L1);const L2=new THREE.Mesh(new THREE.CylinderGeometry(4,4,70,10),nightMat('#30363e',8,70));L2.position.set(-70,35,140);scene.add(L2)}
@@ -1371,7 +1405,7 @@ const lerpAng=(a,b,t)=>{let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-
 function tagOwner(obj,owner){obj.traverse(m=>m.userData.owner=owner)}
 
 const player=person({paper:{skin:'#f6cfa6',hair:'#5a3418',hairStyle:'spiky',shirt:'#e8452c',pants:'#2b3550',pack:'#f2b632',straps:true,zip:true,shoes:'#f4f4f4',iris:'#3a5a8a',plaster:true,brA:.3,brW:16,hs:1.15,...(GEN==='f'?{hairStyle:'ponytail',lashes:true,brA:-.1,brW:12,blush:true,plaster:false}:{})},face:{hair:'spiky',eyes:'anime',brows:'angry',mouth:'grin',iris:'#3a5a8a',extras:['bandaid']}});
-W.player=player;player.g.position.set(0,0,-61);player.g.rotation.y=0;scene.add(player.g);
+W.player=player;player.g.position.set(0,0,-57.2);player.g.rotation.y=0;scene.add(player.g);
 W.wear=v=>{S.wear=v;save();player.spec.stole='#c0392b';for(const k in player.tex)delete player.tex[k];player.view='';toast('Du knyter skjerfet rundt halsen – molto elegante!')};if(S.wear)player.spec.stole='#c0392b';
 const fill=new THREE.PointLight(0xffe6c8,.55,7,2);scene.add(fill);
 const ring=new THREE.Mesh(new THREE.RingGeometry(.7,.9,32),new THREE.MeshBasicMaterial({color:0xf2b632,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
@@ -1565,6 +1599,50 @@ mkInt({kind:'akhara',pos:[21.6,-2.3],title:'Scuola di cucina · Chef Paolo',sub:
   O.pnest=G(O.plate,0,.07,0);for(let i=0;i<8;i++){const t=M(new THREE.TorusGeometry(.06+i*.02,.009,5,24,Math.PI*1.7),ph(0xf2d07a,20),0,.01+i*.012,0,O.pnest);t.rotation.set(Math.PI/2+(Math.random()-.5)*.4,0,i*.9)}
   for(let i=0;i<6;i++){const a=i*1.05;const c=G(O.plate,Math.cos(a)*.24,.06,Math.sin(a)*.24);M(new THREE.SphereGeometry(.05,12,6,0,Math.PI*2,0,Math.PI/2),ph(0xd8ccb4,30),0,0,0,c).rotation.x=Math.PI;SPH(.03,ph(0xf2b48a,30),0,.005,0,c,1,.5,1);const t=M(new THREE.SphereGeometry(.05,12,6,0,Math.PI*2,0,Math.PI/2),ph(0xc8b89c,30),0,0,-.03,c);t.rotation.x=-1}
   [O.V,pot,O.water,O.spa,pan,O.nest,O.lid,O.wine,O.plate,...O.garlic,...O.chili,...O.clams,...O.pars,...O.clams.map(c=>c.userData.top)].forEach(keep)}
+
+ /* ---------- generic dish builder (data-driven recipes) ---------- */
+ let GEN=null;
+ function spot(D,i,n,sd){const rr=j=>{const x=Math.sin(j*12.9898+sd*7.13)*43758.5453;return x-Math.floor(x)};if(D.round){const a=i*2.399+sd,r=Math.sqrt((i+.5)/n)*D.r*.8;return[Math.cos(a)*r,Math.sin(a)*r]}const c=Math.max(1,Math.round(Math.sqrt(n*D.w/D.d))),rw=Math.ceil(n/c);const cx=i%c,cz=Math.floor(i/c);return[(-D.w/2+(cx+.5)*D.w/c)*.86+(rr(i)-.5)*.06,(-D.d/2+(cz+.5)*D.d/rw)*.86+(rr(i+9)-.5)*.06]}
+ const ING={
+  layer:(g,m,D,h)=>{const me=D.round?new THREE.Mesh(new THREE.CylinderGeometry(D.r*.93,D.r*.93,.03,32),m):new THREE.Mesh(new THREE.BoxGeometry(D.w*.95,.03,D.d*.95),m);me.position.y=h+.015;me.receiveShadow=true;g.add(me);return .03},
+  sheet:(g,m,D,h)=>{const me=D.round?new THREE.Mesh(new THREE.CylinderGeometry(D.r*.9,D.r*.9,.014,32),m):new THREE.Mesh(new THREE.BoxGeometry(D.w*.92,.014,D.d*.92),m);me.position.y=h+.007;me.castShadow=true;g.add(me);return .014},
+  bread:(g,m,D,h)=>{[[-.2,-.13],[.2,-.13],[-.2,.13],[.2,.13]].forEach(([x,z],i)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(.34,.06,.22),m);me.position.set(x,h+.03,z);me.rotation.y=(i-1.5)*.08;me.castShadow=true;g.add(me)});return .06},
+  slices:(g,m,D,h,i0)=>{const n=7;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.025,16),m);const[x,z]=spot(D,i,n,i0);me.position.set(x,h+.013+i*.003,z);me.castShadow=true;g.add(me)}return .012},
+  cubes:(g,m,D,h,i0)=>{const n=16;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.BoxGeometry(.055,.055,.055),m);const[x,z]=spot(D,i,n,i0);me.position.set(x,h+.03,z);me.rotation.set(i,i*2,i*3);me.castShadow=true;g.add(me)}return .012},
+  balls:(g,m,D,h,i0)=>{const n=9;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.SphereGeometry(.062,12,8),m);const[x,z]=spot(D,i,n,i0);me.position.set(x,h+.05,z);me.scale.y=.8;me.castShadow=true;g.add(me)}return .02},
+  chunks:(g,m,D,h,i0)=>{const n=5;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.IcosahedronGeometry(.1,0),m);const[x,z]=spot(D,i,n,i0);me.position.set(x,h+.07,z);me.scale.y=.6;me.rotation.y=i;me.castShadow=true;g.add(me)}return .04},
+  leaves:(g,m,D,h,i0)=>{const n=7;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.CircleGeometry(.065,10),m);const[x,z]=spot(D,i,n,i0+3);me.position.set(x,h+.025,z);me.scale.set(1.7,1,1);me.rotation.set(-Math.PI/2,0,i*1.1);g.add(me)}return 0},
+  powder:(g,m,D,h,i0)=>{const n=60;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.BoxGeometry(.02,.012,.02),m);const[x,z]=spot(D,i,n,i0+5);me.position.set(x,h+.012,z);me.rotation.y=i;g.add(me)}return 0},
+  drizzle:(g,m,D,h)=>{if(D.round){const me=new THREE.Mesh(new THREE.TorusGeometry(D.r*.5,.013,4,40),m);me.rotation.x=Math.PI/2;me.position.y=h+.02;g.add(me)}else{for(let i=0;i<4;i++){const me=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,D.w*.8,5),m);me.rotation.z=Math.PI/2;me.rotation.y=.25*(i%2?1:-1);me.position.set(0,h+.02,-D.d*.3+i*D.d*.2);g.add(me)}}return 0},
+  strands:(g,m,D,h)=>{for(let i=0;i<10;i++){const me=new THREE.Mesh(new THREE.TorusGeometry(.12+i*.025,.01,5,26,Math.PI*1.7),m);me.rotation.set(Math.PI/2+(Math.sin(i*3)*.25),0,i*.7);me.position.y=h+.03+i*.006;g.add(me)}return .07},
+  tubes:(g,m,D,h)=>{for(let i=0;i<4;i++){const me=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.36,14,1,true),new THREE.MeshPhongMaterial({color:m.color,side:THREE.DoubleSide,shininess:30}));me.userData.tint=true;me.rotation.z=Math.PI/2;me.rotation.y=(i-1.5)*.12;me.position.set(0,h+.06,-.3+i*.2);me.castShadow=true;g.add(me)}return .1},
+  sticks:(g,m,D,h,i0)=>{const n=8;for(let i=0;i<n;i++){const me=new THREE.Mesh(new THREE.BoxGeometry(.28,.035,.08),m);const cx=i%2,cz=i>>1;me.position.set(-D.w*.22+cx*D.w*.44,h+.02,-D.d*.36+cz*D.d*.24);me.castShadow=true;g.add(me)}return .035}};
+ const CONT={
+  board:Gc=>{C(.72,.72,.05,ph(0xc8975a,10),0,.025,0,Gc,28);B(.5,.04,.16,ph(0xb8874a,8),.95,.025,0,Gc);return{round:true,r:.64,base:.05}},
+  plate:Gc=>{C(.62,.5,.04,ph(0xffffff,110),0,.02,0,Gc,32);C(.48,.48,.004,ph(0xe8eef4,110),0,.042,0,Gc,32);M(new THREE.TorusGeometry(.58,.012,4,40),ph(0x2f6db8,60),0,.042,0,Gc).rotation.x=Math.PI/2;return{round:true,r:.48,base:.044}},
+  pan:Gc=>{M(new THREE.CylinderGeometry(.62,.55,.15,32,1,true),new THREE.MeshPhongMaterial({color:0x2a2a30,shininess:70,side:THREE.DoubleSide}),0,.075,0,Gc);C(.55,.55,.02,ph(0x3a3a40,40),0,.01,0,Gc,32);const hd=B(.7,.05,.08,ph(0x1a1a1e),-.95,.12,0,Gc);hd.rotation.z=-.15;C(.5,.5,.01,new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.0}),0,-.02,0,Gc);return{round:true,r:.52,base:.022}},
+  dish:Gc=>{const cm=ph(0xd8d0c0,60),om=ph(0xb0553a,20);B(1.36,.03,.9,cm,0,.015,0,Gc);[[0,.45,1.36,.06],[0,-.45,1.36,.06]].forEach(([x,z,w,d])=>B(w,.18,d,om,x,.09,z,Gc));[[.68,0],[-.68,0]].forEach(([x,z])=>B(.06,.18,.96,om,x,.09,z,Gc));return{round:false,w:1.26,d:.8,base:.032}}};
+ const BROWN=new THREE.Color(0x7a4a1a);
+ function buildGen(L){if(O.Gc){root.remove(O.Gc)}const Gc=O.Gc=G(root,.35,.97,-1.05);Gc.userData.home=Gc.position.clone();const D=CONT[L.cont||'board'](Gc);let h=D.base;
+  const tools=O.T={};tools.knife=G(Gc,.8,.2,.35);B(.34,.08,.012,ph(0xd8dce2,120),0,0,0,tools.knife);B(.16,.05,.04,ph(0x3a2a1a),-.24,0,0,tools.knife);
+  tools.spoon=G(Gc,0,.3,0);SPH(.07,ph(0x8a5a2a,10),0,0,0,tools.spoon,1,.4,1);const sh=C(.016,.016,.6,ph(0x8a5a2a,10),.18,.26,0,tools.spoon,6);sh.rotation.z=-.7;
+  tools.bottle=G(Gc,.55,.75,.1);C(.08,.08,.3,ph(0x8aa8b8,80),0,0,0,tools.bottle);C(.03,.03,.12,ph(0x8aa8b8,80),0,.2,0,tools.bottle,8);tools.stream=C(.009,.009,1,new THREE.MeshBasicMaterial({color:0xffffff}),0,0,0,Gc,6);
+  Object.values(tools).forEach(t=>{t.visible=false;keep(t)});
+  GEN={L,D,groups:[],bake:L.steps.findIndex(s=>s[2]==='bake')};
+  L.steps.forEach((st,i)=>{const g=G(Gc,0,0,0);let dh=0;if(st[0]&&ING[st[0]]){const c=new THREE.Color(st[1]);const m=new THREE.MeshPhongMaterial({color:c,shininess:st[0]==='layer'||st[0]==='drizzle'?90:20,transparent:st[0]==='drizzle',opacity:st[0]==='drizzle'?.85:1});m.userData.c0=c.clone();g.userData.m=m;dh=ING[st[0]](g,m,D,h,i);g.children.forEach(ch=>{if(ch.userData.tint){ch.material.userData.c0=c.clone()}})}h+=dh;g.userData.st=st;g.userData.top=h;keep(g);g.children.forEach(keep);GEN.groups.push(g)});GEN.top=h}
+ function genTint(s){GEN.groups.forEach((g,i)=>{const baked=GEN.bake>=0&&i<GEN.bake&&s>GEN.bake;g.traverse(o=>{const mm=o.material;if(mm&&mm.userData&&mm.userData.c0)mm.color.copy(mm.userData.c0).lerp(BROWN,baked?.3:0)})})}
+ function genApply(s){O.Gc.visible=true;O.Gc.position.copy(O.Gc.userData.home);O.Gc.scale.set(1,1,1);O.Gc.rotation.set(0,0,0);Object.values(O.T).forEach(t=>{t.visible=false;reset(t)});GEN.groups.forEach((g,i)=>{g.visible=i<s;reset(g);g.children.forEach(reset);g.children.forEach(c=>c.visible=true)});genTint(s)}
+ const GDUR={drop:1.7,sprinkle:1.6,pour:1.8,chop:2.2,stir:2.2,bake:3.4,chill:2.6,boil:2,fry:2,toss:2.2};
+ function genAnim(i,a,k){const g=GEN.groups[i],T=O.T,Gc=O.Gc,ch=g.children,top=GEN.top;const fall=(H,spin)=>ch.forEach((m,j)=>{const b=BASE[m.uuid];if(!b)return;const t=cl(k*1.6-j*(.9/Math.max(1,ch.length)));m.visible=t>0;m.position.y=b.p.y+(1-ez(t))*H;if(spin)m.rotation.x=b.r.x+(1-t)*spin});
+  const gp=Gc.position;
+  if(a==='drop'||a==='boil'||a==='fry'){fall(1.3,3);if(a==='boil'&&Math.random()<.5)puff(gp.x+(Math.random()-.5)*.6,gp.y+.2,gp.z,1,{c:'#ffffff',sp:.2,up:.8,sz:.25,life:1.4,op:.4,grow:2});if(a==='fry'&&Math.random()<.6)puff(gp.x+(Math.random()-.5)*.6,gp.y+.15,gp.z,1,{c:Math.random()<.3?'#ffb040':'#ffffff',add:Math.random()<.3,sp:.4,up:.6,sz:.12,life:.6,op:.5});if(a==='boil'&&ch.length===1){const sc=Math.max(.02,ez(k));g.scale.set(sc,1,sc)}}
+  else if(a==='sprinkle'){fall(.9,0);if(k<.7&&Math.random()<.5)puff(gp.x,gp.y+.5,gp.z,1,{c:'#ffffff',sp:.3,up:-.2,sz:.08,life:.7,op:.5})}
+  else if(a==='pour'){const sc=Math.max(.02,ez(k));g.scale.set(sc,1,sc);T.bottle.visible=k<.92;T.bottle.position.set(.55,.75,.1);T.bottle.rotation.z=Math.min(1.9,k*5);T.bottle.children.forEach(c=>c.material.color.copy(g.userData.m?g.userData.m.color:new THREE.Color('#8aa8b8')).lerp(new THREE.Color('#ffffff'),.25));T.stream.visible=k>.15&&k<.85;T.stream.material.color.copy(g.userData.m?g.userData.m.color:new THREE.Color('#fff'));T.stream.position.set(.25+Math.cos(k*9)*.12,.45,Math.sin(k*9)*.12);T.stream.scale.y=.55}
+  else if(a==='chop'){T.knife.visible=k<.6;T.knife.position.set(.85,.12+Math.abs(Math.sin(k*Math.PI*9))*.18,.35);T.knife.rotation.z=-Math.abs(Math.sin(k*Math.PI*9))*.4;if(k<.55){ch.forEach(m=>m.visible=false);if(Math.random()<.3)puff(gp.x+.85,gp.y+.1,gp.z+.35,1,{c:g.userData.m?'#'+g.userData.m.color.getHexString():'#fff',sp:.6,up:.8,g:3,sz:.04,life:.5,grow:0,op:1})}else{const kk=(k-.55)/.45;ch.forEach((m,j)=>{const b=BASE[m.uuid];const t=cl(kk*1.5-j*.03);m.visible=true;m.position.set(.85+(b.p.x-.85)*ez(t),b.p.y+Math.sin(t*Math.PI)*.35,.35+(b.p.z-.35)*ez(t))})}}
+  else if(a==='stir'){if(ch.length===1&&g.userData.m){const sc=Math.max(.02,ez(cl(k*1.5)));g.scale.set(sc,1,sc)}else if(ch.length>1)fall(1,2);T.spoon.visible=k<.95;const an=k*Math.PI*6;T.spoon.position.set(Math.cos(an)*.25,top+.12,Math.sin(an)*.25);GEN.groups.forEach((gg,j)=>{if(j<=i)gg.rotation.y=BASE[gg.uuid].r.y+ez(k)*Math.PI*2})}
+  else if(a==='toss'){const w=Math.sin(k*Math.PI*5);Gc.rotation.z=w*.12;GEN.groups.forEach((gg,j)=>{if(j<=i)gg.position.y=Math.max(0,w)*.3*(1-k)});if(ch.length)fall(1,2)}
+  else if(a==='bake'){const home=Gc.userData.home,ov=O.ovenMouth;let p;if(k<.3)p=ez(k/.3);else if(k<.7)p=1;else p=1-ez((k-.7)/.3);Gc.position.set(home.x+(ov.x-home.x)*p,home.y+(ov.y-.08-home.y)*p,home.z+(ov.z-.15-home.z)*p);const sc=1-.35*p;Gc.scale.setScalar(sc);genTint(k>.5?stage:stage-1);if(k>.3&&k<.7&&Math.random()<.6)puff(ov.x,ov.y+.1,ov.z,1,{c:Math.random()<.5?'#ff8a2a':'#ffd23a',add:1,sp:.3,up:1,sz:.25,life:.6})}
+  else if(a==='chill'){if(Math.random()<.7)puff(gp.x+(Math.random()-.5)*1.1,gp.y+.3+Math.random()*.4,gp.z+(Math.random()-.5)*.7,1,{c:'#bfe8ff',add:1,sp:.1,up:.1,sz:.12,life:1,op:.9,grow:.2});const s=1+Math.sin(k*Math.PI*4)*.02;Gc.scale.set(s,1,s)}}
  function build(){if(built)return;built=true;root=new THREE.Group();root.position.set(KX,0,KZ);scene.add(root);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.MeshLambertMaterial({map:floorTex()}));fl.rotation.x=-Math.PI/2;fl.position.set(0,.01,1);fl.receiveShadow=true;root.add(fl);
   const tt=tileTex();tt.repeat.set(10,3);const wall=new THREE.Mesh(new THREE.PlaneGeometry(14,4.2),new THREE.MeshLambertMaterial({map:tt}));wall.position.set(0,2.1,-3);wall.receiveShadow=true;root.add(wall);
@@ -1590,10 +1668,10 @@ mkInt({kind:'akhara',pos:[21.6,-2.3],title:'Scuola di cucina · Chef Paolo',sub:
   light(KX-.5,2.8,KZ-.6,0xffe2b0,1,9);light(KX+4.4,1.4,KZ-.6,0xff8a3a,1.2,6);light(KX-3.6,2.8,KZ+.6,0xffd8a0,.7,8);light(KX+1.6,3,KZ+2.4,0xfff0d8,.6,9);light(KX-2,1.6,KZ-1.2,0xffa060,.4,3);
   buildPizza();buildVong();
   CH=person({paper:Object.assign({},CHEF)});CH.g.position.set(KX-.2,0,KZ-2.05);scene.add(CH.g);CH.g.visible=false;CH.home=new THREE.Vector3()}
- function seatMe(){if(ME)scene.remove(ME.g);const sp=Object.assign({},W.player.spec,{hat:'chef',apron:'#ffffff',item:''});ME=person({paper:sp});ME.g.position.set(KX+(rk==='pizza'?-1.55:.45),0,KZ+.3);scene.add(ME.g)}
+ function seatMe(){if(ME)scene.remove(ME.g);const sp=Object.assign({},W.player.spec,{hat:'chef',apron:'#ffffff',item:''});ME=person({paper:sp});ME.g.position.set(KX+(rk==='vongole'?.45:-1.55),0,KZ+.3);scene.add(ME.g)}
  /* ---------- state per stage ---------- */
  const vis=(o,v)=>{(Array.isArray(o)?o:[o]).forEach(m=>m.visible=v)};
- function applyState(s){const P=rk==='pizza';O.P.visible=P;O.V.visible=!P;O.plate.visible=false;
+ function applyState(s){if(O.Gc)O.Gc.visible=false;if(rk==='gen'){O.P.visible=false;O.V.visible=false;O.plate.visible=false;O.slice.visible=false;genApply(s);return}const P=rk==='pizza';O.P.visible=P;O.V.visible=!P;O.plate.visible=false;
   [O.P,O.disk,O.sauce,O.oil,O.slice,O.pin,O.ladle,O.bottle,O.peel,O.flour,O.well,O.ball,...O.mozz,...O.basil].forEach(reset);
   [O.V,O.pot,O.water,O.spa,O.pan,O.nest,O.lid,O.wine,O.plate,...O.garlic,...O.chili,...O.clams,...O.pars,...O.clams.map(c=>c.userData.top)].forEach(reset);
   O.stream.visible=false;O.board.visible=true;vis([O.pin,O.ladle,O.bottle,O.peel,O.slice,O.lid,O.wine],false);
@@ -1631,37 +1709,40 @@ mkInt({kind:'akhara',pos:[21.6,-2.3],title:'Scuola di cucina · Chef Paolo',sub:
   salta:{d:2.4,cam:'dish',f(k){const q=ez(cl(k*1.4));O.nest.visible=q>.05;const t=q;O.nest.position.set(-1.05*(1-t),.12+Math.sin(t*Math.PI)*.9,0);O.nest.scale.setScalar(.5+.5*t);if(k>.7){const w=Math.sin((k-.7)*Math.PI*6);O.pan.rotation.z=w*.18;O.nest.position.y=.12+Math.max(0,w)*.25;O.clams.forEach(c=>c.position.y=BASE[c.uuid].p.y+Math.max(0,w)*.2)}O.spa.visible=k<.15}},
   prezzemolo:{d:1.8,cam:'dish',f(k){drop(O.pars,k,1)}}};
  function stepKey(i){const k=(rk==='pizza'?['farina','acqua','impasta','stendi','lancia','sugo','mozzarella','basilico','olio','forno']:['pentola','spaghetti','olio_v','aglio','peperoncino','vongole','vino','coperchio','salta','prezzemolo'])[i];return k}
- function focus(){return rk==='pizza'?tl.set(KX+O.P.position.x,O.P.position.y,KZ+O.P.position.z):tl.set(KX+O.V.position.x+(stage>=3?.3:-.5),1.1,KZ+O.V.position.z)}
+ function focus(){if(rk==='gen'){const p=O.Gc.position;return tl.set(KX+p.x,p.y,KZ+p.z)}return rk==='pizza'?tl.set(KX+O.P.position.x,O.P.position.y,KZ+O.P.position.z):tl.set(KX+O.V.position.x+(stage>=3?.3:-.5),1.1,KZ+O.V.position.z)}
  /* ---------- mishaps ---------- */
+ function spotL(){return rk==='gen'?O.Gc.position:rk==='pizza'?O.P.position:tmp.set(O.V.position.x+.5,O.V.position.y,O.V.position.z)}
  function mishap(k){mis={k,t:0};if(O.hat)O.hat.visible=false;shake=.5;const c=CH.g.position,hx=c.x-KX,hz=c.z-KZ;
   if(k==='farina'){setExpr(CH,'surprised',3.2);puff(hx,1.8,hz+.3,40,{c:'#ffffff',sp:1.4,up:.6,sz:.45,life:1.8,grow:2.5});CH.mat.emissive.setRGB(1,1,1);CH.flour=1;camMode='chef'}
   else if(k==='testa'){setExpr(CH,'surprised',3.4);camMode='chef';if(!O.hat){O.hat=new THREE.Group();const d=new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.05,24),ph(0xf2dcb0,10));O.hat.add(d);for(let i=0;i<6;i++){const dr=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),ph(0xf2dcb0,10));dr.scale.y=2;const a=i*1.05;dr.position.set(Math.cos(a)*.36,-.1,Math.sin(a)*.36);O.hat.add(dr)}const s=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.012,24),ph(0xd0302a,50));s.position.y=.03;O.hat.add(s);root.add(O.hat)}
-   O.hat.visible=true;O.hatS=new THREE.Vector3(rk==='pizza'?O.P.position.x:O.V.position.x+.5,1.1,rk==='pizza'?O.P.position.z:O.V.position.z)}
-  else if(k==='splat'){setExpr(CH,'angry',3);splat(rk==='pizza'?0xc0302a:0xe8c050,7);for(let i=0;i<3;i++)puff(rk==='pizza'?O.P.position.x:O.V.position.x+.5,1.1,-1,12,{c:rk==='pizza'?'#c0302a':'#e8c050',sp:2.4,up:2,g:6,sz:.1,life:1,grow:.3,op:1});camMode='wide'}
-  else if(k==='fuoco'){setExpr(CH,'angry',3.2);const x=O.V.position.x+.5;for(let i=0;i<5;i++)puff(x,1.1,-1.1,10,{c:i%2?'#ff8a2a':'#ffd23a',add:1,sp:.6,up:3.2,sz:.45,life:.9,grow:1});puff(x,1.6,-1.1,14,{c:'#3a3030',sp:.4,up:1.2,sz:.5,life:2.2,op:.6,grow:2});camMode='dish'}
-  else if(k==='splash'){setExpr(CH,'surprised',3);const x=O.V.position.x-.55;puff(x,1.45,-1.1,50,{c:'#8ad0ff',sp:2.2,up:3,g:9,sz:.07,life:1.2,grow:.2,op:1});puff(x,1.5,-1.1,10,{c:'#ffffff',sp:.5,up:1,sz:.4,life:1.4,op:.5});camMode='chef'}
+   O.hat.visible=true;const sp=spotL();O.hatS=new THREE.Vector3(sp.x,1.1,sp.z)}
+  else if(k==='splat'){setExpr(CH,'angry',3);let sc=rk==='pizza'?'#c0302a':'#e8c050';if(rk==='gen'){const g=[...GEN.groups].slice(0,Math.max(1,stage)).reverse().find(g=>g.userData.m);if(g)sc='#'+g.userData.m.userData.c0.getHexString()}splat(new THREE.Color(sc).getHex(),7);const sx=spotL().x;for(let i=0;i<3;i++)puff(sx,1.1,-1,12,{c:sc,sp:2.4,up:2,g:6,sz:.1,life:1,grow:.3,op:1});camMode='wide'}
+  else if(k==='fuoco'){setExpr(CH,'angry',3.2);const x=spotL().x;for(let i=0;i<5;i++)puff(x,1.1,-1.1,10,{c:i%2?'#ff8a2a':'#ffd23a',add:1,sp:.6,up:3.2,sz:.45,life:.9,grow:1});puff(x,1.6,-1.1,14,{c:'#3a3030',sp:.4,up:1.2,sz:.5,life:2.2,op:.6,grow:2});camMode='dish'}
+  else if(k==='splash'){setExpr(CH,'surprised',3);const x=rk==='gen'?spotL().x:O.V.position.x-.55;puff(x,1.45,-1.1,50,{c:'#8ad0ff',sp:2.2,up:3,g:9,sz:.07,life:1.2,grow:.2,op:1});puff(x,1.5,-1.1,10,{c:'#ffffff',sp:.5,up:1,sz:.4,life:1.4,op:.5});camMode='chef'}
   setExpr(ME,'surprised',2.6)}
  /* ---------- API ---------- */
- function start(r){build();rk=r;stage=0;anim=null;mis=null;time=0;camT=0;camMode='wide';winT=0;seatMe();CH.g.visible=true;setExpr(CH,'default',.1);CH.mat.emissive.setHex(0x9a9a9a);CH.flour=0;if(O.hat)O.hat.visible=false;SPL.forEach(s=>root.remove(s.m));SPL.length=0;PT.forEach(p=>p.s.visible=false);
+ function start(L){build();rk=L.kind;if(rk==='gen')buildGen(L);stage=0;anim=null;mis=null;time=0;camT=0;camMode='wide';winT=0;seatMe();CH.g.visible=true;setExpr(CH,'default',.1);CH.mat.emissive.setHex(0x9a9a9a);CH.flour=0;if(O.hat)O.hat.visible=false;SPL.forEach(s=>root.remove(s.m));SPL.length=0;PT.forEach(p=>p.s.visible=false);
   applyState(0);savedCam=camera.position.clone();camPos.set(KX+.6,2.6,KZ+4.8);look.set(KX,1.2,KZ-1.2);camera.position.copy(camPos);
   assignLights({x:KX,z:KZ-.5});ovenL=PL.find(l=>Math.abs(l.position.x-(KX+4.4))<.1)||null;fill.position.set(KX+1,2.6,KZ+2.4);fill.intensity=.35;if(bloom){if(bs==null)bs=bloom.strength;bloom.strength=.22}
   W.player.g.visible=false;on=true;window.KU3D_ON=true;window.K3CUR=K;document.body.classList.add('ku3d')}
- function stop(){if(!on)return;on=false;window.KU3D_ON=false;window.K3CUR=null;document.body.classList.remove('ku3d');if(CH)CH.g.visible=false;if(ME){scene.remove(ME.g);ME=null}W.player.g.visible=true;if(bloom&&bs!=null){bloom.strength=bs;bs=null}fill.intensity=.55;if(savedCam)camera.position.copy(savedCam);PT.forEach(p=>p.s.visible=false);plT=0}
- function ev(t,d={}){if(!on)return 0;
-  if(t==='step'){const key=stepKey(stage);const S=STEP[key];stage++;applyState(stage);anim={S,t:0,d:S.d};camMode=S.cam;camT=0;CH.hop=1;setExpr(CH,'laugh',S.d+.6);setExpr(ME,'laugh',1.4);S.f(0);return S.d}
+ function stop(){if(!on)return;on=false;window.KU3D_ON=false;window.K3CUR=null;document.body.classList.remove('ku3d');if(CH)CH.g.visible=false;if(ME){scene.remove(ME.g);ME=null}W.player.g.visible=true;if(bloom&&bs!=null){bloom.strength=bs;bs=null}fill.intensity=.55;if(savedCam)camera.position.copy(savedCam);PT.forEach(p=>p.s.visible=false);plT=0;window.__LI=1}
+ function ev(t,d={}){if(!on)return 0;if(t==='step'&&anim){try{anim.S.f(1)}catch(e){}anim=null;applyState(stage)}
+  if(t==='step'&&rk==='gen'){const i=stage;const a=GEN.L.steps[i][2]||'drop';const S={d:GDUR[a]||1.8,cam:a==='bake'?'oven':'dish',f:k=>genAnim(i,a,k),a};stage++;applyState(stage);anim={S,t:0,d:S.d,t0:performance.now()};camMode=S.cam;camT=0;CH.hop=1;setExpr(CH,'laugh',S.d+.6);setExpr(ME,'laugh',1.4);S.f(0);return S.d}
+  if(t==='step'){const key=stepKey(stage);const S=STEP[key];stage++;applyState(stage);anim={S,t:0,d:S.d,t0:performance.now()};camMode=S.cam;camT=0;CH.hop=1;setExpr(CH,'laugh',S.d+.6);setExpr(ME,'laugh',1.4);S.f(0);return S.d}
   if(t==='mishap')mishap(d.k);
   if(t==='nod'){setExpr(ME,'laugh',1);ME.pop=.6;CH.pop=.5}
   if(t==='say'){camMode='wide';camT=0}
   if(t==='win'){camMode='win';camT=0;winT=0;setExpr(CH,'laugh',99);setExpr(ME,'laugh',99);CH.pop=1;ME.pop=1;
-   if(rk==='vongole'){O.plate.visible=true;O.plate.scale.setScalar(.01)}else{O.slice.visible=true}
+   if(rk==='vongole'){O.plate.visible=true;O.plate.scale.setScalar(.01)}else if(rk==='pizza'){O.slice.visible=true}
    for(let i=0;i<4;i++)setTimeout(()=>{if(on)puff(0,3.2,-.6,30,{c:['#2f9e4a','#ffffff','#d0302a','#f2c94c'][i],sp:2,up:.2,g:1.5,sz:.09,life:3,grow:0,op:1})},i*250)}
   return 0}
  function tick(dt){if(!on)return;time+=dt;camT+=dt;
-  if(anim){anim.t+=dt;const k=Math.min(1,anim.t/anim.d);anim.S.f(k);if(k>=1){anim=null;applyState(stage);setTimeout(()=>{if(on&&!anim&&camMode!=='win')camMode='wide'},350)}}
+  if(anim){anim.t=(performance.now()-anim.t0)/1000;const k=Math.min(1,anim.t/anim.d);anim.S.f(k);if(k>=1){anim=null;applyState(stage);setTimeout(()=>{if(on&&!anim&&camMode!=='win')camMode='wide'},350)}}
   ptick(dt);SPL.forEach(s=>{s.t-=dt;if(s.t<1)s.m.material.opacity=Math.max(0,s.t)});for(let i=SPL.length-1;i>=0;i--)if(SPL[i].t<=0){root.remove(SPL[i].m);SPL.splice(i,1)}
   /* oven fire + steam + bubbles */O.fire.forEach((s,i)=>{const h=.35+Math.sin(time*9+i*1.7)*.12+(anim&&anim.S===STEP.forno?.25:0);s.scale.set(.32,h,1);s.position.y=1.12+h*.3});O.glow.material.opacity=.4+Math.sin(time*7)*.1;if(ovenL)ovenL.intensity=1.1+Math.sin(time*11)*.25+Math.sin(time*5.3)*.15;
   if(rk==='vongole'&&stage>=1&&Math.random()<dt*6)puff(O.V.position.x-.55,1.5,O.V.position.z,1,{c:'#ffffff',sp:.12,up:.6,sz:.25,life:2,op:.25,grow:2});
   if(rk==='vongole'&&stage>=1){O.water.position.y=.46+Math.sin(time*12)*.004;O.burn.forEach((b,i)=>b.material.color.setHSL(.07,1,.5+Math.sin(time*13+i)*.08))}
+  if(rk==='gen'&&GEN&&GEN.bake>=0&&stage>GEN.bake&&Math.random()<dt*4)puff(O.Gc.position.x,1.1,O.Gc.position.z,1,{c:'#ffffff',sp:.1,up:.5,sz:.2,life:1.8,op:.25,grow:2});
   if(rk==='pizza'&&stage>=10&&Math.random()<dt*4)puff(O.P.position.x,1.1,O.P.position.z,1,{c:'#ffffff',sp:.1,up:.5,sz:.2,life:1.8,op:.25,grow:2});
   if(rk==='vongole'&&stage>=4&&stage<9&&Math.random()<dt*5)puff(O.V.position.x+.5,1.1,O.V.position.z,1,{c:'#ffffff',sp:.15,up:.5,sz:.15,life:1,op:.3});
   /* mishap follow-ups */if(mis){mis.t+=dt;
@@ -1669,18 +1750,18 @@ mkInt({kind:'akhara',pos:[21.6,-2.3],title:'Scuola di cucina · Chef Paolo',sub:
    if(mis.t>2.8)mis=null}
   if(CH.flour>0){CH.flour=Math.max(0,CH.flour-dt*.35);const v=.6+.4*CH.flour;CH.mat.emissive.setRGB(v,v,v);if(CH.flour<=0)CH.mat.emissive.setHex(0x9a9a9a)}
   /* chef walks to the action */
-  const want=rk==='pizza'?(anim&&anim.S===STEP.forno?2.9:-.25):(stage>=6?-1.3:-2.2);const cx=CH.g.position.x-KX;CH.g.position.x+=((want-cx)*Math.min(1,dt*3));CH.hop=Math.max(0,(CH.hop||0)-dt*1.5);
+  const want=rk==='gen'?(anim&&anim.S.a==='bake'?2.9:-.25):rk==='pizza'?(anim&&anim.S===STEP.forno?2.9:-.25):(stage>=6?-1.3:-2.2);const cx=CH.g.position.x-KX;CH.g.position.x+=((want-cx)*Math.min(1,dt*3));CH.hop=Math.max(0,(CH.hop||0)-dt*1.5);
   CH.g.position.y=Math.abs(Math.sin(time*7))*.06*CH.hop*2+(mis&&mis.k==='splat'?Math.abs(Math.sin(time*14))*.05:0);CH.g.rotation.y=lerpAng(CH.g.rotation.y,Math.atan2(camera.position.x-CH.g.position.x,camera.position.z-CH.g.position.z)*.4,Math.min(1,dt*4));animate(CH,Math.abs(want-cx)>.1?2:0,dt);
-  {const fx=KX+(rk==='pizza'?O.P.position.x:O.V.position.x),fz=KZ-1.05;ME.g.rotation.y=lerpAng(ME.g.rotation.y,Math.atan2(fx-ME.g.position.x,fz-ME.g.position.z)*.45,Math.min(1,dt*3))}ME.g.position.y=Math.abs(Math.sin(time*3))*.015;animate(ME,0,dt);
-  if(camMode==='win'){winT+=dt;if(rk==='vongole'){const q=ez(cl(winT/1));O.plate.scale.setScalar(Math.max(.01,q));O.plate.position.y=.97+(1-q)*.6}else{const q=ez(cl(winT/1.2));O.slice.position.set(q*.1,.08+q*.55,q*.25);O.slice.rotation.x=-q*.5}}
+  {const fx=KX+(rk==='gen'?O.Gc.position.x:rk==='pizza'?O.P.position.x:O.V.position.x),fz=KZ-1.05;ME.g.rotation.y=lerpAng(ME.g.rotation.y,Math.atan2(fx-ME.g.position.x,fz-ME.g.position.z)*.45,Math.min(1,dt*3))}ME.g.position.y=Math.abs(Math.sin(time*3))*.015;animate(ME,0,dt);
+  if(camMode==='win'){winT+=dt;if(rk==='gen'){const q=ez(cl(winT/1.2));O.Gc.position.y=.97+q*.08;O.Gc.rotation.y=Math.sin(winT*1.5)*.15}else if(rk==='vongole'){const q=ez(cl(winT/1));O.plate.scale.setScalar(Math.max(.01,q));O.plate.position.y=.97+(1-q)*.6}else{const q=ez(cl(winT/1.2));O.slice.position.set(q*.1,.08+q*.55,q*.25);O.slice.rotation.x=-q*.5}}
   /* camera */
   const asp=camera.aspect||1.5,port=asp<1,m=port?1.5:1;let cp,lk;const F=focus();
   if(camMode==='dish'){cp=tmp.set(F.x+.5*m,F.y+1.25*m,F.z+1.55*m);lk=new THREE.Vector3(F.x,F.y+.1-(port?.25:0),F.z)}
   else if(camMode==='up'){const y=O.disk.position.y;cp=tmp.set(F.x+.9*m,F.y+1+y*.4,F.z+2.4*m);lk=new THREE.Vector3(F.x,F.y+y*.85,F.z)}
   else if(camMode==='oven'){cp=tmp.set(KX+2.3,1.9,KZ+1.3*m);lk=new THREE.Vector3(KX+3.4,1.1,KZ-.9)}
   else if(camMode==='chef'){const c=CH.g.position;cp=tmp.set(c.x+.7,2,c.z+3.2*m);lk=new THREE.Vector3(c.x,1.75-(port?.3:0),c.z);if(camT>2.6)camMode='wide'}
-  else if(camMode==='win'){const a=.4+camT*.3;const fx=rk==='pizza'?F.x:KX-.4,fz=rk==='pizza'?F.z:KZ-.35;cp=tmp.set(fx+Math.sin(a)*2.6*m,2.1,fz+Math.cos(a)*2.6*m);lk=new THREE.Vector3(fx,1.2,fz)}
-  else{const a=Math.sin(time*.12)*.1;const cx=rk==='pizza'?.4:-1;cp=tmp.set(KX+cx+Math.sin(a)*4.4*m,2.55+(port?.5:0),KZ+.2+Math.cos(a)*4.4*m);lk=new THREE.Vector3(KX+cx-.1,1.25-(port?.4:0),KZ-1.2)}
+  else if(camMode==='win'){const a=.4+camT*.3;const fx=rk==='vongole'?KX-.4:F.x,fz=rk==='vongole'?KZ-.35:F.z;cp=tmp.set(fx+Math.sin(a)*2.6*m,2.1,fz+Math.cos(a)*2.6*m);lk=new THREE.Vector3(fx,1.2,fz)}
+  else{const a=Math.sin(time*.12)*.1;const cx=rk==='vongole'?-1:.4;cp=tmp.set(KX+cx+Math.sin(a)*4.4*m,2.55+(port?.5:0),KZ+.2+Math.cos(a)*4.4*m);lk=new THREE.Vector3(KX+cx-.1,1.25-(port?.4:0),KZ-1.2)}
   camPos.lerp(cp,Math.min(1,dt*(camMode==='up'?6:3)));look.lerp(lk,Math.min(1,dt*(camMode==='up'?8:4)));shake=Math.max(0,shake-dt*1.4);camera.position.copy(camPos);if(shake>0){camera.position.x+=(Math.random()-.5)*shake*.12;camera.position.y+=(Math.random()-.5)*shake*.08}camera.lookAt(look);
   if(K.onFrame){const v=new THREE.Vector3(CH.g.position.x,CH.g.position.y+PH3*1.02,CH.g.position.z).project(camera);K.onFrame({ox:(v.x+1)/2*innerWidth,oy:(1-v.y)/2*innerHeight,vis:v.z<1})}}
  const K={start,stop,ev,tick,onFrame:null,CHEF,get O(){return O},get on(){return on},get stage(){return stage}};W.kit3d=K}
@@ -1725,7 +1806,26 @@ const PICK={m:null,o:null};
 function setPickup(step){if(PICK.m){scene.remove(PICK.m);PICK.m=null}if(PICK.o){PICK.o.active=false}
  if(step&&step.t==='pickup'){const it=ITEMS[step.item];const m=itemMesh(it,1.6);m.position.set(step.pos[0],.25,step.pos[1]);scene.add(m);PICK.m=m;if(!PICK.o)PICK.o=mkInt({kind:'pickup',pos:step.pos,title:'Plukk opp',sub:it.jp+' · '+it.r,zone:'street',act:()=>W.onPickup()});PICK.o.pos=step.pos;PICK.o.g.position.set(step.pos[0],0,step.pos[1]);PICK.o.lbl.lastChild.textContent=it.jp+' · '+it.r;PICK.o.active=true}}
 /* quest marker */
-const MK=new THREE.Mesh(new THREE.OctahedronGeometry(.28,0),bmat('#f2b632'));MK.visible=false;scene.add(MK);const MKH=new THREE.Sprite(new THREE.SpriteMaterial({map:RT,color:0xf2b632,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));MKH.scale.set(1.6,1.6,1);MK.add(MKH);
+const MK=new THREE.Mesh(new THREE.OctahedronGeometry(.28,0),bmat('#f2b632'));MK.visible=false;scene.add(MK);
+const QG=(()=>{const c=document.createElement('canvas');c.width=c.height=128;{const x=c.getContext('2d');x.fillStyle='#141b2d';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#f2b632';x.beginPath();x.arc(64,64,50,0,7);x.fill();x.fillStyle='#141b2d';x.font='900 82px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('!',64,68)}
+ const bt=new THREE.CanvasTexture(c);const badge=new THREE.Sprite(new THREE.SpriteMaterial({map:bt,transparent:true,depthTest:false,depthWrite:false}));badge.renderOrder=998;badge.visible=false;scene.add(badge);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,40,16,1,true),new THREE.MeshBasicMaterial({color:0xf2b632,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.visible=false;scene.add(beam);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.75,1,40),new THREE.MeshBasicMaterial({color:0xf2b632,transparent:true,opacity:.85,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
+ const el=document.createElement('div');el.id='qArrow';el.hidden=true;el.innerHTML='<svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 3 L36 33 L20 25 L4 33 Z" fill="#f2b632" stroke="#141b2d" stroke-width="3" stroke-linejoin="round"/></svg><span></span>';document.body.appendChild(el);
+ const css=document.createElement('style');css.textContent='#qArrow{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;transition:opacity .2s}#qArrow[hidden]{display:none}#qArrow span{background:#141b2df0;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:99px;border:2px solid #f2b632;white-space:nowrap;box-shadow:0 4px 12px #0006}#qArrow svg{filter:drop-shadow(0 2px 3px #0008)}#qArrow.on svg{animation:qbob 1s ease-in-out infinite}@keyframes qbob{50%{transform:translateY(5px)}}body.ku3d #qArrow,body.cine #qArrow{display:none!important}';document.head.appendChild(css);
+ const sp=el.querySelector('span'),sv=el.querySelector('svg');const v=new THREE.Vector3();let lastTxt='';
+ function hide(){badge.visible=beam.visible=ring.visible=false;el.hidden=true}
+ function upd(tg,dt){MK.visible=false;if(!tg||!tg.g){hide();return}const tp=tg.g.position,pp=player.g.position;const d=Math.hypot(tp.x-pp.x,tp.z-pp.z);const t=performance.now()/1000;
+  const h=(tg.isInt||tg.goto?2.7:3.7);badge.visible=true;badge.position.set(tp.x,h+Math.sin(t*3)*.15,tp.z);const s=(.95+Math.sin(t*6)*.06)*Math.max(1,d/11);badge.scale.set(s,s,1);
+  beam.visible=d>7;beam.position.set(tp.x,20,tp.z);beam.material.opacity=.12+Math.sin(t*2.5)*.05;
+  ring.visible=d<30;ring.position.set(tp.x,.07,tp.z);const rs=1+((t*.8)%1)*.6;ring.scale.set(rs,rs,1);ring.material.opacity=.9*(1-((t*.8)%1));
+  const nm=tg.s&&tg.s.name?'Snakk med '+tg.s.name:(tg.title||'Mål');const txt=d<3?nm:nm+' · '+Math.round(d)+' m';if(txt!==lastTxt){sp.textContent=txt;lastTxt=txt}
+  v.set(tp.x,h,tp.z).project(camera);const behind=v.z>1;let sx=v.x,sy=v.y;const onS=!behind&&Math.abs(sx)<.92&&Math.abs(sy)<.9;el.hidden=false;
+  if(onS){el.classList.add('on');sv.style.transform='rotate(180deg)';el.style.flexDirection='column';const X=(sx+1)/2*innerWidth,Y=(1-sy)/2*innerHeight;el.style.transform=`translate(${X-el.offsetWidth/2}px,${Y-el.offsetHeight-6}px)`;el.style.opacity=d<2.2?0:1}
+  else{el.classList.remove('on');{v.set(tp.x,h,tp.z).applyMatrix4(camera.matrixWorldInverse);sx=v.x;sy=v.y;if(v.z>0){sy=-Math.abs(sy)-Math.abs(sx)*.4-.5}else if(Math.abs(sx)<1e-3&&Math.abs(sy)<1e-3)sy=-1}const a=Math.atan2(sy,sx);const m=Math.max(Math.abs(Math.cos(a))/.86,Math.abs(Math.sin(a))/.8);const ex=Math.cos(a)/m,ey=Math.sin(a)/m;
+   const X=(ex+1)/2*innerWidth,Y=(1-ey)/2*innerHeight;sv.style.transform=`rotate(${90-a*180/Math.PI}deg)`;el.style.opacity=1;const w=el.offsetWidth,hh=el.offsetHeight;el.style.transform=`translate(${Math.max(6,Math.min(innerWidth-w-6,X-w/2))}px,${Math.max(70,Math.min(innerHeight-hh-70,Y-hh/2))}px)`}}
+ return{upd,hide}})();
+const MKH=new THREE.Sprite(new THREE.SpriteMaterial({map:RT,color:0xf2b632,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));MKH.scale.set(1.6,1.6,1);MK.add(MKH);
 /* rain */
 const RN=2400,rpos=new Float32Array(RN*6);for(let i=0;i<RN;i++){const x=(Math.random()-.5)*40,y=Math.random()*18,z=(Math.random()-.5)*40;rpos.set([x,y,z,x+.04,y-.55,z],i*6)}
 const rgeo=new THREE.BufferGeometry();rgeo.setAttribute('position',new THREE.BufferAttribute(rpos,3));const RAIN=new THREE.LineSegments(rgeo,new THREE.LineBasicMaterial({color:0xaec4e8,transparent:true,opacity:.38}));RAIN.visible=false;RAIN.frustumCulled=false;scene.add(RAIN);
@@ -1739,7 +1839,7 @@ function endCine(){if(!cine)return;const f=cine.onEnd;cine=null;document.body.cl
 document.getElementById('skipCine').onclick=endCine;
 function cineUpdate(dt){cine.t+=dt;const k=Math.min(1,cine.t/cine.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(cA,cB,e);lT.lerpVectors(lA,lB,e);camera.lookAt(lT);if(cine.t>=cine.dur)endCine()}
 let zone='street';
-function teleport(x,z,face){player.g.position.set(x,0,z);player.g.rotation.y=face;yaw=face+Math.PI;autoT=null;for(const k in keys)keys[k]=false;plT=0}
+function teleport(x,z,face){player.g.position.set(x,0,z);player.g.rotation.y=face;yaw=face+Math.PI;autoT=null;for(const k in keys)keys[k]=false;plT=0;window.__LI=1}
 W.enterStore=id=>{const sh=SHOPS[id];if(bloom)bloom.strength=.16;AUD.chime();fade(()=>{zone=id;teleport(sh.spawn[0],sh.spawn[1],Math.PI);pitch=.6;dist=6.2;W.basket=[];renderBasket();cutscene({from:[sh.cx,sh.h-.4,sh.z1-.4],to:[sh.cx,1.7+Math.sin(.6)*6.2,sh.spawn[1]+Math.cos(.6)*6.2],look:[sh.cx,1.2,sh.z0+1],lookTo:[sh.spawn[0],1.5,sh.spawn[1]-1],dur:2.6,cap:STORES[id].jp,sub:STORES[id].no+' – finn varene på listen og gå til kassen',onEnd:()=>{}});setTimeout(()=>speak(id==='drug'?'Buonasera, benvenuto!':'Buongiorno! Prego!'),700);questWorldSync()})};
 W.exitStore=()=>{const sh=SHOPS[zone];if(!sh)return;if(bloom)bloom.strength=.5;if(W.basket.length){toast('Du la varene i kurven tilbake i hyllene');W.basket=[]}fade(()=>{const st=sh.street;zone='street';{const sg=st[0]<0?1:-1,yw=.585*sg;teleport(st[0]+sg*1.3,st[1],yw-Math.PI);camera.position.set(st[0]+sg*1.3+Math.sin(yw)*6.4,1.7+2.6,st[1]+Math.cos(yw)*6.4)}pitch=.38;dist=6.5;renderBasket();questWorldSync()})};
 W.setRain=on=>{RAIN.visible=!!on;document.body.classList.toggle('raining',!!on)};
@@ -1799,7 +1899,7 @@ function update(dt){
  if(W.guideTick)W.guideTick(dt);
  if(cst&&cst.t==='auto'&&!dlgOpen&&!cine&&started&&zone==='street'){autoTimer-=dt;if(autoTimer<=0){autoTimer=999;openPhone(cst)}}
  rainUpdate(dt,p);
- {const tg=started&&!dlgOpen?questTarget():null;if(tg){const tp=tg.g.position;MK.visible=true;MK.position.set(tp.x,(tg.isInt||tg.goto?2.5:3.9)+Math.sin(performance.now()/300)*.1,tp.z);MK.rotation.y+=dt*2}else MK.visible=false}
+ {const tg=started&&!dlgOpen&&!cine&&!W.cardOpen?questTarget():null;QG.upd(tg,dt)}
  {const show=TOUCH&&nearN&&!dlgOpen&&started&&!cine&&!W.cardOpen;actBtn.hidden=!show;if(show){const t=nearN.isInt?nearN.title:'Snakk med '+nearN.s.name;if(actBtn.textContent!==t)actBtn.textContent=t}jEl.hidden=!(TOUCH&&started&&!dlgOpen&&!cine&&!W.cardOpen)}
  const pr=document.getElementById('prompt');if(nearN&&!dlgOpen&&started&&!cine&&!W.cardOpen){pr.hidden=false;pr.innerHTML=nearN.isInt?`Trykk <kbd>E</kbd> · ${esc(nearN.title)}`:`Trykk <kbd>E</kbd> eller klikk for å snakke med ${esc(nearN.s.name)}`}else pr.hidden=true;
  const rt=focusN||autoT;ring.visible=!!rt&&!dlgOpen;if(rt){ring.position.set(rt.g.position.x,.06,rt.g.position.z)}
@@ -1808,7 +1908,7 @@ function update(dt){
  camYaw=yaw;const cp=Math.cos(pitch),sp=Math.sin(pitch);const fx=Math.sin(camYaw)*cp,fz=Math.cos(camYaw)*cp;const hx=p.x,hy=p.y+1.7,hz=p.z;
  let dd=dist;for(let s=1;s<=dist;s+=.4){const x=hx+fx*s,y=hy+sp*s,z=hz+fz*s;if(BLD.some(b=>x>b[0]-.3&&x<b[1]+.3&&z>b[2]-.3&&z<b[3]+.3&&y<b[4]+.3)){dd=Math.max(1.6,s-.5);break}}
  v3.set(hx+fx*dd,hy+sp*dd,hz+fz*dd);camera.position.lerp(v3,Math.min(1,dt*10));camera.lookAt(hx,hy,hz);}
- fill.position.set(p.x+Math.sin(yaw)*2.5,p.y+3,p.z+Math.cos(yaw)*2.5);plT-=dt;if(plT<=0){plT=.25;assignLights(p)}RIM.position.set(p.x+(p.x-camera.position.x)*2,p.y+6,p.z+(p.z-camera.position.z)*2);RIM.target.position.set(p.x,1,p.z);
+ fill.position.set(p.x+Math.sin(yaw)*2.5,p.y+3,p.z+Math.cos(yaw)*2.5);plT-=dt;if(plT<=0){plT=.25;assignLights(p,!window.__LI);window.__LI=0}lightTick(dt);RIM.position.set(p.x+(p.x-camera.position.x)*2,p.y+6,p.z+(p.z-camera.position.z)*2);RIM.target.position.set(p.x,1,p.z);
  {let ti=0;if(zone==='street')TRAINS.forEach(T=>{if(!T.g.visible)return;const z0=T.g.position.z-10,z1=T.g.position.z+153;const dz=p.z<z0?z0-p.z:p.z>z1?p.z-z1:0;const d=Math.hypot(p.x-T.x,dz);ti=Math.max(ti,Math.max(0,1-d/55))});AUD.tick({dt,walking:started&&!dlgOpen&&!W.cardOpen&&!cine,dlg:dlgOpen||W.cardOpen,listening:!!dictCb,zone,x:p.x,z:p.z,trainI:ti})}sun.position.set(p.x-40,70,p.z+30);sun.target.position.set(p.x,0,p.z);
 }
 const tmp=new THREE.Vector3();
@@ -1823,14 +1923,22 @@ const mini=document.getElementById('mini'),mx2=mini.getContext('2d');
 function drawMini(){const W2=380,W=380,s=4.4,p=player.g.position;mx2.setTransform(1,0,0,1,0,0);mx2.fillStyle='#55585e';mx2.fillRect(0,0,W,W);mx2.translate(W/2,W/2);mx2.rotate(yaw);mx2.translate(-p.x*s,-p.z*s);
  mx2.fillStyle='#e9e3d6';WALK.forEach(r=>mx2.fillRect(r[0]*s,r[2]*s,(r[1]-r[0])*s,(r[3]-r[2])*s));
  mx2.fillStyle='#8b919a';BLD.forEach(b=>mx2.fillRect(b[0]*s,b[2]*s,(b[1]-b[0])*s,(b[3]-b[2])*s));
- const nq=questTarget();NPCS.forEach(n=>{const q=n.g.position;mx2.beginPath();mx2.arc(q.x*s,q.z*s,8,0,7);mx2.fillStyle=stOf(n.s.id).boss?'#2f9e6e':'#1d2b53';mx2.fill();mx2.lineWidth=3;mx2.strokeStyle='#fff';mx2.stroke()});INT.forEach(o=>{if(o.kind==='door'||o.kind==='door-out'){mx2.fillStyle='#2f6b4f';mx2.fillRect(o.pos[0]*s-7,o.pos[1]*s-7,14,14)}});
- if(nq){let qx=(nq.g.position.x-p.x)*s,qz=(nq.g.position.z-p.z)*s;const c=Math.cos(yaw),sn=Math.sin(yaw);let rx=qx*c-qz*sn,rz=qx*sn+qz*c;const L=Math.hypot(rx,rz),M=W2/2-22;if(L>M){rx*=M/L;rz*=M/L}mx2.save();mx2.setTransform(1,0,0,1,W2/2,W2/2);mx2.beginPath();mx2.arc(rx,rz,13,0,7);mx2.fillStyle='#f2b632';mx2.fill();mx2.lineWidth=4;mx2.strokeStyle='#141b2d';mx2.stroke();mx2.restore()}
+ const nq=questTarget();NPCS.forEach(n=>{const q=n.g.position;mx2.beginPath();mx2.arc(q.x*s,q.z*s,8,0,7);mx2.fillStyle=n===nq?'#f2b632':stOf(n.s.id).boss?'#2f9e6e':'#1d2b53';mx2.fill();mx2.lineWidth=3;mx2.strokeStyle='#fff';mx2.stroke()});INT.forEach(o=>{if(o.kind==='door'||o.kind==='door-out'){mx2.fillStyle='#2f6b4f';mx2.fillRect(o.pos[0]*s-7,o.pos[1]*s-7,14,14)}});
+ if(nq){let qx=(nq.g.position.x-p.x)*s,qz=(nq.g.position.z-p.z)*s;const c=Math.cos(yaw),sn=Math.sin(yaw);let rx=qx*c-qz*sn,rz=qx*sn+qz*c;const L=Math.hypot(rx,rz),M=W2/2-22;if(L>M){rx*=M/L;rz*=M/L}mx2.save();mx2.setTransform(1,0,0,1,W2/2,W2/2);const pu=(performance.now()/900)%1;mx2.setLineDash([10,9]);mx2.lineWidth=5;mx2.strokeStyle='#f2b632cc';mx2.beginPath();mx2.moveTo(0,0);mx2.lineTo(rx,rz);mx2.stroke();mx2.setLineDash([]);mx2.beginPath();mx2.arc(rx,rz,16+pu*22,0,7);mx2.lineWidth=5;mx2.strokeStyle=`rgba(242,182,50,${1-pu})`;mx2.stroke();mx2.beginPath();mx2.arc(rx,rz,17,0,7);mx2.fillStyle='#f2b632';mx2.fill();mx2.lineWidth=4;mx2.strokeStyle='#141b2d';mx2.stroke();mx2.fillStyle='#141b2d';mx2.font='900 26px sans-serif';mx2.textAlign='center';mx2.textBaseline='middle';mx2.fillText('!',rx,rz+1);mx2.textBaseline='alphabetic';mx2.restore()}
  mx2.setTransform(1,0,0,1,W/2,W/2);mx2.rotate(yaw-player.g.rotation.y+Math.PI);mx2.beginPath();mx2.moveTo(0,-15);mx2.lineTo(11,12);mx2.lineTo(0,6);mx2.lineTo(-11,12);mx2.closePath();mx2.fillStyle='#e8452c';mx2.fill();mx2.strokeStyle='#fff';mx2.lineWidth=3;mx2.stroke();
  mx2.setTransform(1,0,0,1,W/2,W/2);mx2.rotate(yaw);mx2.fillStyle='#fff';mx2.font='900 26px "Zen Kaku Gothic New",sans-serif';mx2.textAlign='center';mx2.fillText('N',0,-W/2+34)}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(composer){composer.setSize(innerWidth,innerHeight);const pr=renderer.getPixelRatio();FIN.uniforms.res.value.set(innerWidth*pr,innerHeight*pr)}}
 addEventListener('resize',resize);resize();
 let last=performance.now();
 function loop(t){if(window.KU3D_ON&&window.K3CUR){const dt=Math.min(.05,(t-last)/1000);last=t;window.K3CUR.tick(dt);if(composer){FIN.uniforms.uPaint.value=paintOn?1:0;composer.render()}else renderer.render(scene,camera);requestAnimationFrame(loop);return}if(window.KANA_PAUSE){last=t;requestAnimationFrame(loop);return}const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);if(composer){FIN.uniforms.uPaint.value=paintOn?1:0;composer.render()}else renderer.render(scene,camera);updateLabels();drawMini();requestAnimationFrame(loop)}
+/* world fixes run once: coplanar ground planes get distinct heights; lamp posts move away from entrances */
+(function(){try{const P=[];scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||!o.visible)return;const m=o.material;if(!m||Array.isArray(m)||m.blending===THREE.AdditiveBlending||m.depthWrite===false)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox.clone().applyMatrix4(o.matrixWorld);if(bb.max.y-bb.min.y>.004)return;const ar=(bb.max.x-bb.min.x)*(bb.max.z-bb.min.z);if(ar<.09)return;P.push({o,bb,ar})});
+ P.sort((a,b)=>b.ar-a.ar);const placed=[];P.forEach(p=>{let dy=0;for(let it=0;it<8;it++){const y=p.bb.max.y+dy;const hit=placed.some(q=>Math.abs(q.y-y)<.004&&Math.min(q.bb.max.x,p.bb.max.x)-Math.max(q.bb.min.x,p.bb.min.x)>.02&&Math.min(q.bb.max.z,p.bb.max.z)-Math.max(q.bb.min.z,p.bb.min.z)>.02);if(!hit)break;dy+=.006}if(dy)p.o.position.y+=dy;placed.push({y:p.bb.max.y+dy,bb:p.bb})})}catch(e){console.warn('zfix',e)}
+ try{const ents=(typeof INT!=='undefined'?INT:[]).filter(o=>o.pos&&(o.zone==='street'||!o.zone)&&!['door-out','counter','pickup'].includes(o.kind)).map(o=>o.pos);const L=window.__LAMPS||[];const R=2.3;
+  const near=(x,z)=>ents.some(e=>Math.hypot(e[0]-x,e[1]-z)<R)||L.some(l=>l.moved!==undefined&&Math.hypot(l.x-x,l.z-z)<1.2);
+  L.forEach(l=>{if(!ents.some(e=>Math.hypot(e[0]-l.x,e[1]-l.z)<R))return;let best=null;for(const ax of ['z','x']){for(const d of [2.6,-2.6,3.4,-3.4,4.4,-4.4,5.4,-5.4]){const nx=l.x+(ax==='x'?d:0),nz=l.z+(ax==='z'?d:0);if(near(nx,nz))continue;if(typeof BLD!=='undefined'&&BLD.some(b=>nx>b[0]-.4&&nx<b[1]+.4&&nz>b[2]-.4&&nz<b[3]+.4))continue;best=[nx-l.x,nz-l.z];break}if(best)break}
+   if(!best)return;const[dx,dz]=best;l.objs.forEach(o=>{o.position.x+=dx;o.position.z+=dz});l.ls.forEach(s=>{s.x+=dx;s.z+=dz});l.bl.forEach(b=>{b[0]+=dx;b[1]+=dx;b[2]+=dz;b[3]+=dz});l.x+=dx;l.z+=dz;l.moved=1})}catch(e){console.warn('lampfix',e)}})();
+
 requestAnimationFrame(loop);
 go.disabled=false;go.textContent='Start å utforske';{const el=document.getElementById('genLine');if(el){const o=GEN==='f'?'m':'f';el.textContent='Italienske setninger om deg bøyes som for en '+(GEN==='f'?'kvinne':'mann')+'. ';const a=document.createElement('a');a.href='italia.html?g='+o;a.style.color='#f2b632';a.textContent='Bytt til '+(o==='f'?'kvinne':'mann');el.appendChild(a)}}
 go.onclick=()=>{started=true;if(S.city==='roma'&&W.goCity)W.goCity('roma');AUD.start();try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';speechSynthesis.speak(u)}catch(e){}document.getElementById('start').remove();canvas.focus();try{speechSynthesis.getVoices()}catch(e){}toast('Følg den gule markøren – oppdraget ditt står øverst til venstre.');if(S.q.i===0&&S.q.st===0)setTimeout(()=>W.chapterCard(1,CHAPTERS[1]),500)};
@@ -1897,47 +2005,200 @@ function ticketScript(dest){const clerk=dest==='roma'?'Marco':'Bigliettaio';cons
 W.buyTicket=dest=>{if(dlgOpen)return;const st=curStep();if(st&&st.t==='talk'&&st.who==='stazione'&&dest==='roma'){toast('Snakk med Marco i luken – han har billetten din klar');return}
  if(S.trainOK){W.travel(dest);return}
  cur={id:'ticket',name:dest==='roma'?'Marco':'Bigliettaio',kanji:'S',place:'Billettluke · '+(dest==='roma'?'Milano':'Roma Termini'),intro:''};curEnt=null;tab='checkout';DR=newDR(ticketScript(dest),null,()=>{S.trainOK=true;save()});openDlg()};
-/* ================= SCUOLA DI CUCINA – skriv, snakk og grammatikk mens du lager mat ================= */
+/* ===== Scuola di cucina – curriculum: one grammar topic per dish, A1 → B2 =====
+ step: [ingredient-visual, colour, action, question(with ___ and optional (hint)), answer, options, norsk setning, hvorfor]
+ visuals: bread slices cubes balls leaves powder layer drizzle strands sheet chunks tubes sticks | null
+ actions: drop sprinkle pour chop stir bake chill boil fry toss */
+const CUCLV=[
+{id:'bru',tier:'A1 · Principiante',name:'Bruschetta al pomodoro',emo:'🥖',kind:'gen',cont:'board',topic:'Den bestemte artikkelen: il, la, l\', lo',
+ lesson:{intro:'Alle italienske substantiv er hankjønn eller hunkjønn. Ord på -o er nesten alltid hankjønn, ord på -a nesten alltid hunkjønn. «Den/det» (bestemt artikkel) står FORAN ordet.',
+  rows:[['il pane','brødet','hankjønn + konsonant → il'],['la cipolla','løken','hunkjønn → la'],["l'aglio",'hvitløken','vokal først → l\''],["l'olio",'oljen','vokal først → l\''],['lo spicchio','båten (hvitløksbåten)','s + konsonant, z, gn, ps → lo']],
+  tip:'Huskeregel: il er standard for hankjønn. lo brukes bare foran «vanskelige» lyder: s+konsonant (sp, st, sc), z, gn og ps.'},
+ prova:[['___ pane','il',['il','la','lo',"l'"],'pane er hankjønn og starter med konsonant.'],['___ olio',"l'",['il','la','lo',"l'"],'olio starter med vokal → l\'.'],['___ cipolla','la',['il','la','lo',"l'"],'cipolla ender på -a → hunkjønn.'],['___ zucchero','lo',['il','la','lo',"l'"],'z i starten → lo.']],
+ steps:[['bread','#d9a35a','drop','Taglio ___ pane.','il',['il','la','lo',"l'"],'Jeg skjærer brødet.','pane: hankjønn, konsonant → il'],
+  [null,null,'bake','Accendo ___ forno.','il',['il','la','lo',"l'"],'Jeg skrur på ovnen.','forno: hankjønn → il'],
+  ['balls','#f4ead0','drop',"Prendo ___ spicchio d'aglio.",'lo',['il','la','lo',"l'"],'Jeg tar hvitløksbåten.','sp- (s + konsonant) → lo'],
+  ['cubes','#d0302a','chop','Taglio ___ pomodoro.','il',['il','la','lo',"l'"],'Jeg skjærer tomaten.','pomodoro: hankjønn → il'],
+  ['cubes','#8a3a7a','chop','Aggiungo ___ cipolla rossa.','la',['il','la','lo',"l'"],'Jeg tilsetter den røde løken.','cipolla: hunkjønn → la'],
+  ['leaves','#2f8a3a','drop','Metto ___ basilico.','il',['il','la','lo',"l'"],'Jeg legger på basilikumen.','basilico: hankjønn → il'],
+  ['powder','#5a7a2a','sprinkle',"Ecco ___ origano!","l'",['il','la','lo',"l'"],'Her er oreganoen!','origano starter med vokal → l\''],
+  ['drizzle','#e8d04a','pour','E per finire ___ olio!',"l'",['il','la','lo',"l'"],'Og til slutt oljen!','olio starter med vokal → l\'']]},
+{id:'cap',tier:'A1 · Principiante',name:'Insalata caprese',emo:'🍅',kind:'gen',cont:'plate',topic:'Den ubestemte artikkelen: un, una, un\', uno',
+ lesson:{intro:'«En/ei/et» heter un, una, un\' eller uno. Samme logikk som il/la/l\'/lo – men pass på: hankjønn foran vokal får IKKE apostrof!',
+  rows:[['un pomodoro','en tomat','hankjønn → un'],['una mozzarella','en mozzarella','hunkjønn → una'],["un'oliva",'en oliven','hunkjønn + vokal → un\''],['un olio','en olje','hankjønn + vokal → un (uten apostrof)'],['uno spruzzo','en skvett','s + konsonant / z → uno']],
+  tip:'Apostrof (un\') betyr at a-en i «una» er borte. Derfor får bare hunkjønnsord apostrof.'},
+ prova:[['___ mozzarella','una',['un','una',"un'",'uno'],'mozzarella: hunkjønn.'],['___ oliva',"un'",['un','una',"un'",'uno'],'oliva: hunkjønn + vokal → un\'.'],['___ uovo','un',['un','una',"un'",'uno'],'uovo: hankjønn + vokal → un (uten apostrof).'],['___ zucchino','uno',['un','una',"un'",'uno'],'z i starten → uno.']],
+ steps:[['slices','#d0302a','drop','Prendo ___ pomodoro.','un',['un','una',"un'",'uno'],'Jeg tar en tomat.','pomodoro: hankjønn → un'],
+  ['slices','#ffffff','drop','E ___ mozzarella di bufala.','una',['un','una',"un'",'uno'],'Og en bøffelmozzarella.','mozzarella: hunkjønn → una'],
+  ['leaves','#2f8a3a','drop','Metto ___ foglia di basilico.','una',['un','una',"un'",'uno'],'Jeg legger på et basilikumblad.','foglia: hunkjønn → una'],
+  ['balls','#4a5a2a','drop',"Aggiungo ___ oliva.","un'",['un','una',"un'",'uno'],'Jeg legger til en oliven.','oliva: hunkjønn + vokal → un\''],
+  ['powder','#ffffff','sprinkle','Ci vuole ___ pizzico di sale.','un',['un','una',"un'",'uno'],'Det trengs en klype salt.','pizzico: hankjønn → un'],
+  ['powder','#1a1a1a','sprinkle','Poi ___ macinata di pepe.','una',['un','una',"un'",'uno'],'Så en kverning pepper.','macinata: hunkjønn → una'],
+  ['drizzle','#3a1a10','pour','___ spruzzo di aceto balsamico.','uno',['un','una',"un'",'uno'],'En skvett balsamicoeddik.','spr- (s + konsonant) → uno'],
+  ['drizzle','#e8d04a','pour',"E ___ filo d'olio.",'un',['un','una',"un'",'uno'],'Og en tynn stråle olje.','filo: hankjønn → un']]},
+{id:'piz',tier:'A1 · Principiante',name:'Pizza Margherita',emo:'🍕',kind:'pizza',topic:'Flertall: i, gli, le',
+ lesson:{intro:'I flertall bytter ordet endelse: -o → -i og -a → -e (og -e → -i). Artikkelen skifter også.',
+  rows:[['il pomodoro → i pomodori','tomaten → tomatene','il → i'],['la fetta → le fette','skiva → skivene','la → le'],["l'ingrediente → gli ingredienti",'ingrediensen → ingrediensene','l\' (hankjønn) → gli'],['lo spicchio → gli spicchi','båten → båtene','lo → gli'],['la mano → le mani','hånda → hendene','unntak: hunkjønn på -o']],
+  tip:'gli brukes der entall har lo eller l\' (hankjønn). le brukes for alt hunkjønn i flertall.'},
+ prova:[['il pomodoro → ___ pomodori','i',['i','gli','le','la'],'il blir i.'],['la foglia → ___ foglie','le',['i','gli','le','il'],'la blir le.'],["l'ingrediente → ___ ingredienti",'gli',['i','gli','le',"l'"],'l\' (hankjønn) blir gli.'],['lo spicchio → ___ spicchi','gli',['i','gli','le','lo'],'lo blir gli.']],
+ steps:[[null,null,null,'Prendo due ___ di farina. (etto)','etti',['etto','etti','ette','etta'],'Jeg tar to hekto mel.','-o → -i'],
+  [null,null,null,"Aggiungo due ___ d'acqua. (bicchiere)",'bicchieri',['bicchiere','bicchieri','bicchiera','bicchieres'],'Jeg tilsetter to glass vann.','-e → -i'],
+  [null,null,null,'Impasto con ___ mani.','le',['i','gli','le','la'],'Jeg elter med hendene.','mano er et unntak: hunkjønn → le mani'],
+  [null,null,null,'Stendo le ___ di impasto. (pallina)','palline',['pallina','palline','pallini','pallinas'],'Jeg kjevler ut deigkulene.','-a → -e'],
+  [null,null,null,'___ pizzaioli lanciano la pizza!','I',['I','Gli','Le','Il'],'Pizzabakerne kaster pizzaen!','pizzaiolo → i pizzaioli'],
+  [null,null,null,'Il sugo è fatto con ___ pomodori.','i',['i','gli','le','il'],'Sausen er laget av tomatene.','il pomodoro → i pomodori'],
+  [null,null,null,'Metto le ___ di mozzarella. (fetta)','fette',['fetta','fette','fetti','fettas'],'Jeg legger på mozzarellaskivene.','-a → -e'],
+  [null,null,null,'Tre ___ di basilico. (foglia)','foglie',['foglia','foglie','fogli','foglias'],'Tre basilikumblader.','-a → -e'],
+  [null,null,null,'Tutti ___ ingredienti sono pronti!','gli',['i','gli','le',"l'"],'Alle ingrediensene er klare!','ingrediente (vokal, hankjønn) → gli'],
+  [null,null,null,'Novanta ___ nel forno! (secondo)','secondi',['secondo','secondi','seconde','secondos'],'Nitti sekunder i ovnen!','-o → -i']]},
+{id:'spa',tier:'A2 · Elementare',name:'Spaghetti al pomodoro',emo:'🍝',kind:'gen',cont:'pan',topic:'Adjektiver: samsvar i kjønn og tall',
+ lesson:{intro:'Adjektivet står som regel ETTER ordet og bøyes etter det: kjønn og tall må stemme.',
+  rows:[['il pomodoro rosso','den røde tomaten','hankjønn entall -o'],['la salsa rossa','den røde sausen','hunkjønn entall -a'],['i pomodori rossi','de røde tomatene','hankjønn flertall -i'],['le olive rosse','de røde olivenene','hunkjønn flertall -e'],['la cipolla dolce → le cipolle dolci','den søte løken','adjektiv på -e: bare -e / -i']],
+  tip:'Ender adjektivet på -co eller -go, får det ofte h i flertall: fresco → freschi, lungo → lunghi.'},
+ prova:[['la pizza ___ (caldo)','calda',['caldo','calda','caldi','calde'],'hunkjønn entall → -a.'],['i pomodori ___ (rosso)','rossi',['rosso','rossa','rossi','rosse'],'hankjønn flertall → -i.'],['le olive ___ (verde)','verdi',['verde','verda','verdi','verdes'],'verde ender på -e → flertall -i.'],['il pane ___ (fresco)','fresco',['fresco','fresca','freschi','fresche'],'hankjønn entall → -o.']],
+ steps:[['layer','#7ab8e8','boil',"L'acqua è ___. (caldo)",'calda',['caldo','calda','caldi','calde'],'Vannet er varmt.','acqua: hunkjønn entall → calda'],
+  ['powder','#ffffff','sprinkle','Il sale è ___. (grosso)','grosso',['grosso','grossa','grossi','grosse'],'Saltet er grovt.','sale: hankjønn entall → grosso'],
+  ['strands','#f2d07a','boil','Gli spaghetti sono ___. (lungo)','lunghi',['lungo','lunga','lunghi','lunghe'],'Spaghettien er lang.','spaghetti: hankjønn flertall → lunghi (med h)'],
+  ['cubes','#d0302a','chop','I pomodori sono ___. (maturo)','maturi',['maturo','matura','maturi','mature'],'Tomatene er modne.','pomodori: hankjønn flertall → maturi'],
+  ['cubes','#e8dcc0','fry','Le cipolle sono ___. (dolce)','dolci',['dolce','dolca','dolci','dolces'],'Løkene er søte.','dolce ender på -e → flertall dolci'],
+  ['layer','#c0301a','stir','La salsa è ___. (rosso)','rossa',['rosso','rossa','rossi','rosse'],'Sausen er rød.','salsa: hunkjønn entall → rossa'],
+  ['leaves','#2f8a3a','drop','Il basilico è ___. (fresco)','fresco',['fresco','fresca','freschi','fresche'],'Basilikumen er fersk.','basilico: hankjønn entall → fresco'],
+  ['powder','#f4e8b0','sprinkle','Il parmigiano è ___. (grattugiato)','grattugiato',['grattugiato','grattugiata','grattugiati','grattugiate'],'Parmesanen er revet.','parmigiano: hankjønn entall → -o']]},
+{id:'ris',tier:'A2 · Elementare',name:'Risotto alla milanese',emo:'🍚',kind:'gen',cont:'pan',topic:'Presens: verb på -are',
+ lesson:{intro:'De fleste italienske verb ender på -are. Fjern -are og legg til endelsen for personen. Ofte dropper man pronomenet: «mescolo» = jeg rører.',
+  rows:[['io mescolo','jeg rører','-o'],['tu mescoli','du rører','-i'],['lui / lei mescola','han / hun rører','-a'],['noi mescoliamo','vi rører','-iamo'],['voi mescolate','dere rører','-ate'],['loro mescolano','de rører','-ano']],
+  tip:'Verb på -care og -gare får h for å beholde den harde lyden: mantecare → mantechiamo, pagare → paghi.'},
+ prova:[['tu ___ (parlare)','parli',['parlo','parli','parla','parlate'],'tu → -i.'],['noi ___ (cucinare)','cuciniamo',['cucino','cucina','cuciniamo','cucinano'],'noi → -iamo.'],['loro ___ (mangiare)','mangiano',['mangia','mangiamo','mangiate','mangiano'],'loro → -ano.'],['lei ___ (preparare)','prepara',['preparo','prepari','prepara','preparano'],'lui/lei → -a.']],
+ steps:[['chunks','#f2d84a','fry','Io ___ il burro. (scaldare)','scaldo',['scaldo','scaldi','scalda','scaldiamo'],'Jeg varmer smøret.','io → -o'],
+  ['cubes','#f4ead0','chop','Tu ___ la cipolla. (tagliare)','tagli',['taglio','tagli','taglia','tagliate'],'Du skjærer løken.','tu → -i'],
+  ['powder','#f8f4ec','fry','Lo chef ___ il riso. (tostare)','tosta',['tosto','tosti','tosta','tostano'],'Kokken rister risen.','lui/lei → -a'],
+  ['layer','#f2e8a0','pour','Noi ___ con il vino. (sfumare)','sfumiamo',['sfumo','sfuma','sfumiamo','sfumate'],'Vi slukker med vin.','noi → -iamo'],
+  ['layer','#e8c050','pour','Voi ___ il brodo. (versare)','versate',['verso','versa','versiamo','versate'],'Dere heller i kraften.','voi → -ate'],
+  ['layer','#f2b020','stir','Le nonne ___ lo zafferano. (mescolare)','mescolano',['mescola','mescoliamo','mescolate','mescolano'],'Bestemødrene rører inn safranen.','loro → -ano'],
+  [null,null,'stir','Tu ___ il risotto. (assaggiare)','assaggi',['assaggio','assaggi','assaggia','assaggiano'],'Du smaker på risottoen.','tu → -i (assaggi-are → assaggi)'],
+  ['powder','#f4e8b0','sprinkle','Noi ___ con il parmigiano. (mantecare)','mantechiamo',['mantechiamo','mantecamo','mantecate','mantecano'],'Vi rører inn parmesanen.','-care → -chiamo (h beholder k-lyden)']]},
+{id:'von',tier:'A2 · Elementare',name:'Spaghetti alle vongole',emo:'🦪',kind:'vongole',topic:'Presens: verb på -ere og -ire',
+ lesson:{intro:'Verb på -ere og -ire bøyes nesten likt som -are. Forskjellen er i han/hun (-e) og vi/dere/de.',
+  rows:[['io metto · apro','jeg legger · åpner','-o'],['tu metti · apri','du legger · åpner','-i'],['lui mette · apre','han legger · åpner','-e'],['noi mettiamo · apriamo','vi legger · åpner','-iamo'],['voi mettete · aprite','dere legger · åpner','-ete / -ite'],['loro mettono · aprono','de legger · åpner','-ono']],
+  tip:'Noen -ire-verb får -isc-: finire → finisco, finisci, finisce … finiscono (men finiamo, finite).'},
+ prova:[['io ___ (mettere)','metto',['metto','metti','mette','mettono'],'io → -o.'],['tu ___ (aprire)','apri',['apro','apri','apre','aprite'],'tu → -i.'],['lui ___ (servire)','serve',['servo','servi','serve','servono'],'lui → -e.'],['noi ___ (prendere)','prendiamo',['prendo','prende','prendiamo','prendete'],'noi → -iamo.']],
+ steps:[[null,null,null,"L'acqua ___. (bollire)",'bolle',['bollo','bolli','bolle','bollono'],'Vannet koker.','lei/lui (acqua) → -e'],
+  [null,null,null,'Io ___ gli spaghetti. (mettere)','metto',['metto','metti','mette','mettiamo'],'Jeg legger i spaghettien.','io → -o'],
+  [null,null,null,"Tu ___ l'olio in padella. (mettere)",'metti',['metto','metti','mette','mettete'],'Du heller olje i panna.','tu → -i'],
+  [null,null,null,"Noi ___ l'aglio. (friggere)",'friggiamo',['friggo','frigge','friggiamo','friggono'],'Vi steker hvitløken.','noi → -iamo'],
+  [null,null,null,'Voi ___ il peperoncino. (aggiungere)','aggiungete',['aggiungo','aggiunge','aggiungiamo','aggiungete'],'Dere tilsetter chilien.','voi (-ere) → -ete'],
+  [null,null,null,'Lo chef ___ le vongole. (aggiungere)','aggiunge',['aggiungo','aggiungi','aggiunge','aggiungono'],'Kokken tilsetter muslingene.','lui → -e'],
+  [null,null,null,'Le vongole ___ il vino. (assorbire)','assorbono',['assorbe','assorbiamo','assorbite','assorbono'],'Muslingene trekker til seg vinen.','loro → -ono'],
+  [null,null,null,'Le vongole si ___! (aprire)','aprono',['apre','apriamo','aprite','aprono'],'Muslingene åpner seg!','loro → -ono'],
+  [null,null,null,'Noi ___ la pasta in padella. (mettere)','mettiamo',['metto','mette','mettiamo','mettono'],'Vi legger pastaen i panna.','noi → -iamo'],
+  [null,null,null,'Loro ___ il piatto. (servire)','servono',['serve','serviamo','servite','servono'],'De serverer retten.','loro → -ono']]},
+{id:'car',tier:'B1 · Intermedio',name:'Spaghetti alla carbonara',emo:'🥓',kind:'gen',cont:'pan',topic:'Uregelmessige verb + c\'è / ci sono',
+ lesson:{intro:'De viktigste verbene er uregelmessige og må pugges. «Det finnes / det er» heter c\'è (entall) og ci sono (flertall).',
+  rows:[['essere: sono, sei, è, siamo, siete, sono','å være','uregelmessig'],['avere: ho, hai, ha, abbiamo, avete, hanno','å ha','h-en uttales ikke'],['fare: faccio, fai, fa, facciamo, fate, fanno','å gjøre / lage','uregelmessig'],['volere: voglio, vuoi, vuole …','å ville','uregelmessig'],['potere: posso, puoi, può …','å kunne','uregelmessig'],["c'è il pepe · ci sono le uova",'det er pepper · det er egg','entall / flertall']],
+  tip:'un uovo → le uova: egg er et kjent unntak som blir hunkjønn i flertall.'},
+ prova:[['io ___ (essere)','sono',['sono','sei','è','siamo'],'io sono.'],['voi ___ (avere)','avete',['abbiamo','avete','hanno','ha'],'voi avete.'],['lui ___ (fare)','fa',['faccio','fai','fa','fanno'],'lui fa.'],['___ due uova.',"Ci sono",["C'è","Ci sono","È","Sono"],'flertall → ci sono.']],
+ steps:[['chunks','#c86a5a','fry','Il guanciale ___ croccante. (essere)','è',['sono','sei','è','siamo'],'Guancialen er sprø.','lui/lei/det → è'],
+  ['balls','#f2c020','drop','Noi ___ quattro uova. (avere)','abbiamo',['ho','hai','abbiamo','hanno'],'Vi har fire egg.','noi → abbiamo'],
+  ['powder','#f4ead0','sprinkle','___ il pecorino?',"C'è",["C'è","Ci sono","È","Ha"],'Er det pecorino?','entall → c\'è'],
+  ['powder','#1a1a1a','sprinkle','Tu ___ molto pepe? (volere)','vuoi',['voglio','vuoi','vuole','volete'],'Vil du ha mye pepper?','tu → vuoi'],
+  ['strands','#f2d07a','toss','Gli spaghetti ___ pronti. (essere)','sono',['è','sono','siamo','siete'],'Spaghettien er klar.','loro → sono'],
+  ['layer','#f2d870','stir','Io ___ la crema. (fare)','faccio',['faccio','fai','fa','facciamo'],'Jeg lager kremen.','io → faccio'],
+  ['drizzle','#e8eef4','pour',"Tu ___ aggiungere un po' d'acqua. (potere)",'puoi',['posso','puoi','può','possono'],'Du kan tilsette litt vann.','tu → puoi'],
+  [null,null,'toss','Gli ospiti ___ fame! (avere)','hanno',['ha','abbiamo','avete','hanno'],'Gjestene er sultne!','loro → hanno («avere fame» = være sulten)']]},
+{id:'las',tier:'B1 · Intermedio',name:'Lasagne alla bolognese',emo:'🧀',kind:'gen',cont:'dish',topic:'Preposisjoner + artikkel: nel, sul, della …',
+ lesson:{intro:'Preposisjonene di, a, da, in og su smelter sammen med artikkelen: in + il = nel, su + la = sulla, di + i = dei osv.',
+  rows:[['in + il = nel · in + la = nella','i ovnen · i formen','in → ne-'],['su + il = sul · su + la = sulla','på ragùen · på platen','su → su-'],['di + il = del · di + la = della','av parmesanen · bestemors','di → de-'],['in + gli = negli · su + gli = sugli','i hjørnene · på lagene','gli → -gli'],["a + l' = all' · da + il = dal",'til oljen · fra kjøkkenet','a → a-, da → da-']],
+  tip:'Lag ordet selv: preposisjon (ne-, su-, de-, a-, da-) + artikkelen: nel, nello, nella, nell\', nei, negli, nelle.'},
+ prova:[['in + il = ___','nel',['nel','nella','nello','nei'],'in + il → nel.'],['di + la = ___','della',['del','della','dello','delle'],'di + la → della.'],['su + i = ___','sui',['sul','sui','sugli','sulle'],'su + i → sui.'],["a + l' = ___","all'",['al','alla',"all'",'allo'],'a + l\' → all\'.']],
+ steps:[['layer','#8a3a1a','pour','Metto il ragù ___ teglia. (in + la)','nella',['nel','nella','nello','nelle'],'Jeg har ragù i formen.','in + la → nella'],
+  ['sheet','#f2e0a0','drop','Metto la sfoglia ___ ragù. (su + il)','sul',['sul','sulla','sullo','sui'],'Jeg legger platen på ragùen.','su + il → sul'],
+  ['layer','#f6f1e2','pour','La besciamella va ___ sfoglia. (su + la)','sulla',['sul','sulla','sulle','sugli'],'Bechamelen skal på platen.','su + la → sulla'],
+  ['powder','#f4e8b0','sprinkle',"Un po' ___ parmigiano. (di + il)",'del',['del','della','dello','dei'],'Litt parmesan.','di + il → del'],
+  ['layer','#8a3a1a','pour','Il ragù ___ nonna è il migliore! (di + la)','della',['del','della','delle','dello'],'Bestemors ragù er best!','di + la → della'],
+  ['sheet','#f2e0a0','drop','Altre sfoglie ___ strati. (su + gli)','sugli',['sui','sugli','sulle','sullo'],'Flere plater på lagene.','su + gli → sugli (strati starter med s+kons.)'],
+  ['balls','#ffffff','drop','La mozzarella va ___ angoli. (in + gli)','negli',['nei','negli','nelle','nel'],'Mozzarellaen skal i hjørnene.','in + gli → negli (angoli starter med vokal)'],
+  [null,null,'bake','La teglia va ___ forno. (in + il)','nel',['nel','nella','nello','nei'],'Formen skal i ovnen.','in + il → nel']]},
+{id:'tir',tier:'B1 · Intermedio',name:'Tiramisù',emo:'☕',kind:'gen',cont:'dish',topic:'Imperativ – oppskriftsspråket',
+ lesson:{intro:'Oppskrifter gir ordre. Imperativ for «tu»: -are-verb får -a, -ere/-ire får -i. For «voi» er det likt presens: -ate, -ete, -ite.',
+  rows:[['Mescola!','Rør! (tu, mescolare)','-are → -a'],['Metti! · Apri!','Legg! · Åpne! (tu)','-ere/-ire → -i'],['Mescolate! · Mettete!','Rør! · Legg! (voi)','som presens'],['Fai! / Fa\'!','Gjør! (tu, fare)','uregelmessig'],['Non mangiare!','Ikke spis! (tu)','nekting: non + infinitiv']],
+  tip:'Nektet imperativ til «tu» er lett: non + hele verbet. Non toccare! = Ikke rør!'},
+ prova:[['___ ! (mescolare, tu)','Mescola',['Mescola','Mescoli','Mescolo','Mescolare'],'-are → -a.'],['___ ! (mettere, tu)','Metti',['Metta','Metti','Mette','Mettere'],'-ere → -i.'],['___ ! (aprire, voi)','Aprite',['Apri','Apra','Aprite','Aprire'],'voi → -ite.'],['Non ___ ! (toccare, tu)','toccare',['tocca','tocchi','toccate','toccare'],'non + infinitiv.']],
+ steps:[['layer','#4a2a1a','pour','___ il caffè! (preparare, tu)','Prepara',['Prepara','Prepari','Preparo','Preparare'],'Lag kaffen!','-are → -a'],
+  ['sticks','#e8c890','drop','___ i savoiardi nel caffè! (bagnare, tu)','Bagna',['Bagna','Bagni','Bagno','Bagnate'],'Dypp kjeksene i kaffen!','-are → -a'],
+  ['layer','#f8f0dc','pour','___ il mascarpone! (mescolare, tu)','Mescola',['Mescola','Mescoli','Mescolate','Mescolare'],'Rør mascarponen!','-are → -a'],
+  ['powder','#ffffff','sprinkle','___ lo zucchero! (aggiungere, tu)','Aggiungi',['Aggiunga','Aggiungi','Aggiunge','Aggiungere'],'Tilsett sukkeret!','-ere → -i'],
+  ['sticks','#e8c890','drop','___ un altro strato! (fare, tu)','Fai',['Fai','Fa','Faccia','Fate'],'Lag et lag til!','fare: Fai! (eller Fa\'!)'],
+  ['layer','#f8f0dc','pour','___ la crema, ragazzi! (stendere, voi)','Stendete',['Stendi','Stenda','Stendete','Stendiamo'],'Smør ut kremen, folkens!','voi → -ete'],
+  ['powder','#5a3020','sprinkle','___ il cacao! (spolverare, voi)','Spolverate',['Spolvera','Spolveri','Spolverate','Spolverano'],'Drys over kakao!','voi → -ate'],
+  [null,null,'chill','Non ___ subito! (mangiare, tu)','mangiare',['mangia','mangi','mangiate','mangiare'],'Ikke spis den med en gang!','non + infinitiv']]},
+{id:'oss',tier:'B2 · Avanzato',name:'Ossobuco con gremolata',emo:'🍖',kind:'gen',cont:'pan',topic:'Partitiv: del, della, dei … (litt / noen)',
+ lesson:{intro:'«Litt / noe / noen» uttrykkes med di + artikkel: del pane (litt brød), dei pomodori (noen tomater).',
+  rows:[['del burro','litt smør','di + il'],['della farina','litt mel','di + la'],["dell'acqua",'litt vann','di + l\''],['dei pomodori','noen tomater','di + i'],['degli ossibuchi','noen ossobuco-skiver','di + gli'],['delle carote','noen gulrøtter','di + le']],
+  tip:'Partitiv brukes bare når mengden er uklar. Med tall eller «molto» bruker du det ikke: due carote, molto burro.'},
+ prova:[['___ pane','del',['del','della','dei','degli'],'di + il → del.'],['___ acqua',"dell'",['del','della',"dell'",'dello'],'di + l\' → dell\'.'],['___ olive','delle',['dei','degli','delle','della'],'di + le → delle.'],['___ zucchini','degli',['dei','degli','delle','del'],'di + gli → degli (z!).']],
+ steps:[['powder','#f8f4ec','sprinkle','Infarino la carne con ___ farina.','della',['del','della','delle','dello'],'Jeg vender kjøttet i litt mel.','di + la → della'],
+  ['chunks','#8a4a3a','fry','Rosolo ___ ossibuchi.','degli',['dei','degli','delle','dello'],'Jeg bruner noen ossobuco-skiver.','di + gli → degli (o-, flertall hankjønn)'],
+  ['chunks','#f2d84a','drop','Aggiungo ___ burro.','del',['del','della','dei','dello'],'Jeg tilsetter litt smør.','di + il → del'],
+  ['cubes','#e8822a','chop','Metto ___ carote.','delle',['dei','degli','delle','della'],'Jeg har i noen gulrøtter.','di + le → delle'],
+  ['cubes','#d0302a','chop','E ___ pomodori.','dei',['dei','degli','delle','del'],'Og noen tomater.','di + i → dei'],
+  ['layer','#f2e8a0','pour','Verso ___ vino bianco.','del',['del','della','dello','dei'],'Jeg heller i litt hvitvin.','di + il → del'],
+  ['cubes','#f4ead0','chop',"Per la gremolata: ___ spicchi d'aglio.",'degli',['dei','degli','delle','del'],'Til gremolataen: noen hvitløksbåter.','di + gli → degli (sp-)'],
+  ['powder','#3f9a3a','sprinkle','E ___ prezzemolo fresco.','del',['del','della','dei','dello'],'Og litt fersk persille.','di + il → del']]},
+{id:'gno',tier:'B2 · Avanzato',name:'Gnocchi al pesto',emo:'🥔',kind:'gen',cont:'board',topic:'Passato prossimo: avere / essere + partisipp',
+ lesson:{intro:'Fortid lages med avere eller essere + partisipp. -are → -ato, -ere → -uto, -ire → -ito. Med essere bøyes partisippet etter subjektet.',
+  rows:[['ho preparato','jeg har laget / laget','avere + -ato'],['abbiamo schiacciato','vi har most','avere + -ato'],['ho cotto · ho messo · ho fatto','kokt · lagt · gjort','uregelmessige'],['sono arrivato / arrivata','jeg har kommet','essere: samsvar'],['gli gnocchi sono venuti a galla','gnocchiene har flytt opp','essere, flertall -i']],
+  tip:'Verb for bevegelse og forandring (andare, venire, arrivare, entrare, diventare) bruker essere.'},
+ prova:[['mangiare → ho ___','mangiato',['mangiato','mangiuto','mangiito','mangiata'],'-are → -ato.'],['fare → ho ___','fatto',['fato','fatto','faciuto','facito'],'fare er uregelmessig: fatto.'],['andare → sono ___ (lui)','andato',['andato','andata','andati','anduto'],'essere + samsvar: lui → -o.'],['uscire → è ___ (lei)','uscita',['uscito','uscita','usciti','uscite'],'lei → -a.']],
+ steps:[['balls','#c8a070','boil','Ho ___ le patate. (cuocere)','cotto',['cuociuto','cotto','cuocito','cuocato'],'Jeg har kokt potetene.','cuocere → cotto (uregelmessig)'],
+  ['layer','#f0dcaa','stir','Abbiamo ___ le patate. (schiacciare)','schiacciato',['schiacciato','schiacciuto','schiacciata','schiacciito'],'Vi har most potetene.','-are → -ato'],
+  ['powder','#f8f4ec','sprinkle','Hai ___ la farina? (aggiungere)','aggiunto',['aggiunguto','aggiunto','aggiungito','aggiungato'],'Har du tilsatt melet?','aggiungere → aggiunto'],
+  ['balls','#f0d8a0','drop','La nonna ha ___ gli gnocchi. (fare)','fatto',['fatto','fato','faciuto','fatta'],'Bestemor har laget gnocchiene.','fare → fatto'],
+  [null,null,'boil','Gli gnocchi ___ venuti a galla! (essere)','sono',['hanno','sono','è','ha'],'Gnocchiene har flytt opp!','venire bruker essere'],
+  ['layer','#3f8a2a','stir','Ho ___ il pesto. (preparare)','preparato',['preparato','preparuto','preparito','preparata'],'Jeg har laget pestoen.','-are → -ato'],
+  ['balls','#f4ead0','sprinkle','La nonna è ___ con i pinoli. (arrivare)','arrivata',['arrivato','arrivata','arrivati','arrivate'],'Bestemor har kommet med pinjekjernene.','essere + hunkjønn → -a'],
+  ['powder','#f4e8b0','sprinkle','Avete ___ il parmigiano? (mettere)','messo',['mettuto','messo','metto','mettito'],'Har dere lagt på parmesan?','mettere → messo']]},
+{id:'can',tier:'B2 · Avanzato',name:'Cannoli siciliani',emo:'🥐',kind:'gen',cont:'board',topic:'Objektpronomen: lo, la, li, le, ne',
+ lesson:{intro:'I stedet for å gjenta ordet bruker man et pronomen FORAN verbet: Il pane? Lo compro. (Brødet? Jeg kjøper det.)',
+  rows:[['lo','ham / den (hankjønn entall)','Il burro? Lo sciolgo.'],['la','henne / den (hunkjønn entall)','La ricotta? La setaccio.'],['li','dem (hankjønn flertall)','I cannoli? Li friggo.'],['le','dem (hunkjønn flertall)','Le olive? Le assaggio.'],['ne','av det / av dem (mengde)','Quanti canditi? Ne metto tre.']],
+  tip:'«ne» erstatter et ord når du snakker om en mengde: Ne voglio due = Jeg vil ha to (av dem).'},
+ prova:[['Il pane? ___ compro.','Lo',['Lo','La','Li','Le'],'pane: hankjønn entall.'],['La pizza? ___ mangio.','La',['Lo','La','Li','Le'],'pizza: hunkjønn entall.'],['I pomodori? ___ taglio.','Li',['Lo','La','Li','Le'],'hankjønn flertall → li.'],['Quante olive? ___ prendo cinque.','Ne',['Le','Li','Ne','La'],'mengde → ne.']],
+ steps:[['tubes','#d9a35a','fry',"I cannoli? ___ friggo nell'olio.",'Li',['Lo','La','Li','Le'],'Cannoliskallene? Jeg frityrsteker dem.','cannoli: hankjønn flertall → li'],
+  ['layer','#fbf8f0','stir','La ricotta? ___ setaccio.','La',['Lo','La','Li','Le'],'Ricottaen? Jeg siler den.','ricotta: hunkjønn entall → la'],
+  ['powder','#ffffff','sprinkle','Lo zucchero? ___ aggiungo alla ricotta.','Lo',['Lo','La','Li','Ne'],'Sukkeret? Jeg tilsetter det i ricottaen.','zucchero: hankjønn entall → lo'],
+  ['balls','#3a2010','drop','Le gocce di cioccolato? ___ metto nella crema.','Le',['Lo','La','Li','Le'],'Sjokoladebitene? Jeg har dem i kremen.','gocce: hunkjønn flertall → le'],
+  ['balls','#fbf8f0','drop','Il ripieno? ___ metto nei cannoli.','Lo',['Lo','La','Li','Ne'],'Fyllet? Jeg putter det i cannoliene.','ripieno: hankjønn entall → lo'],
+  ['cubes','#e8822a','drop','Quanti canditi? ___ metto tre.','Ne',['Li','Le','Ne','Lo'],'Hvor mange kanderte frukter? Jeg legger på tre.','mengde → ne'],
+  ['powder','#6aa83a','sprinkle','I pistacchi? ___ trito.','Li',['Lo','La','Li','Le'],'Pistasjene? Jeg hakker dem.','pistacchi: hankjønn flertall → li'],
+  ['powder','#ffffff','sprinkle','Lo zucchero a velo? ___ spolvero sopra!','Lo',['Lo','La','Li','Le'],'Melisen? Jeg drysser det over!','zucchero: hankjønn entall → lo']]}];
+
+/* glossary for the cooking school: every Italian word used, in Norwegian */
+const CUCVOC={'il':'den/det (hankj.)','la':'den/det (hunkj.) · henne','l\'':'den/det (foran vokal)','lo':'den/det (foran s+kons., z) · ham','i':'de (hankj. flertall)','gli':'de (flertall, foran vokal/s+kons.)','le':'de (hunkj. flertall) · dem','un':'en/et (hankj.)','una':'en/ei (hunkj.)','un\'':'en/ei (hunkj., foran vokal)','uno':'en/et (foran s+kons., z)',
+'pane':'brød','cipolla':'løk','cipolle':'løker','aglio':'hvitløk','olio':'olje','spicchio':'båt (hvitløksbåt)','spicchi':'båter','zucchero':'sukker','taglio':'jeg skjærer','tagli':'du skjærer','accendo':'jeg skrur på','forno':'ovn','prendo':'jeg tar','d\'':'av (di foran vokal)','pomodoro':'tomat','pomodori':'tomater','aggiungo':'jeg tilsetter','rossa':'rød (hunkj.)','rosso':'rød','rossi':'røde (hankj.)','rosse':'røde (hunkj.)','metto':'jeg legger / setter','basilico':'basilikum','ecco':'her er','origano':'oregano','e':'og','per':'for / til','finire':'å avslutte',
+'mozzarella':'mozzarella (ost)','oliva':'oliven','olive':'oliven (flertall)','spruzzo':'skvett','uovo':'egg','uova':'egg (flertall)','zucchino':'squash','zucchini':'squasher','di':'av','bufala':'bøffel','foglia':'blad','foglie':'blader','ci':'det (i «ci vuole»)','vuole':'trengs / vil','pizzico':'klype','sale':'salt','poi':'så / deretter','macinata':'kverning','pepe':'pepper','aceto':'eddik','balsamico':'balsamico','filo':'tråd / tynn stråle',
+'fetta':'skive','fette':'skiver','ingrediente':'ingrediens','ingredienti':'ingredienser','mano':'hånd','mani':'hender','due':'to','tre':'tre','quattro':'fire','cinque':'fem','novanta':'nitti','etto':'hekto (100 g)','etti':'hekto','farina':'mel','bicchiere':'glass','bicchieri':'glass (flertall)','acqua':'vann','impasto':'jeg elter · deig','con':'med','stendo':'jeg kjevler / smører ut','pallina':'liten kule','palline':'små kuler','pizzaiolo':'pizzabaker','pizzaioli':'pizzabakere','lanciano':'de kaster','pizza':'pizza','sugo':'saus','è':'er','fatto':'laget / gjort','tutti':'alle','sono':'er · jeg er','pronti':'klare','secondo':'sekund','secondi':'sekunder','nel':'i (in + il)',
+'salsa':'saus','dolce':'søt','dolci':'søte','caldo':'varm','calda':'varm (hunkj.)','verde':'grønn','verdi':'grønne','fresco':'fersk','grosso':'grov','spaghetti':'spaghetti','lungo':'lang','lunghi':'lange','maturo':'moden','maturi':'modne','parmigiano':'parmesan','grattugiato':'revet',
+'io':'jeg','tu':'du','lui':'han','lei':'hun','noi':'vi','voi':'dere','loro':'de','mescolo':'jeg rører','mescoli':'du rører','mescola':'han/hun rører · rør!','mescoliamo':'vi rører','mescolate':'dere rører · rør!','mescolano':'de rører','parlo':'jeg snakker','parli':'du snakker','cuciniamo':'vi lager mat','mangiano':'de spiser','prepara':'han/hun lager · lag!','scaldo':'jeg varmer','burro':'smør','chef':'kokk','tosta':'rister','riso':'ris','sfumiamo':'vi slukker (med vin)','vino':'vin','versate':'dere heller','brodo':'kraft / buljong','nonne':'bestemødre','zafferano':'safran','assaggi':'du smaker','risotto':'risotto','mantechiamo':'vi rører inn (smør/ost)',
+'apro':'jeg åpner','metti':'du legger · legg!','apri':'du åpner · åpne!','mette':'han/hun legger','apre':'han/hun åpner','mettiamo':'vi legger','apriamo':'vi åpner','mettete':'dere legger','aprite':'dere åpner · åpne!','mettono':'de legger','aprono':'de åpner','serve':'han/hun serverer','prendiamo':'vi tar','bolle':'koker','in':'i','padella':'stekepanne','friggiamo':'vi steker','aggiungete':'dere tilsetter','peperoncino':'chili','aggiunge':'han/hun tilsetter','vongole':'muslinger','assorbono':'de trekker til seg','si':'seg','pasta':'pasta','servono':'de serverer','piatto':'tallerken / rett',
+'essere':'å være','sei':'du er','siamo':'vi er','siete':'dere er','avere':'å ha','ho':'jeg har','hai':'du har','ha':'han/hun har','abbiamo':'vi har','avete':'dere har','hanno':'de har','fare':'å gjøre / lage','faccio':'jeg lager','fai':'du lager · lag!','fa':'han/hun lager','facciamo':'vi lager','fate':'dere lager','fanno':'de lager','volere':'å ville','voglio':'jeg vil','vuoi':'du vil','potere':'å kunne','posso':'jeg kan','puoi':'du kan','può':'han/hun kan','c\'':'det (i «c\'è»)','guanciale':'svinekinn (bacon)','croccante':'sprø','pecorino':'pecorino (saueost)','molto':'mye','crema':'krem','aggiungere':'å tilsette','po\'':'litt (un po\')','ospiti':'gjester','fame':'sult',
+'nella':'i (in + la)','su':'på','sul':'på (su + il)','sulla':'på (su + la)','sui':'på (su + i)','sugli':'på (su + gli)','del':'av / litt (di + il)','della':'av / litt (di + la)','dell\'':'litt (di + l\')','dei':'noen (di + i)','degli':'noen (di + gli)','delle':'noen (di + le)','negli':'i (in + gli)','nei':'i (in + i)','nell\'':'i (in + l\')','a':'til / på','all\'':'til (a + l\')','alla':'til / i (a + la)','da':'fra','dal':'fra (da + il)','ragù':'kjøttsaus','teglia':'ildfast form','sfoglia':'pastaplate','sfoglie':'pastaplater','besciamella':'bechamelsaus','va':'skal / går','nonna':'bestemor','migliore':'best','altre':'andre / flere','altro':'en til','strato':'lag','strati':'lag (flertall)','angoli':'hjørner',
+'fa\'':'lag! (fare)','non':'ikke','mangiare':'å spise','toccare':'å røre','caffè':'kaffe','bagna':'dypp!','savoiardi':'løfingre (kjeks)','mascarpone':'mascarpone (ost)','aggiungi':'tilsett!','stendete':'smør ut! (dere)','ragazzi':'folkens','spolverate':'drys! (dere)','cacao':'kakao','subito':'med en gang',
+'ossibuchi':'ossobuco-skiver','carote':'gulrøtter','infarino':'jeg melder (vender i mel)','carne':'kjøtt','rosolo':'jeg bruner','verso':'jeg heller','bianco':'hvit','gremolata':'gremolata (urtedryss)','prezzemolo':'persille',
+'preparato':'laget','preparare':'å lage','schiacciato':'most','cotto':'kokt','messo':'lagt','arrivato':'kommet','arrivata':'kommet (hunkj.)','gnocchi':'gnocchi (potetboller)','venuti':'kommet','galla':'overflaten («a galla» = flytende)','mangiato':'spist','andare':'å gå / dra','andato':'gått','uscire':'å gå ut','uscita':'gått ut (hunkj.)','patate':'poteter','aggiunto':'tilsatt','pesto':'pesto','pinoli':'pinjekjerner',
+'li':'dem (hankj.)','ne':'av det / av dem','compro':'jeg kjøper','mangio':'jeg spiser','quante':'hvor mange (hunkj.)','quanti':'hvor mange','cannoli':'cannoli (fylte rør)','friggo':'jeg frityrsteker','ricotta':'ricotta (ost)','setaccio':'jeg siler','gocce':'dråper / biter','cioccolato':'sjokolade','ripieno':'fyll','canditi':'kanderte frukter','pistacchi':'pistasjnøtter','trito':'jeg hakker','velo':'slør («zucchero a velo» = melis)','spolvero':'jeg drysser','sopra':'over / på toppen','parlare':'å snakke','cucinare':'å lage mat','scaldare':'å varme','tagliare':'å skjære','tostare':'å riste','sfumare':'å slukke (med vin)','versare':'å helle','mescolare':'å røre','assaggiare':'å smake','mantecare':'å røre inn (smør/ost)','mettere':'å legge / sette','aprire':'å åpne','servire':'å servere','prendere':'å ta','bollire':'å koke','friggere':'å steke / frityrsteke','assorbire':'å trekke til seg','bagnare':'å dyppe / fukte','stendere':'å smøre ut / kjevle','spolverare':'å drysse','cuocere':'å koke / tilberede','schiacciare':'å mose','arrivare':'å komme / ankomme'};
+
+/* ================= SCUOLA DI CUCINA – kurs: grammatikk → oppskrift (A1 → B2) ================= */
 const CUC=(()=>{
-const st=()=>{if(!S.cuc)S.cuc={done:{pizza:0,vongole:0},types:['write','speak','gram'],m:{}};return S.cuc};
+const st=()=>{const c=S.cuc&&typeof S.cuc==='object'?S.cuc:{};if(!c.lv)c.lv={};if(!Array.isArray(c.types))c.types=['gram','write','speak'];if(!c.types.includes('gram'))c.types.unshift('gram');if(!c.m)c.m={};S.cuc=c;return c};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ---------- content ---------- */
-const WR=[['la farina','melet','P'],["l'acqua",'vannet','B'],['il sale','saltet','B'],['il lievito','gjæren','P'],["l'impasto",'deigen','P'],['il pomodoro','tomaten','P'],['la mozzarella','mozzarellaen','P'],['il basilico','basilikumen','P'],["l'olio",'oljen','B'],['il forno','ovnen','P'],['la pizza','pizzaen','P'],['gli spaghetti','spaghettien','V'],['le vongole','muslingene (vongole)','V'],["l'aglio",'hvitløken','V'],['il prezzemolo','persillen','V'],['il vino bianco','den hvite vinen','V'],['il peperoncino','chilien','V'],['la pentola','gryta','V'],['la padella','stekepanna','V'],['il coperchio','lokket','V'],['il piatto','tallerkenen','B'],['buon appetito','god appetitt','B'],['un pizzico di sale','en klype salt','B'],['delizioso','deilig','B'],['caldo','varm','B']];
-const SP=[["Impastiamo la farina con l'acqua.",'Vi elter melet med vannet.','P'],['Un pizzico di sale, per favore.','En klype salt, takk.','B'],['Mi passi il basilico?','Kan du sende meg basilikumen?','P'],['Il forno è caldissimo!','Ovnen er kjempevarm!','P'],['La pizza è pronta!','Pizzaen er klar!','P'],['Che profumo!','For en duft!','B'],['Buon appetito a tutti!','God appetitt, alle sammen!','B'],['Scoliamo la pasta.','Vi heller av pastaen.','V'],['Aggiungiamo il vino bianco.','Vi tilsetter den hvite vinen.','V'],['Le vongole si sono aperte!','Muslingene har åpnet seg!','V'],["Taglio l'aglio a fettine.",'Jeg skjærer hvitløken i tynne skiver.','V'],['È buonissimo!','Det er kjempegodt!','B'],["Ancora un po' di olio.",'Litt mer olje.','B'],['Quanto tempo nel forno?','Hvor lenge i ovnen?','P']];
-const GR=[
- {q:'___ farina',a:'la',o:['il','la','lo','le'],rule:'«La» står foran hunkjønnsord i entall: la farina, la pizza.',t:'P'},
- {q:'___ lievito',a:'il',o:['il','la','lo',"l'"],rule:'«Il» foran de fleste hankjønnsord i entall: il lievito, il forno.',t:'P'},
- {q:'___ olio',a:"l'",o:['il','la','lo',"l'"],rule:"«L'» foran ord som starter med vokal: l'olio, l'acqua, l'aglio.",t:'B'},
- {q:'___ spaghetti',a:'gli',o:['i','gli','le','lo'],rule:"«Gli» er flertall av «lo» og «l'»: gli spaghetti.",t:'V'},
- {q:'___ vongole',a:'le',o:['i','gli','le','la'],rule:'«Le» foran hunkjønnsord i flertall: le vongole, le pizze.',t:'V'},
- {q:'___ pomodori',a:'i',o:['i','gli','le','il'],rule:'«I» er flertall av «il»: i pomodori, i piatti.',t:'P'},
- {q:'___ zucchero',a:'lo',o:['il','lo','la',"l'"],rule:'«Lo» foran z, s+konsonant, gn og ps: lo zucchero, lo spicchio.',t:'B'},
- {q:'Io ___ la pizza. (fare)',a:'faccio',o:['faccio','fai','fa','facciamo'],rule:'«Fare» (å lage): io faccio, tu fai, lui fa, noi facciamo.',t:'P'},
- {q:'Tu ___ la farina. (impastare)',a:'impasti',o:['impasto','impasti','impasta','impastiamo'],rule:'-are-verb: io impasto, tu impasti, lui impasta, noi impastiamo.',t:'P'},
- {q:'Noi ___ la pizza nel forno. (mettere)',a:'mettiamo',o:['metto','metti','mette','mettiamo'],rule:'-ere-verb: io metto, tu metti, lui mette, noi mettiamo.',t:'P'},
- {q:'Lo chef ___ italiano. (essere)',a:'è',o:['sono','sei','è','siamo'],rule:'«Essere» (å være): io sono, tu sei, lui/lei è, noi siamo.',t:'B'},
- {q:'Voi ___ fame? (avere)',a:'avete',o:['abbiamo','avete','hanno','ha'],rule:'«Avere» (å ha): noi abbiamo, voi avete, loro hanno. «Avere fame» = å være sulten.',t:'B'},
- {q:"Io ___ l'aglio. (tagliare)",a:'taglio',o:['taglio','tagli','taglia','tagliano'],rule:'-are-verb: io taglio, tu tagli, lui taglia, loro tagliano.',t:'V'},
- {q:'Noi ___ il vino. (aggiungere)',a:'aggiungiamo',o:['aggiungo','aggiungi','aggiunge','aggiungiamo'],rule:'«Noi»-formen ender nesten alltid på -iamo: aggiungiamo, mettiamo, facciamo.',t:'V'},
- {q:'Le vongole ___ deliziose. (essere)',a:'sono',o:['è','sono','siamo','sei'],rule:'«Loro sono» – flertall av «è».',t:'V'},
- {q:'La pizza è ___. (caldo)',a:'calda',o:['caldo','calda','caldi','calde'],rule:'Adjektivet bøyes etter ordet: hunkjønn entall -a (la pizza calda).',t:'P'},
- {q:'Gli spaghetti sono ___. (buono)',a:'buoni',o:['buono','buona','buoni','buone'],rule:'Hankjønn flertall -i: gli spaghetti buoni.',t:'V'},
- {q:'Le vongole sono ___. (fresco)',a:'fresche',o:['fresco','fresca','freschi','fresche'],rule:'Hunkjønn flertall -e (og -co blir -che): le vongole fresche.',t:'V'},
- {q:'Il forno è ___. (caldo)',a:'caldo',o:['caldo','calda','caldi','calde'],rule:'Hankjønn entall -o: il forno caldo.',t:'P'},
- {q:'La salsa è ___. (rosso)',a:'rossa',o:['rosso','rossa','rossi','rosse'],rule:'Hunkjønn entall -a: la salsa rossa.',t:'P'},
- {q:'Metti la pizza ___ forno.',a:'nel',o:['nel','nella','al','del'],rule:'in + il = nel (i ovnen). in + la = nella.',t:'P'},
- {q:"L'acqua bolle ___ pentola.",a:'nella',o:['nel','nella','alla','sulla'],rule:'in + la = nella (i gryta).',t:'V'},
- {q:'Il sugo ___ pomodoro.',a:'di',o:['di','da','a','in'],rule:'«Di» = av: sugo di pomodoro (tomatsaus), un pizzico di sale.',t:'P'},
- {q:'Un cucchiaio ___ olio.',a:"d'",o:['di',"d'",'da',"dell'"],rule:"«Di» blir «d'» foran vokal: un cucchiaio d'olio.",t:'B'},
- {q:'Il basilico va ___ pizza.',a:'sulla',o:['sul','sulla','nella','alla'],rule:'su + la = sulla (på pizzaen). su + il = sul.',t:'P'},
- {q:'Le vongole vanno ___ padella.',a:'nella',o:['nel','nella','sulla','della'],rule:'in + la = nella (i panna).',t:'V'},
- {q:'un pomodoro → due ___',a:'pomodori',o:['pomodoro','pomodori','pomodore','pomodora'],rule:'Hankjønn -o blir -i i flertall.',t:'P'},
- {q:'una vongola → tante ___',a:'vongole',o:['vongola','vongoli','vongole','vongolas'],rule:'Hunkjønn -a blir -e i flertall.',t:'V'},
- {q:"uno spicchio d'aglio → due ___",a:'spicchi',o:['spicchio','spicchi','spicchie','spicchii'],rule:'Ord på -io mister o-en: spicchio → spicchi.',t:'V'}];
-const RECIPES={
- pizza:{name:'Pizza Margherita',tag:'P',col:'#c0392b',steps:[['farina','Prima di tutto: la farina!','Først av alt: melet!'],['acqua',"Adesso l'acqua e il lievito.",'Nå vannet og gjæren.'],['impasta','Impastiamo! Con amore!','Vi elter! Med kjærlighet!'],['stendi',"Stendiamo l'impasto.",'Vi kjevler ut deigen.'],['lancia','E adesso… lanciamo la pizza!','Og nå … vi kaster pizzaen!'],['sugo','Il sugo di pomodoro.','Tomatsausen.'],['mozzarella','La mozzarella!','Mozzarellaen!'],['basilico','Qualche foglia di basilico.','Noen basilikumblader.'],['olio',"Un filo d'olio.",'En tynn stråle olivenolje.'],['forno','Nel forno! Novanta secondi!','Inn i ovnen! Nitti sekunder!']],fin:['Perfetto! Una pizza da campioni!','Perfekt! En pizza for mestere!']},
- vongole:{name:'Spaghetti alle vongole',tag:'V',col:'#2f86b8',steps:[['pentola','Acqua e sale nella pentola.','Vann og salt i gryta.'],['spaghetti','Buttiamo gli spaghetti!','Vi slipper oppi spaghettien!'],['olio','Olio nella padella.','Olje i panna.'],['aglio',"L'aglio a fettine.",'Hvitløk i tynne skiver.'],['peperoncino',"Un po' di peperoncino.",'Litt chili.'],['vongole','Le vongole!','Muslingene!'],['vino','Sfumiamo con il vino bianco!','Vi slukker med hvitvin!'],['coperchio','Coperchio… e aspettiamo.','Lokk på … og vi venter.'],['salta','Scoliamo e saltiamo la pasta!','Vi heller av og vender pastaen!'],['prezzemolo','Prezzemolo e… impiattiamo!','Persille og … vi anretter!']],fin:['Che profumo di mare! Bravissimo!','For en duft av hav! Kjempeflott!']}};
-const MISHAP={pizza:[['farina','Mamma mia! Che nuvola!','Mamma mia! For en sky!'],['testa','Ahi! La pizza sulla mia testa!','Au! Pizzaen landet på hodet mitt!'],['splat','Il sugo dappertutto!','Saus over alt!']],vongole:[['fuoco','Fuoco! Fuoco!','Flammer! Flammer!'],['splash',"L'acqua dappertutto!",'Vann over alt!'],['splat','Che pasticcio!','For et rot!']]};
+/* tokenizer + glossary */
+const TOK=s=>String(s).replace(/\([^)]*\)/g,' ').toLowerCase().replace(/[!?.,:;«»]/g,' ').replace(/[’`]/g,"'").split(/\s+/).flatMap(w=>{const i=w.indexOf("'");return i>=0&&i<w.length-1?[w.slice(0,i+1),w.slice(i+1)]:[w]}).filter(w=>w&&!/^[_→+=·\/…\-]+$/.test(w));
+const HINTW=s=>((String(s).match(/\(([^)]*)\)/g)||[]).flatMap(h=>h.slice(1,-1).toLowerCase().split(/[ ,+\/]+/))).filter(w=>w in CUCVOC);
+const LVNEW={};{const seen=new Set();CUCLV.forEach(L=>{const ws=[];const add=s=>[...TOK(s),...HINTW(s)].forEach(w=>{if(!seen.has(w)&&w in CUCVOC){seen.add(w);ws.push(w)}});L.lesson.rows.forEach(r=>add(r[0]));L.prova.forEach(p=>add(p[0].replace('___',p[1])));L.steps.forEach(s=>add(s[3].replace('___',s[4])));LVNEW[L.id]=ws})}
+const full=(q,a)=>{let s=q.replace('___',a).replace(/\s*\([^)]*\)/g,'').replace(/\s+([!?.,])/g,'$1').trim();return s.charAt(0).toUpperCase()+s.slice(1)};
+function chips(L,q,skip){const nw=new Set(LVNEW[L.id]);const ws=[];[...TOK(q.replace('___',' ')),...HINTW(q)].forEach(w=>{if(w in CUCVOC&&!ws.includes(w)&&w!==String(skip||'').toLowerCase())ws.push(w)});
+ return ws.length?`<div class="cGl">${ws.map(w=>`<button class="cW${nw.has(w)?' new':''}" data-say="${esc(w)}"><b>${esc(w)}</b><i>${esc(CUCVOC[w])}</i></button>`).join('')}</div>`:''}
+function wireSay(root){root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+const MISHAP={gen:[['farina','Mamma mia! Che nuvola!','Mamma mia! For en sky!'],['testa','Ahi! Sulla mia testa!','Au! Rett i hodet på meg!'],['splat','Che pasticcio!','For et rot!']],genpan:[['fuoco','Fuoco! Fuoco!','Flammer! Flammer!'],['splat','Dappertutto!','Over alt!'],['testa','Ahi! Sulla mia testa!','Au! Rett i hodet på meg!']],pizza:[['farina','Mamma mia! Che nuvola!','Mamma mia! For en sky!'],['testa','Ahi! La pizza sulla mia testa!','Au! Pizzaen landet på hodet mitt!'],['splat','Il sugo dappertutto!','Saus over alt!']],vongole:[['fuoco','Fuoco! Fuoco!','Flammer! Flammer!'],['splash',"L'acqua dappertutto!",'Vann over alt!'],['splat','Che pasticcio!','For et rot!']]};
 const CHEF0={skin:'#f1c9a5',hair:'#2a1d17',hairStyle:'default',hat:'chef',stache:2.2,eyes:'anime',iris:'#4a2e1a',mouth:'grin',nose:'big',blush:true,shirt:'#ffffff',apron:'#c0392b',pants:'#2b2b30',bw:1.4,hs:1.1,shoes:'#1e1e22',pose:'hips',brA:.2,brW:18};
 const TEX={};const chefImg=e=>TEX[e]||(TEX[e]=paperTex(W.kit3d.CHEF,'front',e).image);
 /* ---------- audio: tarantella + sfx ---------- */
@@ -1968,64 +2229,94 @@ ov.querySelector('#cX').onclick=()=>close();ov.querySelector('#cMus').onclick=()
 function open(){if(!ov.hidden)return;st();try{if(cine)endCine()}catch(e){}ov.hidden=false;window.KANA_PAUSE=true;try{window.dispatchEvent(new Event('blur'))}catch(e){}try{AUD.duck&&AUD.duck(true)}catch(e){}musicOn(true);ov.querySelector('#cMus').style.opacity=mOn?1:.4;hub()}
 function close(){stop();ov.hidden=true;window.KANA_PAUSE=false;musicOn(false);try{AUD.duck&&AUD.duck(false)}catch(e){}save();renderTop()}
 addEventListener('keydown',e=>{if(ov.hidden)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')){if(e.key==='Escape'){e.target.blur()}return}e.stopImmediatePropagation();
- if(e.code==='Escape'){e.preventDefault();if(G)hub();else close();return}
- if(G&&/^Digit[1-4]$/.test(e.code)){const b=body.querySelectorAll('.cOpt')[+e.code.slice(5)-1];if(b){b.click();e.preventDefault()}}},true);
+ if(e.code==='Escape'){e.preventDefault();if(VIEW!=='hub')hub();else close();return}
+ if(/^Digit[1-4]$/.test(e.code)){const b=body.querySelectorAll('.cOpt:not([disabled])')[+e.code.slice(5)-1];if(b){b.click();e.preventDefault()}return}
+ if(e.code==='Enter'||e.code==='Space'){const b=body.querySelector('[data-next]');if(b){b.click();e.preventDefault()}}},true);
 function stop(){try{W.kit3d.stop();W.kit3d.onFrame=null}catch(e){}G=null;ov.querySelector('#cSteps').innerHTML=''}
-const TYPES={write:['✍️','Skriv'],speak:['🗣️','Snakk'],gram:['📐','Grammatikk']};
-function hub(){stop();ov.classList.remove('k3');const s=st();
- body.innerHTML=`<div class="cHub"><div class="cIntro"><img alt="" src="${portrait()}"><div><h2>Benvenuti! Sono Chef Paolo.</h2><p>Lag ekte italiensk mat – og lær italiensk mens du gjør det. Hvert riktig svar tar deg ett steg videre i oppskriften. Svarer du feil … blir det rot på kjøkkenet, og du må prøve igjen.</p></div></div>
- <h3>Hva vil du øve på?</h3><div class="cTypes">${Object.entries(TYPES).map(([k,[ic,n]])=>`<button class="cType${s.types.includes(k)?' on':''}" data-k="${k}"><span>${ic}</span>${n}</button>`).join('')}</div>
- <h3>Velg oppskrift</h3><div class="cRec">${Object.entries(RECIPES).map(([k,r])=>`<button class="cRecB" data-k="${k}" style="--c:${r.col}"><span class="cEmo">${k==='pizza'?'🍕':'🍝'}</span><b>${r.name}</b><small>10 steg · laget ${s.done[k]||0} ganger</small></button>`).join('')}</div></div>`;
- body.querySelectorAll('.cType').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const t=s.types;if(t.includes(k)){if(t.length>1)t.splice(t.indexOf(k),1)}else t.push(k);save();hub()});
- body.querySelectorAll('.cRecB').forEach(b=>b.onclick=()=>start(b.dataset.k));
- 
- setTimeout(()=>{const b=body.querySelector('.cRecB');b&&b.focus({preventScroll:true})},30)}
-function portrait(){const c=chefImg('default');const o=document.createElement('canvas');o.width=o.height=140;o.getContext('2d').drawImage(c,c.width*.18,c.width*.12,c.width*.64,c.width*.64,0,0,140,140);return o.toDataURL()}
-/* ---------- game ---------- */
-function start(rk){stop();const R=RECIPES[rk];
- G={rk,R,stage:0,rep:[],last:[],xp:0,firstTry:0,total:0,state:'play',drill:null};const g=G;
+let VIEW='hub';
+
+
+/* ---------- hub: the course map ---------- */
+function unlocked(i){if(i===0)return true;const s=st();const p=s.lv[CUCLV[i-1].id];return!!(p&&p.stars>0)}
+function starStr(n){return'★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n)}
+function hub(){stop();VIEW='hub';ov.classList.remove('k3');const s=st();const tot=CUCLV.reduce((a,L)=>a+((s.lv[L.id]||{}).stars||0),0);let tier='';
+ body.innerHTML=`<div class="cHub"><div class="cIntro"><img alt="" src="${portrait()}"><div><h2>Benvenuti alla Scuola di cucina!</h2><p>Hver rett lærer deg én grammatikkregel. Først nye ord og regelen, så en kort oppvarming – og så bruker du regelen til å lage maten. Hvert steg i oppskriften er en setning som bruker akkurat den regelen.</p><p class="cTot">⭐ ${tot} / ${CUCLV.length*3} stjerner</p></div></div>
+ <div class="cTypes"><span>Øv også på:</span>${[['write','✍️ Skriving'],['speak','🗣️ Uttale']].map(([k,n])=>`<button class="cType${s.types.includes(k)?' on':''}" data-k="${k}">${n}</button>`).join('')}</div>
+ <div class="cMap">${CUCLV.map((L,i)=>{const r=s.lv[L.id]||{};const ok=unlocked(i);const th=L.tier!==tier?`<h3>${esc(L.tier)}</h3>`:'';tier=L.tier;return th+`<button class="cLv${ok?'':' lock'}${r.stars?' done':''}" data-i="${i}"><span class="cE">${ok?L.emo:'🔒'}</span><span class="cLt"><b>${i+1}. ${esc(L.name)}</b><small>${esc(L.topic)}</small></span><span class="cSt">${r.stars?starStr(r.stars):ok?'Ny!':''}</span></button>`}).join('')}</div></div>`;
+ body.querySelectorAll('.cType').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const t=s.types;if(t.includes(k))t.splice(t.indexOf(k),1);else t.push(k);save();hub()});
+ body.querySelectorAll('.cLv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i)){toast('Lag «'+CUCLV[i-1].name+'» først for å låse opp denne retten');return}lesson(CUCLV[i],0)});
+ setTimeout(()=>{const b=[...body.querySelectorAll('.cLv')].filter(b=>!b.classList.contains('lock')).pop();b&&b.focus({preventScroll:true});b&&b.scrollIntoView({block:'nearest'})},40)}
+function portrait(){const c=paperTex(W.kit3d.CHEF,'front','default').image;const o=document.createElement('canvas');o.width=o.height=140;o.getContext('2d').drawImage(c,c.width*.18,c.width*.12,c.width*.64,c.width*.64,0,0,140,140);return o.toDataURL()}
+/* ---------- lesson: 1) new words  2) the rule ---------- */
+function lesson(L,page){stop();VIEW='lesson';ov.classList.remove('k3');const idx=CUCLV.indexOf(L);const nw=LVNEW[L.id];
+ const dots=`<div class="cPg">${['Nye ord','Regelen','Oppvarming','Kjøkkenet'].map((t,i)=>`<i class="${i===page?'cur':i<page?'on':''}">${t}</i>`).join('')}</div>`;
+ if(page===0){body.innerHTML=`<div class="cLes">${dots}<div class="cLh"><span class="cE">${L.emo}</span><div><small>Rett ${idx+1} · ${esc(L.tier)}</small><h2>${esc(L.name)}</h2></div></div>
+  <h3>📖 Parole nuove – nye ord i denne retten (${nw.length})</h3><p class="cSub">Trykk på et ord for å høre det. Disse ordene dukker opp i oppvarmingen og på kjøkkenet.</p>
+  <div class="cVoc">${nw.map(w=>`<button class="cW new" data-say="${esc(w)}"><b>${esc(w)}</b><i>${esc(CUCVOC[w])}</i></button>`).join('')||'<p>Ingen nye ord – alt er kjent fra før!</p>'}</div>
+  <div class="cRow"><button class="ghost" id="cBk">← Meny</button><button class="pri" id="cNx" data-next>Videre til regelen →</button></div></div>`;
+  wireSay(body);body.querySelector('#cBk').onclick=hub;body.querySelector('#cNx').onclick=()=>lesson(L,1)}
+ else{const ls=L.lesson;body.innerHTML=`<div class="cLes">${dots}<div class="cLh"><img alt="" src="${portrait()}"><div><small>Lezione ${idx+1}</small><h2>${esc(L.topic)}</h2></div></div>
+  <p class="cRule">${esc(ls.intro)}</p><div class="cTab">${ls.rows.map(r=>`<button class="cTr" data-say="${esc(r[0].replace(/→/g,',').replace(/·/g,','))}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><small>${esc(r[2])}</small><em>🔊</em></button>`).join('')}</div>
+  <p class="cTip">💡 ${esc(ls.tip)}</p><div class="cRow"><button class="ghost" id="cBk">← Ordene</button><button class="pri" id="cNx" data-next>Oppvarming →</button></div></div>`;
+  wireSay(body);body.querySelector('#cBk').onclick=()=>lesson(L,0);body.querySelector('#cNx').onclick=()=>prova(L)}
+ body.scrollTop=0;setTimeout(()=>{const b=body.querySelector('#cNx');b&&b.focus({preventScroll:true})},40)}
+/* ---------- prova: warm-up on the rule ---------- */
+function prova(L){stop();VIEW='prova';ov.classList.remove('k3');const Q=L.prova.map(p=>p.slice()).sort(()=>Math.random()-.5);let n=0,done=0;const tot=Q.length;
+ const draw=()=>{const p=Q[0];if(!p){body.innerHTML=`<div class="cLes"><div class="cPg">${['Nye ord','Regelen','Oppvarming','Kjøkkenet'].map((t,i)=>`<i class="${i===3?'cur':'on'}">${t}</i>`).join('')}</div><div class="cGo"><span class="cE">${L.emo}</span><h2>Bravissimo! Regelen sitter.</h2><p>Nå bruker vi den på kjøkkenet. Hvert steg i oppskriften er en setning med akkurat denne regelen.</p><button class="pri" id="cNx" data-next>Andiamo in cucina! 👨‍🍳</button></div></div>`;body.querySelector('#cNx').onclick=()=>cook(L);setTimeout(()=>body.querySelector('#cNx').focus(),40);return}
+  const opts=p[2].slice().sort(()=>Math.random()-.5);
+  body.innerHTML=`<div class="cLes"><div class="cPg">${['Nye ord','Regelen','Oppvarming','Kjøkkenet'].map((t,i)=>`<i class="${i===2?'cur':i<2?'on':''}">${t}</i>`).join('')}</div>
+   <div class="cPv"><small>Oppvarming ${Math.min(done+1,tot)} / ${tot} · ${esc(L.topic)}</small><div class="cPrompt cGram">${esc(p[0]).replace('___','<span class="cGap">___</span>')}</div>${chips(L,p[0],p[1])}
+   <div class="cOpts">${opts.map((o,i)=>`<button class="cOpt" data-o="${esc(o)}"><span>${i+1}</span>${esc(o)}</button>`).join('')}</div><p class="cNote" id="cNote"></p><div class="cRow" id="cNr"></div></div>
+   <div class="cRow"><button class="ghost" id="cBk">← Regelen</button></div></div>`;
+  wireSay(body);body.querySelector('#cBk').onclick=()=>lesson(L,1);
+  body.querySelectorAll('.cOpt').forEach(b=>b.onclick=()=>{if(b.disabled)return;const ok=b.dataset.o===p[1];body.querySelectorAll('.cOpt').forEach(x=>{x.disabled=true;if(x.dataset.o===p[1])x.classList.add('ok')});if(!ok)b.classList.add('no');
+   body.querySelector('.cGap').textContent=p[1];speak(full(p[0],p[1]));sfx(ok?'ok':'bad');body.querySelector('#cNote').innerHTML=(ok?'✅ ':'❌ ')+'📘 '+esc(p[3]);Q.shift();if(ok)done++;else Q.push(p);
+   const nb=document.createElement('button');nb.className='pri';nb.textContent=ok?'Neste →':'Neste (den kommer igjen) →';nb.dataset.next=1;nb.onclick=draw;body.querySelector('#cNr').appendChild(nb);setTimeout(()=>nb.focus({preventScroll:true}),30)})};
+ draw()}
+/* ---------- in cucina ---------- */
+function typesFor(i){const s=st();const order=['gram','write','speak'].filter(t=>s.types.includes(t));return order[i%order.length]}
+function cook(L){stop();VIEW='cook';const g=G={L,i:0,miss:[],first:0,busy:false,drill:null,state:'play'};
  ov.classList.add('k3');body.innerHTML=`<div class="cGame"><div class="cSpace"></div><div class="cBub" id="cBub"></div><div class="cPanel" id="cPanel"></div></div>`;
- const bub=body.querySelector('#cBub');W.kit3d.start(rk);W.kit3d.onFrame=({ox,oy,vis})=>{if(!bub.isConnected)return;const w=bub.offsetWidth,h=bub.offsetHeight;const sc=innerHeight/700;const x=Math.max(8,Math.min(innerWidth-w-8,ox+70*sc)),y=Math.max(64,Math.min(innerHeight*.45,oy-h*.2));bub.style.transform=`translate(${x}px,${y}px)`;bub.style.visibility=vis?'visible':'hidden'};
- renderSteps();say(R.steps[0][1],R.steps[0][2]);setTimeout(()=>{if(G===g)nextEx()},1400)}
-function renderSteps(){const g=G;ov.querySelector('#cSteps').innerHTML=g.R.steps.map((s,i)=>`<i class="${i<g.stage?'on':i===g.stage?'cur':''}"></i>`).join('')}
-function say(it,no){const b=document.getElementById('cBub');if(!b)return;b.innerHTML=`<button class="cPlay" aria-label="Hør">🔊</button><div><b>${esc(it)}</b><small>${esc(no)}</small></div>`;b.classList.add('show');b.querySelector('.cPlay').onclick=()=>speak(it);speak(it)}
+ const bub=body.querySelector('#cBub');W.kit3d.start({kind:L.kind,cont:L.cont,steps:L.steps});W.kit3d.onFrame=({ox,oy,vis})=>{if(!bub.isConnected)return;const w=bub.offsetWidth,h=bub.offsetHeight;const sc=innerHeight/700;const x=Math.max(8,Math.min(innerWidth-w-8,ox+70*sc)),y=Math.max(64,Math.min(innerHeight*.45,oy-h*.2));bub.style.transform=`translate(${x}px,${y}px)`;bub.style.visibility=vis?'visible':'hidden'};
+ renderSteps();say('Andiamo! Oggi: '+L.name+'!','Kom igjen! I dag: '+L.name+'. Bruk regelen: '+L.topic);setTimeout(()=>{if(G===g)stepEx()},1800)}
+function renderSteps(){const g=G;if(!g)return;ov.querySelector('#cSteps').innerHTML=g.L.steps.map((s,i)=>`<i class="${i<g.i?'on':i===g.i?'cur':''}"></i>`).join('')}
+function say(it,no,quiet){const b=document.getElementById('cBub');if(!b)return;b.innerHTML=`<button class="cPlay" aria-label="Hør">🔊</button><div>${it?`<b>${esc(it)}</b>`:''}<small>${esc(no)}</small></div>`;b.classList.add('show');b.querySelector('.cPlay').onclick=()=>it&&speak(it);if(it&&!quiet)speak(it)}
 const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`´]/g,"'").replace(/[^a-z' ]/g,'').replace(/\s*'\s*/g,"'").replace(/\s+/g,' ').trim();
-function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-function pickEx(){const g=G,s=st();if(g.rep.length&&g.rep[0].at<=g.total)return g.rep.shift().ex;
- const types=s.types.slice();const type=types[g.total%types.length];const tag=g.R.tag;const ok=x=>x[2]===tag||x[2]==='B'||x.t===tag||x.t==='B';
- const pool=type==='write'?WR.filter(ok).map(x=>({type,it:x[0],no:x[1],id:'w:'+x[0]})):type==='speak'?SP.filter(ok).map(x=>({type,it:x[0],no:x[1],id:'s:'+x[0]})):GR.filter(ok).map(x=>Object.assign({type,id:'g:'+x.q},x));
- const c=pool.filter(x=>!g.last.includes(x.id));const arr=(c.length?c:pool);const w=arr.map(x=>6-(s.m[x.id]||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[0]}
-function nextEx(){const g=G;if(!g||g.state!=='play')return;const ex=pickEx();g.ex=ex;g.last=[ex.id,...g.last].slice(0,5);g.total++;g.tries=0;renderEx()}
-function renderEx(note){const g=G,ex=g.ex,p=document.getElementById('cPanel');if(!p)return;const D=g.drill;
- const head=D?`<div class="cDrill">Rifacciamo! ${D.done}/${D.need} <span>– terp til det sitter</span></div>`:'';
- if(ex.type==='write'){p.innerHTML=`${head}<div class="cQ">✍️ Skriv på italiensk (med artikkel):</div><div class="cPrompt">«${esc(ex.no)}»</div>${D?`<div class="cAns">Riktig: <b>${esc(ex.it)}</b></div>`:''}<div class="cIn"><input id="cInp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv her …"><button class="pri" id="cGo">Sjekk</button></div><div class="cAcc">${['à','è','é','ì','ò','ù',"'"].map(a=>`<button data-a="${a}">${a}</button>`).join('')}<button class="cHint" id="cHint">Hint</button></div><p class="cNote" id="cNote">${note||''}</p>`;
-  const inp=p.querySelector('#cInp');p.querySelector('#cGo').onclick=()=>check(inp.value);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check(inp.value)}};
-  p.querySelectorAll('.cAcc [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,s0=inp.selectionStart||inp.value.length;inp.value=inp.value.slice(0,s0)+a+inp.value.slice(inp.selectionEnd||s0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
-  p.querySelector('#cHint').onclick=()=>{g.hint=(g.hint||0)+1;p.querySelector('#cNote').textContent='Begynner med: «'+ex.it.slice(0,Math.min(ex.it.length,1+g.hint*2))+'…»'};g.hint=0;
-  setTimeout(()=>inp.focus({preventScroll:true}),60);return}
- if(ex.type==='speak'){const mic=typeof dict!=='undefined'&&dict;p.innerHTML=`${head}<div class="cQ">🗣️ Si det høyt:</div><div class="cSay"><b>${esc(ex.it)}</b><small class="cUt">${esc(UT(ex.it))}</small><small>${esc(ex.no)}</small></div><div class="cRow"><button class="ghost" id="cHear">🔊 Hør</button>${mic?'<button class="pri" id="cMic">🎤 Si det</button>':''}<button class="${mic?'ghost':'pri'}" id="cSelf">Jeg sa det høyt ✓</button></div><p class="cNote" id="cNote">${note||''}</p>`;
-  speak(ex.it);p.querySelector('#cHear').onclick=()=>speak(ex.it);p.querySelector('#cSelf').onclick=()=>result(true,'self');
-  const mb=p.querySelector('#cMic');if(mb)mb.onclick=()=>listen(mb,(t,fin)=>{const n=p.querySelector('#cNote');if(!fin){n.textContent='Hører: «'+t+'»';return}if(!t.trim()){n.textContent='Hørte ingenting – prøv igjen.';return}const sc=score(t,{j:ex.it,k:ex.it,r:ex.it});n.textContent='«'+t+'» – '+Math.round(sc*100)+' % likt';if(sc>=.6)result(true);else{g.tries++;if(g.tries>=3)result(false)}},'it');return}
- const opts=ex.o.slice().sort(()=>Math.random()-.5);p.innerHTML=`${head}<div class="cQ">📐 Grammatikk – velg riktig ord:</div><div class="cPrompt cGram">${esc(ex.q).replace('___','<span class="cGap">___</span>')}</div><div class="cOpts">${opts.map((o,i)=>`<button class="cOpt" data-o="${esc(o)}"><span>${i+1}</span>${esc(o)}</button>`).join('')}</div><p class="cNote" id="cNote">${note||''}</p>`;
- p.querySelectorAll('.cOpt').forEach(b=>b.onclick=()=>{if(g.busy)return;const ok=b.dataset.o===ex.a;b.classList.add(ok?'ok':'no');if(!ok)[...p.querySelectorAll('.cOpt')].find(x=>x.dataset.o===ex.a).classList.add('ok');p.querySelector('.cGap').textContent=ex.a;p.querySelector('#cNote').innerHTML='📘 '+esc(ex.rule);result(ok)})}
-function check(v){const g=G,ex=g.ex;if(g.busy||!v.trim())return;const a=nz(v),b=nz(ex.it);const n=document.getElementById('cNote');
- if(a===b){const acc=v.trim().toLowerCase()!==ex.it.toLowerCase()&&/[àèéìòù]/.test(ex.it);result(true,acc?'Riktig! Husk aksenten: '+ex.it:'');return}
- if(b.length>6&&lev(a,b)===1){result(true,'Nesten perfekt – riktig skrivemåte: '+ex.it);return}
- if(!a.includes(' ')&&b.includes(' ')&&b.endsWith(' '+a)||(b.includes("'")&&b.endsWith(a)&&!a.includes("'"))){n.textContent='Husk artikkelen! ('+ex.it.split(/[ ']/)[0]+(ex.it.includes("'")?"'":'')+' …)';return}
- result(false)}
-function result(ok,note){const g=G;if(!g||g.busy)return;const s=st();const ex=g.ex;g.busy=true;
- if(g.drill){if(ok){g.drill.done++;sfx('ok');W.kit3d.ev('nod');if(g.drill.done>=g.drill.need){g.drill=null;g.busy=false;say('Bravo! Adesso sì!','Flink! Nå sitter det!');advance(false);return}setTimeout(()=>{g.busy=false;renderEx()},500)}else{sfx('bad');setTimeout(()=>{g.busy=false;renderEx('Ikke helt – se på riktig svar og prøv igjen.')},700)}return}
- if(ok){s.m[ex.id]=Math.min(5,(s.m[ex.id]||0)+1);g.firstTry++;g.xp+=3;sfx('ok');if(note){const n=document.getElementById('cNote');if(n)n.textContent=note}setTimeout(()=>advance(true),note?1100:450)}
- else{s.m[ex.id]=Math.max(0,(s.m[ex.id]||0)-2);sfx('bad');g.rep.push({ex,at:g.total+3});mishap();
-  const need=ex.type==='write'?3:ex.type==='gram'?2:1;setTimeout(()=>{if(G!==g)return;g.busy=false;if(ex.type==='speak'){renderEx('Hør på Chef Paolo og prøv en gang til.');g.drill={done:0,need:1};renderEx('Hør og si det etter meg.');return}g.drill={done:0,need};renderEx(ex.type==='write'?'Skriv riktig svar '+need+' ganger.':'📘 '+ex.rule)},ex.type==='gram'?2200:1500)}}
-function advance(){const g=G;if(!g)return;const key=g.R.steps[g.stage][0];const dur=W.kit3d.ev('step')||1.8;stepSfx(key);g.stage++;renderSteps();const p=document.getElementById('cPanel');if(p)p.innerHTML='<div class="cWait">'+['Bene!','Bravo!','Ottimo!','Perfetto!','Così!','Benissimo!'][Math.floor(Math.random()*6)]+'</div>';
- setTimeout(()=>{if(G!==g)return;g.busy=false;if(g.stage>=g.R.steps.length)return finish();W.kit3d.ev('say');const s=g.R.steps[g.stage];say(s[1],s[2]);setTimeout(()=>{if(G===g)nextEx()},900)},dur*1000+350)}
-function stepSfx(k){if(['aglio','olio','vongole','peperoncino'].includes(k))sfx('sizzle');else if(['farina','lancia','salta'].includes(k))sfx('whoosh');else if(k==='forno'){sfx('whoosh');setTimeout(()=>sfx('ding'),3000)}else if(k==='vino'){sfx('sizzle');sfx('poof')}else sfx('poof')}
-function mishap(){const g=G;const L=MISHAP[g.rk];const m=L[Math.floor(Math.random()*L.length)];W.kit3d.ev('mishap',{k:m[0]});say(m[1],m[2]);sfx(m[0]==='farina'?'poof':m[0]==='fuoco'?'whoosh':'splat');if(m[0]==='fuoco')sfx('sizzle')}
-function finish(){const g=G;g.state='fin';const s=st();s.done[g.rk]=(s.done[g.rk]||0)+1;const xp=g.xp+20;addXP(xp,'Scuola di cucina: '+g.R.name);save();sfx('fin');W.kit3d.ev('win');say(g.R.fin[0],g.R.fin[1]);
- const p=document.getElementById('cPanel');p.innerHTML=`<div class="cFin"><h3>${esc(g.R.name)} è pronta! 🎉</h3><p>${g.firstTry} riktige · +${xp} XP · laget ${s.done[g.rk]} ganger</p><div class="cRow"><button class="pri" id="cAgain">Lag en til</button><button class="ghost" id="cOther">Annen oppskrift</button></div></div>`;
- p.querySelector('#cAgain').onclick=()=>start(g.rk);p.querySelector('#cOther').onclick=hub;setTimeout(()=>{const b=p.querySelector('#cAgain');b&&b.focus({preventScroll:true})},60)}
-return{open,close,get G(){return G}}})();
+function ruleBox(L){return`<details class="cRb"><summary>📘 Regelen: ${esc(L.topic)}</summary><div>${L.lesson.rows.map(r=>`<p><b>${esc(r[0])}</b> – ${esc(r[1])} <small>(${esc(r[2])})</small></p>`).join('')}</div></details>`}
+function stepEx(note){const g=G;if(!g||g.state!=='play')return;const L=g.L,s=L.steps[g.i];const type=g.drill?g.drill.type:typesFor(g.i);g.type=type;const p=document.getElementById('cPanel');if(!p)return;
+ const F=full(s[3],s[4]);const hint=(s[3].match(/\(([^)]*)\)/)||[])[1];
+ if(!g.drill)say('',`${s[6]}  –  fullfør setningen på italiensk`,true);
+ const head=`<div class="cQh"><span>Steg ${g.i+1}/${L.steps.length} · ${type==='gram'?'📐 Velg riktig form':type==='write'?'✍️ Skriv ordet som mangler':'🗣️ Si setningen'}</span>${ruleBox(L)}</div>`+(g.drill?`<div class="cDrill">Rifacciamo! ${g.drill.done}/${g.drill.need} <span>– øv til det sitter</span></div>`:'');
+ const sent=`<div class="cPrompt cGram">${esc(s[3].replace(/\s*\([^)]*\)/g,'')).replace('___','<span class="cGap">___</span>')}${hint?` <small class="cHt">(${esc(hint)})</small>`:''}</div><div class="cNo">🇳🇴 ${esc(s[6])}</div>`;
+ if(type==='gram'){const opts=s[5].slice().sort(()=>Math.random()-.5);p.innerHTML=`${head}${sent}${chips(L,s[3],s[4])}<div class="cOpts">${opts.map((o,i)=>`<button class="cOpt" data-o="${esc(o)}"><span>${i+1}</span>${esc(o)}</button>`).join('')}</div><p class="cNote" id="cNote">${note||''}</p>`;
+  p.querySelectorAll('.cOpt').forEach(b=>b.onclick=()=>{if(g.busy||b.disabled)return;const ok=b.dataset.o===s[4];b.classList.add(ok?'ok':'no');p.querySelectorAll('.cOpt').forEach(x=>x.disabled=true);if(!ok)[...p.querySelectorAll('.cOpt')].find(x=>x.dataset.o===s[4]).classList.add('ok');p.querySelector('.cGap').textContent=s[4];result(ok)})}
+ else if(type==='write'){p.innerHTML=`${head}${sent}${chips(L,s[3],s[4])}${g.drill?`<div class="cAns">Riktig: <b>${esc(s[4])}</b></div>`:''}<div class="cIn"><input id="cInp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ordet som mangler …"><button class="pri" id="cGo">Sjekk</button></div><div class="cAcc">${['à','è','é','ì','ò','ù',"'"].map(a=>`<button data-a="${a}">${a}</button>`).join('')}<button class="cHint" id="cHint">Hint</button></div><p class="cNote" id="cNote">${note||''}</p>`;
+  const inp=p.querySelector('#cInp');const go=()=>{const v=inp.value.trim();if(!v||g.busy)return;const ok=nz(v)===nz(s[4]);let n='';if(ok&&v!==s[4]&&/[àèéìòù]/.test(s[4])&&!/[àèéìòù]/.test(v))n='Riktig – men husk aksenten: '+s[4];p.querySelector('.cGap').textContent=s[4];result(ok,n)};
+  p.querySelector('#cGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  p.querySelectorAll('.cAcc [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,s0=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,s0)+a+inp.value.slice(inp.selectionEnd??s0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
+  let hn=0;p.querySelector('#cHint').onclick=()=>{hn++;p.querySelector('#cNote').textContent='Begynner med: «'+s[4].slice(0,Math.min(s[4].length,hn))+'…»'};setTimeout(()=>inp.focus({preventScroll:true}),60)}
+ else{const mic=typeof dict!=='undefined'&&dict;p.innerHTML=`${head}<div class="cSay"><b>${esc(F)}</b><small class="cUt">${esc(UT(F))}</small><small>🇳🇴 ${esc(s[6])}</small></div>${chips(L,F)}<div class="cRow"><button class="ghost" id="cHear">🔊 Hør</button>${mic?'<button class="pri" id="cMic">🎤 Si det</button>':''}<button class="${mic?'ghost':'pri'}" id="cSelf" data-next>Jeg sa det høyt ✓</button></div><p class="cNote" id="cNote">${note||''}</p>`;
+  speak(F);p.querySelector('#cHear').onclick=()=>speak(F);p.querySelector('#cSelf').onclick=()=>result(true,'',true);let tr=0;
+  const mb=p.querySelector('#cMic');if(mb)mb.onclick=()=>listen(mb,(t,fin)=>{const n=p.querySelector('#cNote');if(!fin){n.textContent='Hører: «'+t+'»';return}if(!t.trim()){n.textContent='Hørte ingenting – prøv igjen.';return}const sc=score(t,{j:F,k:F,r:F});n.textContent='«'+t+'» – '+Math.round(sc*100)+' % likt';if(sc>=.6)result(true);else if(++tr>=3)result(false)},'it')}
+ wireSay(p);p.scrollTop=0}
+function result(ok,note,self){const g=G;if(!g||g.busy)return;const L=g.L,s=L.steps[g.i];const s2=st();const id=L.id+':'+g.i;g.busy=true;
+ if(g.drill){if(ok){g.drill.done++;sfx('ok');W.kit3d.ev('nod');if(g.drill.done>=g.drill.need){g.drill=null;setTimeout(()=>advance(),400);return}setTimeout(()=>{g.busy=false;stepEx()},600)}else{sfx('bad');setTimeout(()=>{g.busy=false;stepEx('Ikke helt – se på riktig svar og prøv igjen.')},900)}return}
+ if(ok){s2.m[id]=Math.min(5,(s2.m[id]||0)+1);g.first++;sfx('ok');if(note){const n=document.getElementById('cNote');if(n)n.textContent=note}setTimeout(()=>advance(),note?1300:500)}
+ else{s2.m[id]=Math.max(0,(s2.m[id]||0)-2);g.miss.push(g.i);sfx('bad');mishap();const n=document.getElementById('cNote');if(n)n.innerHTML=`❌ Riktig svar: <b>${esc(s[4])}</b> – 📘 ${esc(s[7])}`;
+  const type=g.type;setTimeout(()=>{if(G!==g)return;g.busy=false;g.drill={type,done:0,need:type==='write'?2:1};stepEx(`📘 ${esc(s[7])}`)},2600)}}
+function advance(){const g=G;if(!g)return;const L=g.L,s=L.steps[g.i];const F=full(s[3],s[4]);const dur=W.kit3d.ev('step')||1.8;say(F,s[6]);stepSfx(s[2]);g.i++;renderSteps();
+ const p=document.getElementById('cPanel');if(p)p.innerHTML=`<div class="cWait">${['Bene!','Bravo!','Ottimo!','Perfetto!','Così!','Benissimo!'][Math.floor(Math.random()*6)]}<small>${esc(F)}</small></div>`;
+ setTimeout(()=>{if(G!==g)return;g.busy=false;if(g.i>=L.steps.length)return finish();stepEx()},dur*1000+500)}
+function stepSfx(a){if(['fry','chop'].includes(a))sfx(a==='fry'?'sizzle':'whoosh');else if(a==='bake'){sfx('whoosh');setTimeout(()=>sfx('ding'),3000)}else if(a==='pour'||a==='boil')sfx('poof');else if(a==='chill')sfx('ding');else sfx('poof')}
+function mishap(){const g=G;const L=g.L;const list=L.kind==='gen'?(L.cont==='pan'?MISHAP.genpan:MISHAP.gen):MISHAP[L.kind];const m=list[Math.floor(Math.random()*list.length)];W.kit3d.ev('mishap',{k:m[0]});say(m[1],m[2]);sfx(m[0]==='farina'?'poof':m[0]==='fuoco'?'whoosh':'splat');if(m[0]==='fuoco')sfx('sizzle')}
+function finish(){const g=G;g.state='fin';const L=g.L,s=st();const ms=[...new Set(g.miss)];const stars=ms.length===0?3:ms.length<=2?2:1;const prev=s.lv[L.id]||{};s.lv[L.id]={stars:Math.max(stars,prev.stars||0),done:(prev.done||0)+1};
+ const xp=g.first*3+10*stars;addXP(xp,'Scuola di cucina: '+L.name);save();sfx('fin');W.kit3d.ev('win');say(stars===3?'Perfetto! Sei un vero chef!':'Bravo! Che profumo!',stars===3?'Perfekt! Du er en ekte kokk!':'Flott! For en duft!');
+ const idx=CUCLV.indexOf(L),nx=CUCLV[idx+1];const p=document.getElementById('cPanel');
+ p.innerHTML=`<div class="cFin"><h3>${esc(L.name)} – pronto! ${L.emo}</h3><div class="cStars">${starStr(stars)}</div><p>${g.first} riktige på første forsøk · +${xp} XP</p>
+  ${ms.length?`<div class="cMiss"><b>Øv mer på:</b>${ms.map(i=>{const t=L.steps[i];return`<p>${esc(full(t[3],t[4]))} <small>– ${esc(t[7])}</small></p>`}).join('')}</div>`:'<p>Ingen feil – fantastico!</p>'}
+  <div class="cRow">${nx?`<button class="pri" id="cNext" data-next>Neste rett: ${esc(nx.name)} →</button>`:''}<button class="ghost" id="cAgain">Lag igjen</button><button class="ghost" id="cMenu">Meny</button></div></div>`;
+ if(nx)p.querySelector('#cNext').onclick=()=>lesson(nx,0);p.querySelector('#cAgain').onclick=()=>cook(L);p.querySelector('#cMenu').onclick=hub;setTimeout(()=>{const b=p.querySelector('[data-next]')||p.querySelector('#cAgain');b&&b.focus({preventScroll:true})},60)}
+return{open,close,get G(){return G},lesson,cook,hub,LV:CUCLV}})();
 {const hb=document.querySelector('#hud .hbtns');if(hb){const b=document.createElement('button');b.id='cucBtn';b.textContent='🍕 Scuola di cucina';b.onclick=()=>CUC.open();hb.appendChild(b)}}
 
 function advanceStep(){const q=curQ();if(!q)return;S.q.st++;if(S.q.st>=q.steps.length)finishQuest(q);else{save();stepStart();toast('Nytt mål: '+curStep().obj)}}
