@@ -85,7 +85,7 @@ footer{margin-top:26px;text-align:center;color:var(--mut);font-size:13px}
    </svg>
    <div class="body">
     <div class="title"><b>旅 Japan</b><span>Omoide Yokocho, Shinjuku · japansk</span></div>
-    <p>Røde lykter, yakitori-røyk og tog over viadukten. Jobb for ramen-kokken Yamada og kjøp inn i konbinien.</p>
+    <p>Røde lykter, neon og yakitori-røyk. Første kveld i Tokyo tar en yakuza-sjef hunden din, Luna – og du forstår ikke et ord. Lær japansk og få henne tilbake.</p>
     <div class="prog" id="pJP"></div>
     <button id="goJP">Reis til Tokyo</button>
    </div>
@@ -174,7 +174,7 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const last=ls.get('tabiLand');if(last==='jp'||last==='pa'||last==='it'||last==='zh'){const c=document.getElementById({jp:'cJP',pa:'cPA',it:'cIT',zh:'cZH'}[last]);c.classList.add('last');const b=document.createElement('div');b.className='badge';b.textContent='Sist spilt';c.appendChild(b)}
 const g=ls.get('tabiPaG')||'m';document.querySelector(`input[name=g][value=${g}]`).checked=true;
 function prog(key,el,n){try{const S=JSON.parse(ls.get(key)||'null');if(!S||!S.q)return;const i=S.q.i||0;document.getElementById(el).textContent=i>=n?'Kampanjen er fullført ✓':'Fremgang: oppdrag '+(i+1)+' av '+n+(S.xp?' · '+S.xp+' XP':'')}catch(e){}}
-prog('tabi','pJP',24);prog('tabi_pa','pPA',24);prog('tabi_it','pIT',21);prog('tabi_zh','pZH',17);
+prog('tabi','pJP',26);prog('tabi_pa','pPA',24);prog('tabi_it','pIT',21);prog('tabi_zh','pZH',17);
 const gi=ls.get('tabiItG')||'m';document.querySelector(`input[name=gi][value=${gi}]`).checked=true;
 document.getElementById('goIT').onclick=()=>{const v=(document.querySelector('input[name=gi]:checked')||{}).value||'m';ls.set('tabiItG',v);ls.set('tabiLand','it');location.href='italia.html?g='+v};
 const gz=ls.get('tabiZhG')||'m';document.querySelector(`input[name=gz][value=${gz}]`).checked=true;
